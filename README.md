@@ -29,6 +29,7 @@ live page or in [`llms.txt`](./llms.txt).
 | `sitemap.xml` | Single-URL sitemap |
 | `llms.txt` | Machine-readable organizational profile and primary references for LLM agents |
 | `.nojekyll` | Disables Jekyll processing on GitHub Pages |
+| `.github/store-declaration.json` | Declares the data stores this repository uses: none |
 | `README.md` | This file |
 | `AGENTS.md` | Instruction surface for AI agents; `CLAUDE.md` imports it |
 
