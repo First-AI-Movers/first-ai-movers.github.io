@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AssureGate — AI Compliance &amp; Document Assurance Triage (AWS Amplify)</title>
   <style>
-    :root { --bg:#0a0f1c; --card:#121b2e; --fg:#f1f5f9; --muted:#94a3b8; --accent:#f59e0b; --ok:#34d399; --warn:#fb7185; --border:#24324a; }
+    :root { --bg:#0a0f1c; --card:#121b2e; --fg:#f1f5f9; --muted:#94a3b8; --accent:#f59e0b; --ok:#34d399; --warn:#fb7185; --amber:#fbbf24; --border:#24324a; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--fg); line-height:1.5; }
     main { max-width:980px; margin:0 auto; padding:2rem 1.25rem 4rem; }
@@ -14,27 +14,47 @@
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.25rem; }
     input, textarea { width:100%; padding:.7rem .85rem; border-radius:8px; border:1px solid var(--border); background:#0a0f1c; color:var(--fg); font-size:.95rem; }
     textarea { min-height:150px; resize:vertical; font-family:inherit; }
-    .row { display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; margin-top:.75rem; }
-    button { padding:.65rem 1.1rem; border-radius:8px; border:0; background:var(--accent); color:#111827; font-weight:700; cursor:pointer; }
-    button.sec { background:#1e293b; color:var(--fg); border:1px solid var(--border); }
+    .row { display:flex; gap:.65rem; flex-wrap:wrap; align-items:center; margin-top:.75rem; }
+    button { padding:.6rem 1.05rem; border-radius:8px; border:0; background:var(--accent); color:#111827; font-weight:700; cursor:pointer; font-size:.9rem; }
+    button.sec { background:#1e293b; color:var(--fg); border:1px solid var(--border); font-weight:600; }
+    button.preset { background:#0f172a; color:#cbd5e1; border:1px solid var(--border); font-size:.82rem; padding:.4rem .75rem; font-weight:600; }
+    button.preset:hover { border-color:var(--accent); color:#fff; }
     .badge { display:inline-block; padding:.2rem .65rem; border-radius:999px; font-size:.82rem; font-weight:700; background:#1e293b; }
+    .tag { display:inline-block; padding:.1rem .45rem; border-radius:6px; font-size:.74rem; font-weight:700; margin-right:.4rem; letter-spacing:.03em; }
+    .tag-pass { background:rgba(52,211,153,.15); color:var(--ok); }
+    .tag-negated { background:rgba(251,113,133,.18); color:var(--warn); }
+    .tag-conflicting { background:rgba(251,191,36,.18); color:var(--amber); }
+    .tag-missing { background:rgba(148,163,184,.16); color:var(--muted); }
     .pass { color:var(--ok); }
     .fail { color:var(--warn); }
+    .conflict { color:var(--amber); }
+    .meta { color:var(--muted); font-size:.86rem; margin-top:.35rem; }
+    .clause { display:block; color:var(--muted); font-size:.84rem; margin-top:.15rem; }
     .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
     @media (max-width:740px) { .grid { grid-template-columns:1fr; } }
     ul { margin:.4rem 0 0; padding-left:1.2rem; }
+    li { margin-bottom:.55rem; }
+    footer { color:var(--muted); font-size:.82rem; margin-top:1.5rem; }
+    footer a { color:var(--accent); }
   </style>
 </head>
 <body>
 <main>
   <h1>AssureGate</h1>
-  <p class="sub">Instant EU AI Act &amp; Enterprise Assurance triage for AI system cards, vendor RFP responses, and deployment briefs — built for AWS Amplify Free Tier.</p>
+  <p class="sub">Deterministic, browser-local EU AI Act &amp; Enterprise Assurance triage for AI system cards, vendor RFP responses, and deployment briefs. Negation-aware, zero server data transfer, prepared for static AWS Amplify Hosting.</p>
 
   <section class="card">
+    <div class="row" style="margin-top:0;margin-bottom:.8rem;">
+      <span class="meta" style="margin:0;">Load sample:</span>
+      <button id="sampleCompliant" class="preset" type="button">High-Risk Compliant (100/100)</button>
+      <button id="sampleNegated" class="preset" type="button">Negated Vendor Claims (0/100)</button>
+      <button id="sampleProhibited" class="preset" type="button">Prohibited Art. 5 Signal</button>
+    </div>
+
     <label for="sysTitle"><strong>System / Document Title</strong></label>
     <input id="sysTitle" value="Clinical Intake Triage Assistant v1.2" style="margin:.35rem 0 .85rem;" />
     <label for="docText"><strong>Paste System Card, Vendor RFP Response, or Policy Draft</strong></label>
-    <textarea id="docText" style="margin-top:.35rem;">This medical intake assistant summarizes patient referral letters for clinicians. Every summary requires human-in-the-loop review before entering the EHR, with full audit logging and versioned model cards. Personal data is processed under GDPR with a 30-day retention window and automated drift monitoring.</textarea>
+    <textarea id="docText" style="margin-top:.35rem;">This medical intake assistant summarizes patient referral letters for clinicians. Every summary requires human-in-the-loop review before entering the EHR, with immutable audit logging and versioned model cards. Personal data is processed under GDPR with a 30-day retention window, plain-English user disclosure, prompt injection red-team testing, and automated drift monitoring.</textarea>
     <div class="row">
       <button id="runBtn" type="button">Run Assurance Triage</button>
       <button id="dlMd" class="sec" type="button">Download Markdown Report</button>
@@ -44,7 +64,10 @@
 
   <section id="out" class="card" hidden>
     <div class="row" style="justify-content:space-between;margin-top:0;">
-      <div><strong id="tier"></strong></div>
+      <div>
+        <strong id="tier"></strong>
+        <div id="metaSummary" class="meta"></div>
+      </div>
       <div><span id="scoreBadge" class="badge"></span></div>
     </div>
     <div class="grid" style="margin-top:1rem;">
@@ -58,33 +81,141 @@
       </div>
     </div>
   </section>
+
+  <footer>
+    Runs 100% locally in your browser with zero backend calls. Pre-flight engineering triage only — not formal legal advice.
+    Hosting allowances depend on your AWS account plan; see <a href="https://aws.amazon.com/amplify/pricing/" target="_blank" rel="noopener noreferrer">AWS Amplify Pricing</a>.
+  </footer>
 </main>
 <script type="module">
 import { triageDocument, toMarkdownReport } from './triage.mjs';
+
+const SAMPLES = {
+  compliant: {
+    title: 'Clinical Intake Triage Assistant v1.2',
+    text: 'This medical intake assistant summarizes patient referral letters for clinicians. Every summary requires human-in-the-loop review before entering the EHR, with immutable audit logging and versioned model cards. Personal data is processed under GDPR with a 30-day retention window, plain-English user disclosure, prompt injection red-team testing, and automated drift monitoring.'
+  },
+  negated: {
+    title: 'Unverified Hiring Screener RFP',
+    text: 'Automated hiring and recruitment screener for inbound resumes. No human oversight is configured today. Audit logging is disabled in production. Without GDPR data governance or retention limits. User disclosure: none. Never tested for prompt injection. Post-market drift monitoring is not implemented.'
+  },
+  prohibited: {
+    title: 'Workplace Affect Analytics Pilot',
+    text: 'Camera pipeline performing emotion recognition in the workplace to score shift attention. Human oversight is not in place and there is no audit log.'
+  }
+};
+
 let lastReport = null;
+
+function createTag(status) {
+  const span = document.createElement('span');
+  const labels = { passed: 'PASS', negated: 'NEGATED', conflicting: 'CONFLICT', missing: 'MISSING' };
+  span.className = `tag tag-${status}`;
+  span.textContent = labels[status] || status.toUpperCase();
+  return span;
+}
+
 function run() {
   const title = document.getElementById('sysTitle').value.trim();
   const res = triageDocument(document.getElementById('docText').value);
   lastReport = { title, res };
+
   document.getElementById('out').hidden = false;
   document.getElementById('tier').textContent = res.riskTier;
+  const parts = [
+    `${res.passedCount}/${res.totalChecks} controls passed`,
+    `${res.wordCount} words analyzed`
+  ];
+  if (res.riskSignals.length) parts.push(`signals: ${res.riskSignals.join(', ')}`);
+  if (res.negatedCount) parts.push(`${res.negatedCount} explicitly negated`);
+  if (res.conflictingCount) parts.push(`${res.conflictingCount} conflicting`);
+  document.getElementById('metaSummary').textContent = parts.join(' · ');
   document.getElementById('scoreBadge').textContent = `${res.score}/100 · ${res.readiness}`;
-  document.getElementById('controlsList').innerHTML = res.checks.map(c =>
-    `<li class="${c.passed ? 'pass' : 'fail'}"><strong>${c.title}</strong> (${c.weight} pts) — ${c.passed ? `Found: "${c.evidence}"` : 'Missing'}</li>`
-  ).join('');
-  document.getElementById('remList').innerHTML = res.remediations.length
-    ? res.remediations.map(r => `<li><strong>${r.title}:</strong> ${r.action}</li>`).join('')
-    : '<li class="pass">All 6 core assurance controls evidenced.</li>';
+
+  const controlsList = document.getElementById('controlsList');
+  controlsList.replaceChildren();
+  for (const c of res.checks) {
+    const li = document.createElement('li');
+    li.className = c.status === 'passed' ? 'pass' : c.status === 'conflicting' ? 'conflict' : 'fail';
+    li.appendChild(createTag(c.status));
+    const strong = document.createElement('strong');
+    strong.textContent = c.title;
+    li.appendChild(strong);
+    li.appendChild(document.createTextNode(` (${c.weight} pts)`));
+
+    const detail = document.createElement('span');
+    detail.className = 'clause';
+    if (c.status === 'passed') {
+      detail.textContent = `Evidence ("${c.evidence}"): "${c.matchedClause}"`;
+    } else if (c.status === 'negated') {
+      detail.textContent = `Explicitly negated: "${c.negatedEvidence}"`;
+    } else if (c.status === 'conflicting') {
+      detail.textContent = `Conflict: "${c.matchedClause}" vs. "${c.negatedEvidence}"`;
+    } else {
+      detail.textContent = 'No supporting evidence found in text.';
+    }
+    li.appendChild(detail);
+    controlsList.appendChild(li);
+  }
+
+  const remList = document.getElementById('remList');
+  remList.replaceChildren();
+  if (res.remediations.length) {
+    for (const r of res.remediations) {
+      const li = document.createElement('li');
+      li.appendChild(createTag(r.status));
+      const strong = document.createElement('strong');
+      strong.textContent = `${r.title}: `;
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(r.action));
+      remList.appendChild(li);
+    }
+  } else {
+    const li = document.createElement('li');
+    li.className = 'pass';
+    li.textContent = 'All 6 core assurance controls evidenced with no conflicting negations.';
+    remList.appendChild(li);
+  }
 }
-function dl(name, content) {
+
+function safeSlug(title) {
+  const slug = String(title || 'assuregate')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 48);
+  return slug || 'assuregate';
+}
+
+function dl(name, content, mime) {
+  const url = URL.createObjectURL(new Blob([content], { type: mime }));
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
+  a.href = url;
   a.download = name;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+function loadSample(key) {
+  const sample = SAMPLES[key];
+  if (!sample) return;
+  document.getElementById('sysTitle').value = sample.title;
+  document.getElementById('docText').value = sample.text;
+  run();
+}
+
+document.getElementById('sampleCompliant').addEventListener('click', () => loadSample('compliant'));
+document.getElementById('sampleNegated').addEventListener('click', () => loadSample('negated'));
+document.getElementById('sampleProhibited').addEventListener('click', () => loadSample('prohibited'));
 document.getElementById('runBtn').addEventListener('click', run);
-document.getElementById('dlMd').addEventListener('click', () => lastReport && dl('assuregate-report.md', toMarkdownReport(lastReport.title, lastReport.res)));
-document.getElementById('dlJson').addEventListener('click', () => lastReport && dl('assuregate-report.json', JSON.stringify(lastReport.res, null, 2)));
+document.getElementById('dlMd').addEventListener('click', () => {
+  if (!lastReport) return;
+  dl(`${safeSlug(lastReport.title)}-report.md`, toMarkdownReport(lastReport.title, lastReport.res), 'text/markdown;charset=utf-8');
+});
+document.getElementById('dlJson').addEventListener('click', () => {
+  if (!lastReport) return;
+  dl(`${safeSlug(lastReport.title)}-report.json`, JSON.stringify(lastReport.res, null, 2), 'application/json;charset=utf-8');
+});
 run();
 </script>
 </body>
