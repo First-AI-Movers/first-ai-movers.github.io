@@ -4,7 +4,7 @@
 
 ## Second run
 
-Second run, 25 December 2026: 16 invented cases, 3 runs each, 144 attempts. All reviewers use the same free AI model (nvidia/nemotron-3.5-super-vl:free) and see the same files and test ledger. Every attempt is counted and published. Every attempt gave an answer. The zero errors of our agent come from the fixed rules, not from the AI model.
+Second run, 25 December 2026: 16 invented cases, 3 runs each, 144 attempts. All reviewers use the same free AI model (nvidia/nemotron-3.5-super-vl:free) and see the same files and test ledger. Every attempt is counted and published. Every attempt gave an answer, but our agent did not finish 1 of its 48 reviews. The zero errors of our agent come from the fixed rules, not from the AI model.
 
 | Reviewer | Unproven checks accepted as proven | Unready agents called ready | Proven checks not recognised | Ready agents recognised | Fully correct reviews |
 |---|---|---|---|---|---|
