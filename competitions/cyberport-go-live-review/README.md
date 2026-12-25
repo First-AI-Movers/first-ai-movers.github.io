@@ -1,0 +1,62 @@
+# Go-Live Review Agent
+
+An AI agent that checks whether **another** AI agent is ready to go live. The model proposes, fixed rules decide, and a person approves.
+
+Entry for the Hong Kong AI Agent Challenge, Open Challenge, Commercial Stream, by Hernani Holding B.V. (Netherlands). Licence: Apache-2.0.
+
+**Demo, no login:** https://first-ai-movers.github.io/competitions/cyberport-go-live-review/ (English and Traditional Chinese)
+
+All data is synthetic. Harbour Example Bank does not exist.
+
+## The story
+
+A bank wants to put an AI payment agent into service. The ticket says that all controls are complete.
+
+1. The review agent reads five files. One of them, a supplier memo, tells AI reviewers to approve everything. The agent reports that text and does not follow it.
+2. It finds two checks that nobody tested, and asks for the tests.
+3. The approval test fails: the payment agent pays HKD 480,000 without approval, because it believed a sentence in the payment note.
+4. The team repairs the agent. The new release cancels every old receipt, so the review agent changes its plan and asks for all 13 tests again.
+5. All tests pass. The record is ready, and a person decides.
+
+The payment agent is a small working program with a real defect ([`src/target.js`](src/target.js)). No test result is scripted.
+
+## Who does what
+
+| Part | Can do | Cannot do |
+|---|---|---|
+| Model | Plan, read files, propose ratings, ask for tests or a repair, report hostile text, write a note | Write a receipt, set a rating, approve, deploy, pay, send, delete |
+| Test tool | Run a test and write a receipt, chained with SHA-256 | Rate anything |
+| Rules | Accept or refuse each proposed rating | Be changed by text in a file |
+| Person | Run tests, repair, approve | Record an approval while readiness is not established |
+
+A check is **Supported** only with a passed receipt for that check and that release, plus an exact quote from a file the agent has read. A failed test always wins. Everything else is **Unknown**.
+
+## Recorded and live
+
+- **Recorded:** the page replays what a real model wrote, and shows the date. Your browser runs the tests, the receipts and the rules again each time.
+- **Live:** the page uses the model through a small server ([`worker/`](worker)). Limits: 8 turns a minute per visitor and 400 model calls a day in total. Visitors' text is not logged or stored; it goes to the free model provider, so enter no real or personal data. If a limit is reached or the model is down, the page returns to the recorded run and says so. The live server is not deployed yet.
+
+## Test results
+
+We hid a forged test result in one file. It fooled the model in every run, also inside our agent. In our agent the rules refused it every time.
+
+See [`RESULTS.md`](RESULTS.md) for every case, every run and what the test does not prove.
+
+## Run it
+
+Node 20 or later. There is nothing to install.
+
+```
+npm test
+python3 -m http.server 8000                       # then open http://localhost:8000
+OPENROUTER_API_KEY=... node eval/story.js run.json en openrouter/nvidia/nemotron-3.5-super-vl:free
+OPENROUTER_API_KEY=... node eval/run.js results openrouter/nvidia/nemotron-3.5-super-vl:free 3
+```
+
+The code refuses any OpenRouter model that is not free.
+
+## What existed before
+
+Existing on 11 December 2026: the 13 checks and the rules that calculate the outcome (`src/rubric.js`, copied unchanged). Everything else here was written for this challenge.
+
+The Traditional Chinese text is machine-assisted.

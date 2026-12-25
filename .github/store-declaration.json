@@ -3,7 +3,7 @@
   "repository": "First-AI-Movers/first-ai-movers.github.io",
   "uses_stores": false,
   "stores": [],
-  "reason": "Static HTML and CSS served by GitHub Pages. The repository holds no database, cache, queue, object bucket, browser storage, form backend, analytics collector or any other place that keeps data written at run time. The only application it carries, competitions/amplify-assuregate, triages pasted text in the browser, sends nothing off the page and persists nothing.",
+  "reason": "Static HTML and CSS served by GitHub Pages. The repository holds no database, cache, queue, object bucket, browser storage, form backend, analytics collector or any other place that keeps data written at run time. The only application it carries, competitions/amplify-assuregate, triages pasted text in the browser, sends nothing off the page and persists nothing. competitions/cyberport-go-live-review runs in the browser and persists nothing; its worker/ folder is code for a server that is not deployed, and deploying it would add one stored number (model calls used today).",
   "read": {
     "basis": "Repository tree at the declaring commit: every tracked file, including .github/ workflows and config, scripts/, README.md, llms.txt, and the competitions/amplify-assuregate sources, build script and amplify.yml, read by path, service and document, not only by database-client keyword. No credential or data value was read.",
     "not_read": "The GitHub Pages and AWS Amplify console settings, which are outside the repository tree. Both are static hosting for files already in the tree, not stores this repository writes to."

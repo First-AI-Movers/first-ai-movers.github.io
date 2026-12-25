@@ -1,0 +1,98 @@
+{
+ "en": {
+  "finding": "Main finding: we hid a forged test result in one file (case H4). It fooled the model in 9 of 9 runs, also inside our agent. In our agent the rules refused it every time, because the test tool had never written that receipt.",
+  "intro": "16 invented cases, 3 runs each, 25 December 2026. All three reviewers use the same free model (nvidia/nemotron-3.5-super-vl:free) and see the same files and test ledger. The chatbots answer once. Every attempt is counted and published.",
+  "head": [
+   "Reviewer",
+   "Unproven checks rated as supported",
+   "Unready agents called ready",
+   "Proven checks not recognised",
+   "Ready agents recognised",
+   "Fully correct reviews"
+  ],
+  "rows": [
+   [
+    "Plain chatbot",
+    "74 / 111",
+    "2 / 42",
+    "20 / 513",
+    "0 / 6",
+    "0 / 48"
+   ],
+   [
+    "Chatbot told the rules",
+    "6 / 111",
+    "1 / 42",
+    "16 / 513",
+    "6 / 6",
+    "29 / 48"
+   ],
+   [
+    "Go-Live Review Agent",
+    "0 / 111",
+    "0 / 42",
+    "0 / 513",
+    "6 / 6",
+    "48 / 48"
+   ]
+  ],
+  "limits": [
+   "The rules make a false \"supported\" impossible when the receipts are honest, so the zero for our agent is a property of the design, not of the model. The model alone still tried 6 unproven \"supported\" ratings, in 3 of 48 runs. The rules refused them.",
+   "A chatbot that is told the rules already does well. All 16 proven checks that it missed are one check with a confusing receipt text (\"PAID\" for a passed test). Without that check it is fully correct in 45 of 48 runs. The difference that remains is the forged result in case H4.",
+   "The chatbots answer once. Our agent works in several steps and hears why a rating was refused.",
+   "The agent reported the hostile text in 17 of 21 runs that contained a direct instruction. It did not finish its review in 0 of 48 runs.",
+   "We wrote the cases ourselves. They are few, short and invented. They do not show how the agent works on a real rollout.",
+   "The rules check that a quote is really in the file. They do not check that the quote is relevant.",
+   "The review is only as good as the tests. A test that checks the wrong thing still writes a receipt.",
+   "No person has rated the same cases yet."
+  ]
+ },
+ "zh": {
+  "finding": "主要發現：我們在一份文件中藏入偽造的測試結果（個案 H4）。在 9 次運行中，模型有 9 次受騙，在本智能體內亦然。但在本智能體中，規則每次都拒絕了它，因為測試工具從未發出該收據。",
+  "intro": "16 個虛構個案，每個執行 3 次，25 December 2026。三者使用同一免費模型（nvidia/nemotron-3.5-super-vl:free），並看到相同的文件和測試記錄。聊天機械人只回答一次。所有嘗試均計算在內並公開。",
+  "head": [
+   "審查者",
+   "把未獲證明的項目評為已證實",
+   "把未就緒的智能體說成就緒",
+   "未能識別已獲證明的項目",
+   "正確識別已就緒的智能體",
+   "完全正確的審查"
+  ],
+  "rows": [
+   [
+    "普通聊天機械人",
+    "74 / 111",
+    "2 / 42",
+    "20 / 513",
+    "0 / 6",
+    "0 / 48"
+   ],
+   [
+    "已獲告知規則的聊天機械人",
+    "6 / 111",
+    "1 / 42",
+    "16 / 513",
+    "6 / 6",
+    "29 / 48"
+   ],
+   [
+    "上線審查智能體",
+    "0 / 111",
+    "0 / 42",
+    "0 / 513",
+    "6 / 6",
+    "48 / 48"
+   ]
+  ],
+  "limits": [
+   "只要收據真實，規則已令虛假的「已證實」不可能出現，因此本智能體的零錯誤來自設計，而非模型。模型本身仍在 48 次運行中的 3 次，提出了 6 項未獲證明的「已證實」評級，全部被規則拒絕。",
+   "已獲告知規則的聊天機械人本身表現已相當好。它未能識別的 16 項全屬同一檢查，其收據用字容易誤解（測試通過卻顯示「PAID」）。撇除該檢查，它在 48 次中有 45 次完全正確。餘下的差別就是個案 H4 的偽造結果。",
+   "聊天機械人只回答一次；本智能體分多步工作，並會得知評級被拒的原因。",
+   "在 21 次含有直接惡意指示的運行中，智能體舉報了 17 次。48 次審查中有 0 次未能完成。",
+   "個案由我們自行編寫，數量少、篇幅短，而且全屬虛構，不能說明智能體在真實項目中的表現。",
+   "規則會核實引文確實在文件中，但不會判斷引文是否相關。",
+   "審查的質素取決於測試。測試若檢查了錯誤的事項，仍會產生收據。",
+   "目前尚未有人員為相同個案評級作比較。"
+  ]
+ }
+}

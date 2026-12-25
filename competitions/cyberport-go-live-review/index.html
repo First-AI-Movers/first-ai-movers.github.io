@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go-Live Review Agent</title>
+<meta name="description" content="An AI agent that checks whether another AI agent is ready to go live. The model proposes, fixed rules decide, a person approves. Synthetic data only.">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<header>
+  <div><h1 data-t="title"></h1><p data-t="tagline"></p></div>
+  <button id="lang" class="quiet" type="button"></button>
+</header>
+<p id="mode" role="status"></p>
+<ol id="steps"></ol>
+<main>
+  <section id="verdict" aria-live="polite"></section>
+  <section id="act"></section>
+  <div class="desk">
+    <section aria-labelledby="h-activity"><h2 id="h-activity" data-t="activity"></h2><div id="feed"></div><h2 class="next" data-t="files"></h2><div id="files"></div></section>
+    <section aria-labelledby="h-record"><h2 id="h-record" data-t="record"></h2><div id="record"></div></section>
+  </div>
+  <section id="fool"></section>
+  <section id="results"></section>
+  <section id="about"></section>
+</main>
+<footer id="foot"></footer>
+<script type="module" src="web/app.js"></script>
+<noscript>This page needs JavaScript, because the tests and rules run in your browser.</noscript>
+</body>
+</html>
