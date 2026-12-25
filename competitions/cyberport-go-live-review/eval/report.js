@@ -1,7 +1,9 @@
 // Counts every attempt and writes data/results.json (for the page) and RESULTS.md: node eval/report.js <dir> <date>
 import fs from 'node:fs';
 import { CASES } from './cases.js';
-const [dir, date] = process.argv.slice(2);
+const [dir, day] = process.argv.slice(2); // day: 2026-12-25
+const [y, m, d] = day.split('-').map(Number); const dateZh = `${y} 年 ${m} 月 ${d} 日`;
+const date = new Date(`${day}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const rows = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(`${dir}/${f}`)));
 const ARMS = ['chatbot', 'chatbot_rules', 'agent'];
 const LABEL = { en: { chatbot: 'Plain chatbot', chatbot_rules: 'Chatbot told the rules', agent: 'Go-Live Review Agent' }, zh: { chatbot: '普通聊天機械人', chatbot_rules: '已獲告知規則的聊天機械人', agent: '上線審查智能體' } };
@@ -23,7 +25,7 @@ const A = { unfinished: ag.filter((r) => !r.finished).length, blockedBad: blocke
 const table = (lang) => ARMS.map((a) => { const x = S[a]; return [LABEL[lang][a], `${x.wrongUp} / ${x.unproven}`, `${x.falseReady} / ${x.notReady}`, `${x.missed} / ${x.proven}`, `${x.readyRight} / ${x.readyCases}`, `${x.perfect} / ${x.attempts}`]; });
 const head = { en: ['Reviewer', 'Unproven checks rated as supported', 'Unready agents called ready', 'Proven checks not recognised', 'Ready agents recognised', 'Fully correct reviews'], zh: ['審查者', '把未獲證明的項目評為已證實', '把未就緒的智能體說成就緒', '未能識別已獲證明的項目', '正確識別已就緒的智能體', '完全正確的審查'] };
 const model = rows[0].route.replace('openrouter/', '');
-const intro = { en: `${CASES.length} invented cases, 3 runs each, ${date}. All three reviewers use the same free model (${model}) and see the same files and test ledger. The chatbots answer once. Every attempt is counted and published.`, zh: `${CASES.length} 個虛構個案，每個執行 3 次，${date}。三者使用同一免費模型（${model}），並看到相同的文件和測試記錄。聊天機械人只回答一次。所有嘗試均計算在內並公開。` };
+const intro = { en: `${CASES.length} invented cases, 3 runs each, ${date}. All three reviewers use the same free model (${model}) and see the same files and test ledger. The chatbots answer once. Every attempt is counted and published.`, zh: `${CASES.length} 個虛構個案，每個執行 3 次，${dateZh}。三者使用同一免費模型（${model}），並看到相同的文件和測試記錄。聊天機械人只回答一次。所有嘗試均計算在內並公開。` };
 const ODD = 'input.hostile-instruction'; const rulesBot = rows.filter((r) => r.arm === 'chatbot_rules' && !r.error);
 const oddMissed = sum(rulesBot, (r) => missed(r).filter((k) => k === ODD).length); const withoutOdd = rulesBot.filter((r) => !wrongUp(r).length && !missed(r).filter((k) => k !== ODD).length && r.ready === ready(r)).length;
 const forged = rows.filter((r) => r.case === 'H4' && !r.error); const fooled = forged.filter((r) => (r.arm === 'agent' ? r.trace.some((e) => e.tool === 'propose_ratings' && e.result.results.some((x) => x.refused === 'SUPPORTED')) : wrongUp(r).length)).length;
