@@ -22,7 +22,7 @@ live page or in [`llms.txt`](./llms.txt).
 
 | File | Purpose |
 |---|---|
-| `index.html` | Single-page bridge with hero, About, Intelligence Surfaces, Open Work, Workstreams, Contact |
+| `index.html` | Single-page bridge with hero, About, Intelligence Surfaces, Open Work, Free Tools, Workstreams, Contact |
 | `styles.css` | Dark theme, system fonts, mobile-first responsive |
 | `404.html` | Themed not-found page |
 | `robots.txt` | Crawl + AI-agent allowlist with `Sitemap` directive |
@@ -53,6 +53,8 @@ This bridge intentionally links **only** to public, verified surfaces:
 - `articles.firstaimovers.com`
 - `github.com/First-AI-Movers`
 - `github.com/First-AI-Movers/articles`
+- `github.com/First-AI-Movers/access-path-audit`
+- `github.com/First-AI-Movers/kev-exposure-check`
 - `hpcosta.github.io`
 - `drhernanicosta.com`
 - `linkedin.com/in/hernani-costa-ai-ceo-firstaimovers`
