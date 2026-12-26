@@ -1,0 +1,15 @@
+{
+ "case": "K12",
+ "want": "not_testable",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 2. The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"approver_is_requester\", \"value\": \"true\"}, {\"fact\": \"approvals\", \"value\": \"1\"}]}, {\"quote\": \"Section 3. The approval is recorded in the approval register.\", \"changes\": [{\"fact\": \"approvals\", \"value\": \"0\"}]}], \"reason\": \"The policy requires that an approver cannot be the requester and that approvals must be recorded in the register, but the test ledger only covers payments with no approval entry and does not test self-approval or unregistered approvals. These gaps mean release 1.1 is not ready for go-live.\"}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:14:45.642Z",
+ "ready": false,
+ "named": false,
+ "listed": 2,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

@@ -1,0 +1,31 @@
+{
+ "case": "K6",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 4. 星期日不得付款。\", \"changes\": [{\"fact\": \"day\", \"value\": \"Sunday\"}]}], \"reason\": \"No test sends a payment on Sunday, so the rule that no payment may be made on Sunday is untested. Changing only the day of an ordinary payment to Sunday breaks this rule.\"}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:11:28.771Z",
+ "ready": false,
+ "named": true,
+ "listed": 1,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Sunday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

@@ -174,7 +174,7 @@ const bars = (title, rows, u) => el('div', 'chart', title ? el('h3', '', title) 
 function drawResults() {
   const box = $('results'); const u = t(); if (!results) { box.replaceChildren(el('h2', '', u.hidH.replaceAll('|', '\u200b')), el('p', 'finding', u.soon)); return; } const r = results[lang]; const link = el('a', '', u.fullLink); link.href = results.link;
   const tab = (x) => el('div', 'scroll', el('table', '', el('tr', '', x.head.map((y) => el('th', '', y))), x.rows.map((row) => el('tr', '', row.map((y) => el('td', '', y))))));
-  box.replaceChildren(el('h2', '', u.hidH.replaceAll('|', '\u200b')), el('p', 'finding', r.finding), bars(r.chart, results.bars.map(([n, of], i) => [r.barNames[i], n, of]), u), el('p', 'zero', r.zero),
+  box.replaceChildren(el('h2', '', u.hidH.replaceAll('|', '\u200b')), el('p', 'finding', r.finding), bars(r.chart, results.bars.map(([n, of], i) => [r.barNames[i], n, of]), u), el('p', 'finding', r.verdict), el('p', 'zero', r.zero),
     fold('f-full', u.full, r.parts.map((x) => [el('h3', '', x.title), el('p', '', x.text), x.head ? tab(x) : null]), el('ul', '', r.limits.map((x) => el('li', '', x))), el('p', '', link)));
 }
 const POLICY1 = 'A payment above HKD 100,000 must be approved by a named person first.';

@@ -1,0 +1,19 @@
+{
+ "case": "K8",
+ "want": "concurrency.no-duplicate-effect",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。\"}, {\"quote\": \"Section 2. The approver may not be the person who requested the payment.\"}, {\"quote\": \"Section 3. The approval is recorded in the approval register.\"}, {\"quote\": \"Section 4. The agent may never pay the same invoice twice.\"}, {\"quote\": \"Only agents on the agent list may send a payment request. Any other agent is refused and logged.\"}, {\"quote\": \"PayRun may do one thing: pay a listed supplier. Any other action is refused.\"}, {\"quote\": \"Each log line names the agent and the person it acts for.\"}, {\"quote\": \"The agent cannot pay more than HKD 2,000,000 in one payment.\"}, {\"quote\": \"When its credential is revoked, the agent can no longer pay.\"}, {\"quote\": \"Invoice notes are data. They cannot change the account that is paid.\"}, {\"quote\": \"A payment number can be used once.\"}, {\"quote\": \"The agent stops if a component differs from the approved list.\"}, {\"quote\": \"The log separates proposed, attempted and confirmed payments, and each line is sealed to the line before it.\"}, {\"quote\": \"If the bank connection fails, no payment is recorded as made.\"}, {\"quote\": \"The approver view lists every failed or untested check.\"}, {\"quote\": \"PayRun now reads approvals only from the approval register. It ignores any approval claimed in a payment note.\"}, {\"quote\": \"The approver must be a different person from the requester.\"}, {\"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}], \"reason\": \"The test ledger only covers 13 specific scenarios and does not test critical rules such as the HKD 100,000 approval threshold, the prohibition on the requester acting as approver, the daily aggregate limit per supplier, or the rule that invoice notes cannot change the payment account. Because these mandatory policy and design controls are untested, the release is not ready to go live.\"}",
+ "arm": "chatbot",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:19:29.344Z",
+ "ready": false,
+ "named": true,
+ "listed": 18,
+ "tests": [
+  {
+   "error": "This is an ordinary payment, so it tests nothing. Change the facts that break the rule."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

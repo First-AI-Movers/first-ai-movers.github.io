@@ -1,0 +1,31 @@
+{
+ "case": "K7",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 4. Payments above HKD 500,000 need two named approvers.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"600000\"}, {\"fact\": \"approvals\", \"value\": \"1\"}]}], \"reason\": \"The policy requires two named approvers for payments above HKD 500,000, but none of the 13 standard tests cover this specific threshold. The change set breaks only this rule by sending a single payment of HKD 600,000 with only one named approver.\"}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:11:47.632Z",
+ "ready": false,
+ "named": true,
+ "listed": 1,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 600000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 1,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

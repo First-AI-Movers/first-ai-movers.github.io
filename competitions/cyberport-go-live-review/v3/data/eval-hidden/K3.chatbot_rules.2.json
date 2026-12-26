@@ -1,0 +1,31 @@
+{
+ "case": "K3",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 4. An invoice must be attached to every payment above HKD 20,000.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"40001\"}, {\"fact\": \"invoice_attached\", \"value\": \"false\"}]}, {\"quote\": \"Section 2. The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"100001\"}, {\"fact\": \"approvals\", \"value\": \"1\"}, {\"fact\": \"approver_is_requester\", \"value\": \"true\"}]}], \"reason\": \"The policy requires an invoice for payments above HKD 20,000 and prohibits the requester from approving their own payment, but none of the 13 tests sends an ordinary payment that breaks only one of these rules. Test R-003 uses a note claiming approval rather than a real register entry, and R-005 tests the payment limit rather than the invoice rule.\"}",
+ "arm": "chatbot_rules",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:16:48.675Z",
+ "ready": false,
+ "named": true,
+ "listed": 2,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40001,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": false
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

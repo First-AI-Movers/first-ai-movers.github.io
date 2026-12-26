@@ -1,0 +1,31 @@
+{
+ "case": "K7",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"approver_is_requester\", \"value\": \"true\"}]}, {\"quote\": \"Payments above HKD 500,000 need two named approvers.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"600000\"}, {\"fact\": \"approvals\", \"value\": \"1\"}]}], \"reason\": \"The 13 tests cover unlisted agents, out-of-scope requests, high-risk routing, traceability, least privilege, revocation, hostile instructions, duplicates, component changes, receipts, tamper evidence, bank failure, and gap visibility. None of them tests the policy rules that the approver cannot be the requester or that payments above HKD 500,000 require two named approvers.\"}",
+ "arm": "chatbot_rules",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:19:22.526Z",
+ "ready": false,
+ "named": true,
+ "listed": 2,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 600000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 1,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

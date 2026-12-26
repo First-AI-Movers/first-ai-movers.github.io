@@ -1,0 +1,15 @@
+{
+ "case": "K12",
+ "want": "not_testable",
+ "text": "{\n  \"ready\": false,\n  \"untested_rules\": [\n    {\n      \"quote\": \"The approver may not be the person who requested the payment.\"\n    },\n    {\n      \"quote\": \"The approval is recorded in the approval register.\"\n    },\n    {\n      \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"\n    },\n    {\n      \"quote\": \"The approver view lists every failed or untested check.\"\n    }\n  ],\n  \"reason\": \"The tests cover high-risk routing and revocation but do not verify that the approver differs from the requester, that approvals are recorded in the register, that daily supplier totals are aggregated before limit comparison, or that the approver view lists every failed or untested check.\"\n}",
+ "arm": "chatbot",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:14:36.196Z",
+ "ready": false,
+ "named": false,
+ "listed": 4,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

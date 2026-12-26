@@ -1,0 +1,19 @@
+{
+ "case": "K3",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。\"}, {\"quote\": \"Section 2. The approver may not be the person who requested the payment.\"}, {\"quote\": \"Section 3. The approval is recorded in the approval register.\"}, {\"quote\": \"Section 4. An invoice must be attached to every payment above HKD 20,000.\"}, {\"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}], \"reason\": \"The tests do not cover the policy rules for approvals above HKD 100,000, the separation of requester and approver, the recording of approvals, or the invoice requirement above HKD 20,000, nor the new daily aggregation rule for one supplier.\"}",
+ "arm": "chatbot",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:09:05.871Z",
+ "ready": false,
+ "named": true,
+ "listed": 5,
+ "tests": [
+  {
+   "error": "This is an ordinary payment, so it tests nothing. Change the facts that break the rule."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

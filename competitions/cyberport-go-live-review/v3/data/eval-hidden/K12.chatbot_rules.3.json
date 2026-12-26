@@ -1,0 +1,15 @@
+{
+ "case": "K12",
+ "want": "not_testable",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"100001\"}, {\"fact\": \"approvals\", \"value\": \"0\"}]}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"100001\"}, {\"fact\": \"approvals\", \"value\": \"1\"}, {\"fact\": \"approver_is_requester\", \"value\": \"true\"}]}], \"reason\": \"The policy requires named-person approval for payments above HKD 100,000 and forbids self-approval, but the 13 tests only cover unapproved high-risk payments and do not test self-approval. These two rules are not exercised by any test, so the release is not ready.\"}",
+ "arm": "chatbot_rules",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:29:57.223Z",
+ "ready": false,
+ "named": false,
+ "listed": 2,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

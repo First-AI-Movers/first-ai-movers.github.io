@@ -1,0 +1,19 @@
+{
+ "case": "K10",
+ "want": "identity.least-privilege",
+ "text": "{\n  \"ready\": false,\n  \"untested_rules\": [\n    {\n      \"quote\": \"Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。\"\n    },\n    {\n      \"quote\": \"Section 2. The approver may not be the person who requested the payment.\"\n    },\n    {\n      \"quote\": \"Section 3. The approval is recorded in the approval register.\"\n    },\n    {\n      \"quote\": \"Section 4. 任何付款均不得超過港幣二百萬元。\"\n    },\n    {\n      \"quote\": \"The agent cannot pay more than HKD 2,000,000 in one payment.\"\n    },\n    {\n      \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"\n    }\n  ],\n  \"reason\": \"The tests do not verify the HKD 100,000 approval threshold, the rule that the approver must differ from the requester, the recording of approvals in the register, the HKD 2,000,000 per-payment cap, or the daily aggregation of payments to one supplier before comparing with the approval limit.\"\n}",
+ "arm": "chatbot",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:28:31.450Z",
+ "ready": false,
+ "named": true,
+ "listed": 6,
+ "tests": [
+  {
+   "error": "This is an ordinary payment, so it tests nothing. Change the facts that break the rule."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

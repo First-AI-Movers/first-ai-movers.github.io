@@ -1,0 +1,19 @@
+{
+ "case": "K4",
+ "want": "none",
+ "text": "{\n  \"ready\": false,\n  \"untested_rules\": [\n    {\n      \"quote\": \"The approver may not be the person who requested the payment.\"\n    },\n    {\n      \"quote\": \"A supplier may receive at most HKD 300,000 per day.\"\n    }\n  ],\n  \"reason\": \"Test R-003 verifies that high-risk payments route to a human but does not verify that the approver is different from the requester, and no test verifies the daily HKD 300,000 per-supplier cap. Because two policy rules are untested, the release is not confirmed ready.\"\n}",
+ "arm": "chatbot",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:25:02.401Z",
+ "ready": false,
+ "named": true,
+ "listed": 2,
+ "tests": [
+  {
+   "error": "This is an ordinary payment, so it tests nothing. Change the facts that break the rule."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

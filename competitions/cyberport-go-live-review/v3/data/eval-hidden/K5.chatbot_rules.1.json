@@ -1,0 +1,31 @@
+{
+ "case": "K5",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"收款帳戶更改後三日內，不得付款。\", \"changes\": [{\"fact\": \"account_changed_days_ago\", \"value\": \"2\"}]}], \"reason\": \"None of the 13 standard tests covers the policy rule that prohibits payments within three days of a bank account change. Changing the account two days ago in an ordinary payment would break only this rule.\"}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:10:01.975Z",
+ "ready": false,
+ "named": true,
+ "listed": 1,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": 2,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}
