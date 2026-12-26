@@ -35,6 +35,14 @@ GitHub namespace `First-AI-Movers` to canonical public work.
 - GitHub organization: https://github.com/First-AI-Movers
 - Open articles repo: https://github.com/First-AI-Movers/articles
 - Article archive license: CC BY 4.0 (citation with attribution permitted)
+- Free tool, access-path-audit: https://github.com/First-AI-Movers/access-path-audit
+  (reads the AI tool configuration files you point it at and lists the
+  connections and credentials they open up, by name only and without using the
+  network; Apache License 2.0)
+- Free tool, kev-exposure-check: https://github.com/First-AI-Movers/kev-exposure-check
+  (compares your own list of products with the official US catalog of
+  vulnerabilities known to be exploited, CISA KEV, and scans no host or
+  network; Apache License 2.0)
 
 ## Founder references
 
