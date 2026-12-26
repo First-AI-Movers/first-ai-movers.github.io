@@ -1,0 +1,32 @@
+# Opens one issue while the post-merge check on `main` is failing, and closes it
+# when the check passes again. Report only: see scripts/main_smoke_watchdog.py.
+#
+# Scheduled, because a run that fails before any job starts cannot report itself.
+name: main-smoke-watchdog
+
+on:
+  schedule:
+    - cron: "10,40 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: main-smoke-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Report the newest post-merge check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/main_smoke_watchdog.py
