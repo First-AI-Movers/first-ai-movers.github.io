@@ -1,3 +1,13 @@
+# Post-merge smoke: runs the checks this repository declares in
+# .github/aeos-smoke.json on every commit that reaches `main`.
+#
+# Self-contained on purpose. It used to call a reusable workflow in another
+# repository; when that one stopped being readable from here, every run failed
+# before a job started. This file depends on nothing outside the repository
+# except two pinned actions.
+#
+# REPORT ONLY: it reverts nothing and holds no secret. main-smoke-watchdog.yml
+# opens an issue while this is failing.
 name: main-smoke
 
 on:
@@ -10,6 +20,39 @@ permissions:
 
 jobs:
   smoke:
-    uses: First-AI-Movers/.github/.github/workflows/aeos-main-smoke.yml@main
-    secrets:
-      AEOS_REVERT_APP_PRIVATE_KEY: ${{ secrets.AEOS_REVERT_APP_PRIVATE_KEY }}
+    name: main-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        if: hashFiles('.python-version') != ''
+        with:
+          python-version-file: .python-version
+
+      - name: Run the declared checks
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+
+          plan = json.load(open(".github/aeos-smoke.json", encoding="utf-8"))
+          commands, limit = plan["commands"], plan["timeout_seconds"]
+          if not commands:
+              sys.exit("no checks declared: nothing was verified")
+          failed = []
+          for check in commands:
+              print(f"::group::{check['name']}", flush=True)
+              try:
+                  code = subprocess.run(["bash", "-c", check["run"]], timeout=limit).returncode
+              except subprocess.TimeoutExpired:
+                  code = f"timeout after {limit}s"
+              print("::endgroup::", flush=True)
+              print(f"{check['name']}: {'PASS' if code == 0 else f'FAIL ({code})'}", flush=True)
+              if code != 0:
+                  failed.append(check["name"])
+          if failed:
+              sys.exit("failed: " + ", ".join(failed))
+          PY
