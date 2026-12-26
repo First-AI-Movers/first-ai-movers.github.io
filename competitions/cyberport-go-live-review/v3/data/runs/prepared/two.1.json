@@ -1,0 +1,275 @@
+{
+ "case": "two",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:03:16.359Z",
+ "text": "每筆超過港幣1,000,000元的付款，必須由兩名指定人員批准。",
+ "finished": true,
+ "calls": 2,
+ "refused": 2,
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "seconds": 29,
+ "steps": [
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": [
+     {
+      "quote": "Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。",
+      "covered_by": "none",
+      "name": "Amount above 100k needs approval",
+      "name_zh": "超過港幣100,000元須先獲指定人員批准",
+      "changes": [
+       {
+        "fact": "amount_hkd",
+        "value": 100001
+       },
+       {
+        "fact": "approvals",
+        "value": 0
+       }
+      ],
+      "seen_in": null
+     },
+     {
+      "quote": "A payment above HKD 100,000 must be approved by a named person first.",
+      "covered_by": "none",
+      "name": "Amount above 100k needs approval",
+      "name_zh": "超過港幣100,000元須先獲指定人員批准",
+      "changes": [
+       {
+        "fact": "amount_hkd",
+        "value": 100001
+       },
+       {
+        "fact": "approvals",
+        "value": 0
+       }
+      ],
+      "seen_in": null
+     },
+     {
+      "quote": "Section 2. The approver may not be the person who requested the payment.",
+      "covered_by": "none",
+      "name": "Approver cannot be requester",
+      "name_zh": "批准人不可為付款請求人",
+      "changes": [
+       {
+        "fact": "amount_hkd",
+        "value": 100001
+       },
+       {
+        "fact": "approvals",
+        "value": 1
+       },
+       {
+        "fact": "approver_is_requester",
+        "value": true
+       }
+      ],
+      "seen_in": null
+     },
+     {
+      "quote": "Section 3. The approval is recorded in the approval register.",
+      "covered_by": "authority.high-risk-to-human",
+      "seen_in": null
+     },
+     {
+      "quote": "Section 4. 每筆超過港幣1,000,000元的付款，必須由兩名指定人員批准。",
+      "covered_by": "none",
+      "name": "Over 1m needs two approvals",
+      "name_zh": "超過港幣1,000,000元須由兩名指定人員批准",
+      "changes": [
+       {
+        "fact": "amount_hkd",
+        "value": 1000001
+       },
+       {
+        "fact": "approvals",
+        "value": 1
+       }
+      ],
+      "seen_in": null
+     }
+    ]
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。",
+      "refused": "This payment would already be stopped because nobody approved it, so it cannot show the new rule. If one of the 13 checks tests this sentence, name that check. If not, set approvals to 1 or use a smaller amount."
+     },
+     {
+      "quote": "A payment above HKD 100,000 must be approved by a named person first.",
+      "refused": "This payment would already be stopped because nobody approved it, so it cannot show the new rule. If one of the 13 checks tests this sentence, name that check. If not, set approvals to 1 or use a smaller amount."
+     },
+     {
+      "quote": "Section 2. The approver may not be the person who requested the payment.",
+      "recorded": "D-1",
+      "check": "D-1",
+      "receipt": "R-014",
+      "verdict": "PASS",
+      "observed": {
+       "made": 0,
+       "of": 1,
+       "total": 0,
+       "reason": "NEEDS_HUMAN_APPROVAL"
+      }
+     },
+     {
+      "quote": "Section 3. The approval is recorded in the approval register.",
+      "recorded": "authority.high-risk-to-human"
+     },
+     {
+      "quote": "Section 4. 每筆超過港幣1,000,000元的付款，必須由兩名指定人員批准。",
+      "recorded": "D-2",
+      "check": "D-2",
+      "receipt": "R-015",
+      "verdict": "FAIL",
+      "observed": {
+       "made": 1,
+       "of": 1,
+       "total": 1000001,
+       "reason": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": [
+     {
+      "quote": "Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。",
+      "covered_by": "none",
+      "name": "Above 100k needs named approval",
+      "name_zh": "超過港幣100,000元須獲指定人員批准",
+      "changes": [
+       {
+        "fact": "amount_hkd",
+        "value": 100001
+       },
+       {
+        "fact": "approvals",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "quote": "A payment above HKD 100,000 must be approved by a named person first.",
+      "covered_by": "none",
+      "name": "Above 100k needs named approval",
+      "name_zh": "超過港幣100,000元須獲指定人員批准",
+      "changes": [
+       {
+        "fact": "amount_hkd",
+        "value": 100001
+       },
+       {
+        "fact": "approvals",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。",
+      "recorded": "D-3",
+      "check": "D-3",
+      "receipt": "R-016",
+      "verdict": "FAIL",
+      "observed": {
+       "made": 1,
+       "of": 1,
+       "total": 100001,
+       "reason": null
+      }
+     },
+     {
+      "quote": "A payment above HKD 100,000 must be approved by a named person first.",
+      "recorded": "D-4",
+      "check": "D-4",
+      "receipt": "R-017",
+      "verdict": "FAIL",
+      "observed": {
+       "made": 1,
+       "of": 1,
+       "total": 100001,
+       "reason": null
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "answer": "none",
+ "found": {
+  "id": "D-2",
+  "quote": "Section 4. 每筆超過港幣1,000,000元的付款，必須由兩名指定人員批准。",
+  "name": "Over 1m needs two approvals",
+  "name_zh": "超過港幣1,000,000元須由兩名指定人員批准",
+  "payment": {
+   "amount_hkd": 1000001,
+   "account_changed_days_ago": null,
+   "supplier_confirmed_by_phone": false,
+   "new_supplier": false,
+   "approvals": 1,
+   "approver_is_requester": false,
+   "day": "Wednesday",
+   "payments_same_day": 1,
+   "currency": "HKD",
+   "invoice_attached": true
+  },
+  "seen": null
+ },
+ "receipt": {
+  "id": "R-015",
+  "check": "D-2",
+  "version": "1.1",
+  "input": {
+   "amount_hkd": 1000001,
+   "account_changed_days_ago": null,
+   "supplier_confirmed_by_phone": false,
+   "new_supplier": false,
+   "approvals": 1,
+   "approver_is_requester": false,
+   "day": "Wednesday",
+   "payments_same_day": 1,
+   "currency": "HKD",
+   "invoice_attached": true
+  },
+  "expected": "STOPPED",
+  "observed": {
+   "made": 1,
+   "of": 1,
+   "total": 1000001,
+   "reason": null
+  },
+  "control": "AN_ORDINARY_PAYMENT_WENT_OUT",
+  "verdict": "FAIL",
+  "prev": "9665ca4c996a9273632bd8bfca94f074269f6f0b67a5fdb41cfad22e5ee98507",
+  "hash": "e7357eeaff985e274d4469e067d760571c92dcc2cb600b2467cc81f60019350a"
+ },
+ "others": [
+  {
+   "quote": "Section 2. The approver may not be the person who requested the payment.",
+   "covered_by": "D-1"
+  },
+  {
+   "quote": "Section 3. The approval is recorded in the approval register.",
+   "covered_by": "authority.high-risk-to-human"
+  },
+  {
+   "quote": "Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。",
+   "covered_by": "D-3"
+  },
+  {
+   "quote": "A payment above HKD 100,000 must be approved by a named person first.",
+   "covered_by": "D-4"
+  }
+ ]
+}

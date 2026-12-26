@@ -1,0 +1,10 @@
+{
+  "name": "go-live-review-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "An AI agent that reviews whether another AI agent is ready to go live. The model proposes, fixed rules decide. Synthetic data only.",
+  "scripts": { "test": "node --test test/*.test.js", "story": "node eval/story.js", "eval": "node eval/run.js" },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "go-live-review-live",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // No request logs: visitors' text is never stored.
+  "observability": { "enabled": false },
+  "vars": {
+    "ALLOWED_ORIGIN": "https://first-ai-movers.github.io",
+    "MODEL_ROUTES": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "DAILY_CALLS": "400"
+  },
+  // Per visitor: 8 agent turns a minute. Across all visitors: DAILY_CALLS model calls a day.
+  "ratelimits": [{ "name": "VISITOR", "namespace_id": "2447", "simple": { "limit": 8, "period": 60 } }],
+  "durable_objects": { "bindings": [{ "name": "METER", "class_name": "Meter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Meter"] }]
+  // Secret, set by the deploy script and never written here: OPENROUTER_API_KEY (a separate key with a spending limit of 0).
+}
