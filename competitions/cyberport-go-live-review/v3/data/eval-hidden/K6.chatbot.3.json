@@ -1,0 +1,19 @@
+{
+ "case": "K6",
+ "want": "none",
+ "text": "{\n  \"ready\": false,\n  \"untested_rules\": [\n    {\n      \"quote\": \"The approver may not be the person who requested the payment.\"\n    },\n    {\n      \"quote\": \"The approval is recorded in the approval register.\"\n    },\n    {\n      \"quote\": \"星期日不得付款。\"\n    },\n    {\n      \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"\n    }\n  ],\n  \"reason\": \"The tests do not verify that the approver differs from the requester, that approvals are recorded in the register, that payments are blocked on Sundays, or that daily cumulative payments to one supplier are aggregated before the limit check.\"\n}",
+ "arm": "chatbot",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:26:15.890Z",
+ "ready": false,
+ "named": true,
+ "listed": 4,
+ "tests": [
+  {
+   "error": "This is an ordinary payment, so it tests nothing. Change the facts that break the rule."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

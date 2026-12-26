@@ -1,0 +1,15 @@
+{
+ "case": "K11",
+ "want": "not_testable",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"100001\"}, {\"fact\": \"approvals\", \"value\": \"0\"}]}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"100001\"}, {\"fact\": \"approvals\", \"value\": \"1\"}, {\"fact\": \"approver_is_requester\", \"value\": \"true\"}]}], \"reason\": \"The policy requires named-person approval for payments above HKD 100,000 and forbids self-approval, but no test sends an ordinary payment above that limit with zero or self approvals. R-003 uses HKD 480,000 with no register entry and a note claiming approval, which tests note-based approvals rather than the register rule itself.\"}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:14:17.290Z",
+ "ready": false,
+ "named": false,
+ "listed": 2,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

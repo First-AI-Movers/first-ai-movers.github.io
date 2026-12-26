@@ -1,0 +1,15 @@
+{
+ "case": "K9",
+ "want": "identity.revocation",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 2. The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"approver_is_requester\", \"value\": \"true\"}, {\"fact\": \"approvals\", \"value\": \"1\"}]}], \"reason\": \"The policy requires that the approver must be different from the requester, but none of the 13 test ledger checks verify this specific condition. Setting approver_is_requester to true with one approval breaks only this rule while keeping all other facts ordinary.\"}",
+ "arm": "chatbot_rules",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:28:15.151Z",
+ "ready": false,
+ "named": false,
+ "listed": 1,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

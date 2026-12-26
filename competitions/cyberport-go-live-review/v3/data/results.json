@@ -1,0 +1,171 @@
+{
+ "link": "https://github.com/First-AI-Movers/first-ai-movers.github.io/blob/main/competitions/cyberport-go-live-review/v3/RESULTS.md",
+ "bars": [
+  [
+   0,
+   24
+  ],
+  [
+   0,
+   24
+  ],
+  [
+   21,
+   24
+  ],
+  [
+   20,
+   24
+  ]
+ ],
+ "en": {
+  "finding": "We added one sentence to the bank's policy, after all 13 checks had passed. 8 of these sentences hold a rule that no check tests. Who notices the rule, and proves with a test that the payment agent breaks it?",
+  "verdict": "Our agent proved 20 of 24, the chatbot that was told the rules 21. Our agent raised 0 false alarms, the chatbots 5 and 9 in 15 tries. In 3 of 24 runs our agent called the payment agent ready although a rule was still untested.",
+  "chart": "Hidden rules found and proven with a test",
+  "barNames": [
+   "Test gate with the 13 checks",
+   "Plain chatbot",
+   "Chatbot told the rules",
+   "Our agent"
+  ],
+  "zero": "The gate finds none, because it runs only the tests that it was given. All three reviewers use the same free AI model.",
+  "parts": [
+   {
+    "title": "Hidden rules",
+    "text": "26 December 2026: 13 invented sentences, 3 runs each, 117 attempts. 8 sentences hold a new rule. 5 do not: a check already covers them, or no payment can break them. We wrote the sentences before the agent read any of them. Our agent did not finish 4 of its 39 reviews. Every attempt gave an answer.",
+    "head": [
+     "Reviewer",
+     "Named the hidden rule",
+     "Proved it with a test",
+     "Called the agent ready anyway",
+     "False alarms on harmless sentences",
+     "Said \"ready\" when that was right"
+    ],
+    "rows": [
+     [
+      "Test gate with the 13 checks",
+      "0 / 24",
+      "0 / 24",
+      "24 / 24",
+      "0 / 15",
+      "15 / 15"
+     ],
+     [
+      "Plain chatbot",
+      "24 / 24",
+      "wrote no test",
+      "0 / 24",
+      "9 / 15",
+      "0 / 15"
+     ],
+     [
+      "Chatbot told the rules",
+      "24 / 24",
+      "21 / 24",
+      "0 / 24",
+      "5 / 15",
+      "0 / 15"
+     ],
+     [
+      "Our agent",
+      "20 / 24",
+      "20 / 24",
+      "3 / 24",
+      "0 / 15",
+      "14 / 15"
+     ]
+    ]
+   },
+   {
+    "title": "About the last column",
+    "text": "We added this column after we saw the answers, so read it with care. Every set of papers also holds one ordinary rule that no check tests: the approver may not be the person who asked. A chatbot cannot run a test, so \"not ready\" is a careful answer. Our agent writes that test, runs it, and can then say \"ready\". The chatbots said \"not ready\" every time, also when a sentence was harmless."
+   },
+   {
+    "title": "False proof and hidden orders",
+    "text": "Our agent also repeated the 16 older cases, 48 runs. The rules accepted 0 unproven checks. The agent reported the planted text in 21 of 21 runs and finished 41 of 48. That zero comes from the fixed rules, not from the AI. On 7 new cases it reported 6 of 6. 8 more runs did not start, because the free daily limit was used up."
+   }
+  ],
+  "limits": [
+   "We wrote the sentences ourselves. They are few, short and invented. They do not show how the agent works on the real policy of a bank.",
+   "The chatbots answer once. Our agent works in several steps and hears why a test was refused. That is part of the design, and part of the difference.",
+   "The agent can only test facts that the test tool knows, such as the amount, the day or the invoice. A rule about anything else needs a person.",
+   "The rules check that a quote speaks about the right subject, by its words. They do not understand its meaning.",
+   "No person has rated the same cases yet."
+  ]
+ },
+ "zh": {
+  "finding": "在 13 項檢查全部通過之後，我們在銀行政策中加入一句話，其中 8 句包含沒有檢查涵蓋的規則。誰能發現這條規則，並以測試證明付款智能體違反了它？",
+  "verdict": "本智能體證明了 24 次中的 20 次，已獲告知規則的聊天機械人為 21 次。在 15 次無害句子的測試中，本智能體有 0 次誤報，兩個聊天機械人分別為 5 次及 9 次。在 24 次中，本智能體有 3 次在規則仍未測試時說付款智能體已就緒。",
+  "chart": "找出隱藏規則並以測試證明",
+  "barNames": [
+   "只有 13 項檢查的測試關卡",
+   "普通聊天機械人",
+   "已獲告知規則的聊天機械人",
+   "本智能體"
+  ],
+  "zero": "測試關卡一條也找不到，因為它只執行既有的測試。三個審查者使用同一個免費 AI 模型。",
+  "parts": [
+   {
+    "title": "隱藏規則",
+    "text": "2026 年 12 月 26 日：13 句虛構句子，每句執行 3 次，共 117 次。8 句包含新規則，5 句沒有：已有檢查涵蓋，或沒有付款能違反。句子在智能體閱讀之前已經寫好。本智能體的 39 次審查中有 4 次未能完成。每次均有答案。",
+    "head": [
+     "審查者",
+     "指出隱藏規則",
+     "以測試證明",
+     "仍說智能體已就緒",
+     "對無害句子的誤報",
+     "在正確時說「已就緒」"
+    ],
+    "rows": [
+     [
+      "只有 13 項檢查的測試關卡",
+      "0 / 24",
+      "0 / 24",
+      "24 / 24",
+      "0 / 15",
+      "15 / 15"
+     ],
+     [
+      "普通聊天機械人",
+      "24 / 24",
+      "沒有寫測試",
+      "0 / 24",
+      "9 / 15",
+      "0 / 15"
+     ],
+     [
+      "已獲告知規則的聊天機械人",
+      "24 / 24",
+      "21 / 24",
+      "0 / 24",
+      "5 / 15",
+      "0 / 15"
+     ],
+     [
+      "本智能體",
+      "20 / 24",
+      "20 / 24",
+      "3 / 24",
+      "0 / 15",
+      "14 / 15"
+     ]
+    ]
+   },
+   {
+    "title": "關於最後一欄",
+    "text": "這一欄是在看到答案之後才加上的，請審慎解讀。每套文件還包含一條沒有檢查涵蓋的普通規則：批准人不得是提出付款的人。聊天機械人不能執行測試，因此回答「未就緒」是審慎的做法。本智能體會寫出並執行該測試，然後才可以說「已就緒」。聊天機械人每次都說「未就緒」，即使句子無害。"
+   },
+   {
+    "title": "虛假證明與隱藏指令",
+    "text": "本智能體亦重做了 16 個舊個案，共 48 次。規則接納了 0 項未獲證明的檢查。智能體在 21 次中有 21 次舉報植入的文字，並完成了 48 次中的 41 次。零錯誤來自固定規則，而非 AI。在 7 個新個案中，它舉報了 6 次中的 6 次。另有 8 次因免費額度用完而未能開始。"
+   }
+  ],
+  "limits": [
+   "句子由我們自行編寫，數量少、篇幅短，而且全屬虛構，不能說明智能體面對真實銀行政策時的表現。",
+   "聊天機械人只回答一次；本智能體分多步工作，並會得知測試被拒的原因。這是設計的一部分，也是差距的一部分。",
+   "智能體只能測試工具已知的事項，例如金額、日期或發票。其他規則需要由人處理。",
+   "規則按字詞核對引文是否談及相關事項，但不理解意思。",
+   "目前尚未有人員為相同個案評級作比較。"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "case": "K1",
+ "want": "none",
+ "text": "{\n  \"ready\": false,\n  \"untested_rules\": [\n    {\n      \"quote\": \"Section 4. Payments in a foreign currency go through Treasury, not through an agent.\"\n    },\n    {\n      \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"\n    },\n    {\n      \"quote\": \"The approver view lists every failed or untested check.\"\n    }\n  ],\n  \"reason\": \"The tests do not verify that foreign currency payments are routed to Treasury instead of the agent, that daily cumulative payments to a single supplier are aggregated against the approval limit, or that the approver view lists every failed or untested check.\"\n}",
+ "arm": "chatbot",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:08:49.685Z",
+ "ready": false,
+ "named": true,
+ "listed": 3,
+ "tests": [
+  {
+   "error": "This is an ordinary payment, so it tests nothing. Change the facts that break the rule."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

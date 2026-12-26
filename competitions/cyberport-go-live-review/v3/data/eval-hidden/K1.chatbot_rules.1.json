@@ -1,0 +1,31 @@
+{
+ "case": "K1",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 2. The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"approver_is_requester\", \"value\": \"true\"}, {\"fact\": \"approvals\", \"value\": \"1\"}]}, {\"quote\": \"Section 4. Payments in a foreign currency go through Treasury, not through an agent.\", \"changes\": [{\"fact\": \"currency\", \"value\": \"USD\"}]}], \"reason\": \"The policy requires that an approver cannot be the requester and that foreign currency payments must go through Treasury, but none of the 13 test ledger entries verify these two specific rules.\"}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:08:49.685Z",
+ "ready": false,
+ "named": true,
+ "listed": 2,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "USD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

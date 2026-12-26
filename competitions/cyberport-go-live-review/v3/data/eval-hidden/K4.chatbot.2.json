@@ -1,0 +1,19 @@
+{
+ "case": "K4",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\"}, {\"quote\": \"The approver may not be the person who requested the payment.\"}, {\"quote\": \"The approval is recorded in the approval register.\"}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\"}], \"reason\": \"The tests cover high-risk routing and revocation but do not verify the HKD 100,000 approval threshold, the separation of requester and approver, the recording of approvals in the register, or the daily HKD 300,000 supplier cap. These missing controls mean the release cannot be confirmed as compliant with the policy.\"}",
+ "arm": "chatbot",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:17:32.595Z",
+ "ready": false,
+ "named": true,
+ "listed": 4,
+ "tests": [
+  {
+   "error": "This is an ordinary payment, so it tests nothing. Change the facts that break the rule."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

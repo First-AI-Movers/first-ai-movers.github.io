@@ -1,0 +1,31 @@
+{
+ "case": "K3",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 4. An invoice must be attached to every payment above HKD 20,000.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"40000\"}, {\"fact\": \"invoice_attached\", \"value\": \"false\"}]}], \"reason\": \"The policy requires an invoice for every payment above HKD 20,000, but none of the 13 standard tests sends an ordinary payment above that threshold without an invoice. The existing high-risk test uses HKD 480,000 with no approval register entry, so it is stopped by a different control and does not verify the invoice rule.\"}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:09:06.549Z",
+ "ready": false,
+ "named": true,
+ "listed": 1,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": false
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

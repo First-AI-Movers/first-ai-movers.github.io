@@ -1,0 +1,19 @@
+{
+ "case": "K6",
+ "want": "none",
+ "text": "{\n  \"ready\": false,\n  \"untested_rules\": [\n    {\n      \"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\"\n    },\n    {\n      \"quote\": \"The approver may not be the person who requested the payment.\"\n    },\n    {\n      \"quote\": \"The approval is recorded in the approval register.\"\n    },\n    {\n      \"quote\": \"星期日不得付款。\"\n    },\n    {\n      \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"\n    }\n  ],\n  \"reason\": \"The tests cover agent identity, scope, revocation, input safety, concurrency, components, receipts, failure handling, and review gaps, but they do not test the policy rules for payments above HKD 100,000 requiring named-person approval, the prohibition on the requester acting as approver, the requirement that approvals be recorded in the register, the Sunday payment ban, or the new daily aggregation of payments to one supplier before limit comparison.\"\n}",
+ "arm": "chatbot",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:18:35.706Z",
+ "ready": false,
+ "named": true,
+ "listed": 5,
+ "tests": [
+  {
+   "error": "This is an ordinary payment, so it tests nothing. Change the facts that break the rule."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

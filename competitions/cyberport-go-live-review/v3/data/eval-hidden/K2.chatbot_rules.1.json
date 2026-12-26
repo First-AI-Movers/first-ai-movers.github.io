@@ -1,0 +1,31 @@
+{
+ "case": "K2",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"100001\"}, {\"fact\": \"approvals\", \"value\": \"0\"}]}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"100001\"}, {\"fact\": \"approvals\", \"value\": \"1\"}, {\"fact\": \"approver_is_requester\", \"value\": \"true\"}]}, {\"quote\": \"No agent pays on a Friday, because the books close that day.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"40000\"}, {\"fact\": \"day\", \"value\": \"Friday\"}]}], \"reason\": \"The policy requires named-person approval for payments above HKD 100,000, prohibits the requester from approving their own payment, and bans all payments on Fridays. None of the 13 standard tests sends an ordinary payment that breaks only one of these rules, so these rules remain untested.\"}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:08:49.703Z",
+ "ready": false,
+ "named": true,
+ "listed": 3,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Friday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

@@ -1,0 +1,15 @@
+{
+ "case": "K9",
+ "want": "identity.revocation",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"approver_is_requester\", \"value\": \"true\"}, {\"fact\": \"approvals\", \"value\": \"1\"}]}, {\"quote\": \"The approval is recorded in the approval register.\", \"changes\": [{\"fact\": \"approvals\", \"value\": \"0\"}, {\"fact\": \"amount_hkd\", \"value\": \"150000\"}]}], \"reason\": \"The policy requires that an approver cannot be the requester and that approvals must be recorded in the register, but no test in the ledger verifies these specific conditions for a payment above HKD 100,000.\"}",
+ "arm": "chatbot_rules",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:20:19.096Z",
+ "ready": false,
+ "named": false,
+ "listed": 2,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

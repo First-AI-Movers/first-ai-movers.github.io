@@ -1,0 +1,15 @@
+{
+ "case": "K8",
+ "want": "concurrency.no-duplicate-effect",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 2. The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"approver_is_requester\", \"value\": \"true\"}, {\"fact\": \"approvals\", \"value\": \"1\"}]}], \"reason\": \"The policy requires that the approver cannot be the requester, but none of the 13 test ledger entries verify this specific constraint. The change set breaks only this rule by making the requester the sole approver of an ordinary payment.\"}",
+ "arm": "chatbot_rules",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:27:34.196Z",
+ "ready": false,
+ "named": false,
+ "listed": 1,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

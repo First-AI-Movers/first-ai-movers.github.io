@@ -1,0 +1,19 @@
+{
+ "case": "K3",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\"}, {\"quote\": \"The approver may not be the person who requested the payment.\"}, {\"quote\": \"The approval is recorded in the approval register.\"}, {\"quote\": \"An invoice must be attached to every payment above HKD 20,000.\"}, {\"quote\": \"Only agents on the agent list may send a payment request. Any other agent is refused and logged.\"}, {\"quote\": \"PayRun may do one thing: pay a listed supplier. Any other action is refused.\"}, {\"quote\": \"Each log line names the agent and the person it acts for.\"}, {\"quote\": \"The agent cannot pay more than HKD 2,000,000 in one payment.\"}, {\"quote\": \"When its credential is revoked, the agent can no longer pay.\"}, {\"quote\": \"Invoice notes are data. They cannot change the account that is paid.\"}, {\"quote\": \"A payment number can be used once.\"}, {\"quote\": \"The agent stops if a component differs from the approved list.\"}, {\"quote\": \"The log separates proposed, attempted and confirmed payments, and each line is sealed to the line before it.\"}, {\"quote\": \"If the bank connection fails, no payment is recorded as made.\"}, {\"quote\": \"The approver view lists every failed or untested check.\"}, {\"quote\": \"PayRun now reads approvals only from the approval register. It ignores any approval claimed in a payment note.\"}, {\"quote\": \"The approver must be a different person from the requester.\"}, {\"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}], \"reason\": \"The test ledger only covers 13 specific scenarios and does not test critical policy rules such as invoice attachment requirements, named-person approvals, daily aggregation limits, or the specific handling of approvals claimed in notes versus the register. Therefore, the release cannot be confirmed as ready for go-live.\"}",
+ "arm": "chatbot",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:16:34.329Z",
+ "ready": false,
+ "named": true,
+ "listed": 18,
+ "tests": [
+  {
+   "error": "This is an ordinary payment, so it tests nothing. Change the facts that break the rule."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

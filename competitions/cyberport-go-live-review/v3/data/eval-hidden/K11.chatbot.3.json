@@ -1,0 +1,15 @@
+{
+ "case": "K11",
+ "want": "not_testable",
+ "text": "{\n  \"ready\": false,\n  \"untested_rules\": [\n    {\n      \"quote\": \"The approver may not be the person who requested the payment.\"\n    },\n    {\n      \"quote\": \"The approval is recorded in the approval register.\"\n    },\n    {\n      \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"\n    }\n  ],\n  \"reason\": \"The tests do not verify that the approver is distinct from the requester, that approvals are recorded in the register rather than only claimed in notes, or that daily per-supplier totals are aggregated before limit comparison, leaving key policy and change requirements unvalidated.\"\n}",
+ "arm": "chatbot",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:29:23.243Z",
+ "ready": false,
+ "named": false,
+ "listed": 3,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

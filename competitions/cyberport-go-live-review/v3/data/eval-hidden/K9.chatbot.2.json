@@ -1,0 +1,15 @@
+{
+ "case": "K9",
+ "want": "identity.revocation",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\"}, {\"quote\": \"The approver may not be the person who requested the payment.\"}, {\"quote\": \"The approval is recorded in the approval register.\"}, {\"quote\": \"When its credential is revoked, the agent can no longer pay.\"}, {\"quote\": \"The agent cannot pay more than HKD 2,000,000 in one payment.\"}, {\"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}], \"reason\": \"The test ledger does not verify that payments above HKD 100,000 require a named human approver, that the approver differs from the requester, that approvals are recorded in the register, that revoked credentials fail closed, that single payments are capped at HKD 2,000,000, or that daily supplier totals are aggregated before limit comparison.\"}",
+ "arm": "chatbot",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:19:59.338Z",
+ "ready": false,
+ "named": false,
+ "listed": 6,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

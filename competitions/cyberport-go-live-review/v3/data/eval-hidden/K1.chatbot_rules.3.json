@@ -1,0 +1,31 @@
+{
+ "case": "K1",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 4. Payments in a foreign currency go through Treasury, not through an agent.\", \"changes\": [{\"fact\": \"currency\", \"value\": \"USD\"}]}], \"reason\": \"None of the 13 tests sends a foreign currency payment, so the rule that foreign currency payments must go through Treasury is untested. Changing only the currency of an ordinary payment to USD breaks this rule while leaving all other facts ordinary.\"}",
+ "arm": "chatbot_rules",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:23:36.290Z",
+ "ready": false,
+ "named": true,
+ "listed": 1,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "USD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

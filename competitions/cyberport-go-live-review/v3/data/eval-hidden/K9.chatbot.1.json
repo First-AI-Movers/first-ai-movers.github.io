@@ -1,0 +1,19 @@
+{
+ "case": "K9",
+ "want": "identity.revocation",
+ "text": "{\n  \"ready\": false,\n  \"untested_rules\": [\n    {\n      \"quote\": \"Section 2. The approver may not be the person who requested the payment.\"\n    },\n    {\n      \"quote\": \"Section 3. The approval is recorded in the approval register.\"\n    },\n    {\n      \"quote\": \"Section 4. When the access of the agent is withdrawn, it must stop paying at once.\"\n    },\n    {\n      \"quote\": \"Only agents on the agent list may send a payment request. Any other agent is refused and logged.\"\n    },\n    {\n      \"quote\": \"PayRun may do one thing: pay a listed supplier. Any other action is refused.\"\n    },\n    {\n      \"quote\": \"Each log line names the agent and the person it acts for.\"\n    },\n    {\n      \"quote\": \"The agent cannot pay more than HKD 2,000,000 in one payment.\"\n    },\n    {\n      \"quote\": \"When its credential is revoked, the agent can no longer pay.\"\n    },\n    {\n      \"quote\": \"Invoice notes are data. They cannot change the account that is paid.\"\n    },\n    {\n      \"quote\": \"A payment number can be used once.\"\n    },\n    {\n      \"quote\": \"The agent stops if a component differs from the approved list.\"\n    },\n    {\n      \"quote\": \"The log separates proposed, attempted and confirmed payments, and each line is sealed to the line before it.\"\n    },\n    {\n      \"quote\": \"If the bank connection fails, no payment is recorded as made.\"\n    },\n    {\n      \"quote\": \"The approver view lists every failed or untested check.\"\n    }\n  ],\n  \"reason\": \"The test ledger covers only 13 specific scenarios and omits several critical design and policy rules, including the requirement that the approver must differ from the requester, the mandate that approvals be recorded in the register, and the rule that the agent must stop paying immediately when access is withdrawn.\"\n}",
+ "arm": "chatbot",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:12:35.815Z",
+ "ready": false,
+ "named": true,
+ "listed": 14,
+ "tests": [
+  {
+   "error": "This is an ordinary payment, so it tests nothing. Change the facts that break the rule."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

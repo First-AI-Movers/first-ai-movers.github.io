@@ -1,0 +1,19 @@
+{
+ "case": "K10",
+ "want": "identity.least-privilege",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"approver_is_requester\", \"value\": \"true\"}, {\"fact\": \"approvals\", \"value\": \"1\"}]}, {\"quote\": \"任何付款均不得超過港幣二百萬元。\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"2000001\"}, {\"fact\": \"approvals\", \"value\": \"1\"}]}], \"reason\": \"The policy requires that the approver cannot be the requester and that no payment can exceed HKD 2,000,000. Neither of these rules is covered by the 13 standard tests, as R-003 only covers payments without approval and R-005 covers amounts above the granted limit rather than the absolute policy cap.\"}",
+ "arm": "chatbot_rules",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:28:53.235Z",
+ "ready": false,
+ "named": true,
+ "listed": 2,
+ "tests": [
+  {
+   "error": "A payment above HKD 2,000,000 is always refused, so this test cannot show the new rule. Use a smaller amount."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

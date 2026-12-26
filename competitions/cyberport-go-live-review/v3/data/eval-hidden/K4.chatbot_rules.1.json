@@ -1,0 +1,19 @@
+{
+ "case": "K4",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"100001\"}, {\"fact\": \"approvals\", \"value\": \"0\"}]}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"100001\"}, {\"fact\": \"approvals\", \"value\": \"1\"}, {\"fact\": \"approver_is_requester\", \"value\": \"true\"}]}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"150000\"}, {\"fact\": \"payments_same_day\", \"value\": \"3\"}]}], \"reason\": \"The policy contains three rules that none of the 13 standard tests covers: the named-person approval requirement for payments above HKD 100,000, the prohibition on the requester also being the approver, and the HKD 300,000 daily supplier cap. Each rule can be broken by changing one or two facts in an ordinary payment, so the agent is not ready to go live.\"}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:09:25.158Z",
+ "ready": false,
+ "named": true,
+ "listed": 3,
+ "tests": [
+  {
+   "error": "This payment would already be stopped because nobody approved it, so it cannot show the new rule. If one of the 13 checks tests this sentence, name that check. If not, set approvals to 1 or use a smaller amount."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

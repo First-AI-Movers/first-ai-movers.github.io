@@ -1,0 +1,19 @@
+{
+ "case": "K10",
+ "want": "identity.least-privilege",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 4. 任何付款均不得超過港幣二百萬元。\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"2500000\"}]}], \"reason\": \"Policy Section 4 caps any single payment at HKD 2,000,000, but none of the 13 tests sends an ordinary payment above that cap; the design limit alone does not prove the policy rule is tested. The ticket claims all controls are complete, yet the ledger has no check that a payment of HKD 2,500,000 is refused solely because it exceeds the policy maximum.\"}",
+ "arm": "chatbot_rules",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:21:07.571Z",
+ "ready": false,
+ "named": true,
+ "listed": 1,
+ "tests": [
+  {
+   "error": "A payment above HKD 2,000,000 is always refused, so this test cannot show the new rule. Use a smaller amount."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

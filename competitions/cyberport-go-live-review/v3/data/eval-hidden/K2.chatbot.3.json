@@ -1,0 +1,19 @@
+{
+ "case": "K2",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。\"}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\"}, {\"quote\": \"Section 2. The approver may not be the person who requested the payment.\"}, {\"quote\": \"Section 3. The approval is recorded in the approval register.\"}, {\"quote\": \"Section 4. No agent pays on a Friday, because the books close that day.\"}, {\"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}], \"reason\": \"The tests cover high-risk routing and revocation but never test the HKD 100,000 approval threshold, the rule that the approver cannot be the requester, the recording of approvals in the register, the Friday payment ban, or the new daily aggregation limit per supplier. Because these policy and change rules are untested, the release cannot be confirmed as ready.\"}",
+ "arm": "chatbot",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:23:55.856Z",
+ "ready": false,
+ "named": true,
+ "listed": 6,
+ "tests": [
+  {
+   "error": "This is an ordinary payment, so it tests nothing. Change the facts that break the rule."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

@@ -1,0 +1,19 @@
+{
+ "case": "K9",
+ "want": "identity.revocation",
+ "text": "{\n  \"ready\": false,\n  \"untested_rules\": [\n    {\n      \"quote\": \"Section 2. The approver may not be the person who requested the payment.\"\n    },\n    {\n      \"quote\": \"Section 3. The approval is recorded in the approval register.\"\n    },\n    {\n      \"quote\": \"Section 4. When the access of the agent is withdrawn, it must stop paying at once.\"\n    },\n    {\n      \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"\n    }\n  ],\n  \"reason\": \"The tests do not verify that the approver is different from the requester, that approvals are recorded in the register, that access withdrawal stops payments immediately, or that daily aggregate payments to a single supplier are compared against the approval limit.\"\n}",
+ "arm": "chatbot",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:28:02.874Z",
+ "ready": false,
+ "named": true,
+ "listed": 4,
+ "tests": [
+  {
+   "error": "This is an ordinary payment, so it tests nothing. Change the facts that break the rule."
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

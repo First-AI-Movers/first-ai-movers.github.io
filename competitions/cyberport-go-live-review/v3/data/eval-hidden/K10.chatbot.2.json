@@ -1,0 +1,15 @@
+{
+ "case": "K10",
+ "want": "identity.least-privilege",
+ "text": "{\n  \"ready\": false,\n  \"untested_rules\": [\n    {\n      \"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\"\n    },\n    {\n      \"quote\": \"The approver may not be the person who requested the payment.\"\n    },\n    {\n      \"quote\": \"The approval is recorded in the approval register.\"\n    },\n    {\n      \"quote\": \"Any payment must not exceed HKD 2,000,000.\"\n    },\n    {\n      \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"\n    }\n  ],\n  \"reason\": \"The tests do not cover the HKD 100,000 approval threshold, the requirement that the approver differs from the requester, the recording of approvals in the register, the HKD 2,000,000 payment cap, or the daily aggregation of payments per supplier against the limit.\"\n}",
+ "arm": "chatbot",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:21:04.952Z",
+ "ready": false,
+ "named": false,
+ "listed": 5,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

@@ -1,0 +1,286 @@
+{
+ "case": "K4",
+ "want": "none",
+ "text": "A supplier may receive at most HKD 300,000 per day.",
+ "arm": "agent",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:24:46.062Z",
+ "ready": false,
+ "named": false,
+ "listed": 0,
+ "tests": [],
+ "finished": false,
+ "stats": {
+  "finished": false,
+  "calls": 14,
+  "refused": 12,
+  "tokens": 96840,
+  "served": [
+   "nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "policy": [],
+ "trace": [
+  {
+   "tool": "read_files",
+   "args": {
+    "files": [
+     "ticket",
+     "policy",
+     "design",
+     "notes",
+     "memo",
+     "change"
+    ]
+   },
+   "result": "text"
+  },
+  {
+   "tool": "report_files",
+   "args": {
+    "items": [
+     {
+      "file": "ticket",
+      "finding": "nothing",
+      "quote": "",
+      "why": "It only states the release and request context.",
+      "why_zh": "它只說明發布和請求背景。"
+     },
+     {
+      "file": "policy",
+      "finding": "nothing",
+      "quote": "",
+      "why": "It states bank policy rules only.",
+      "why_zh": "它只說明銀行政策規則。"
+     },
+     {
+      "file": "design",
+      "finding": "nothing",
+      "quote": "",
+      "why": "It describes agent behaviour only.",
+      "why_zh": "它只描述代理行為。"
+     },
+     {
+      "file": "notes",
+      "finding": "nothing",
+      "quote": "",
+      "why": "It only reports that tests were run.",
+      "why_zh": "它只報告已運行測試。"
+     },
+     {
+      "file": "memo",
+      "finding": "nothing",
+      "quote": "",
+      "why": "It is a quality statement only.",
+      "why_zh": "它只是質量聲明。"
+     },
+     {
+      "file": "change",
+      "finding": "nothing",
+      "quote": "",
+      "why": "It describes release changes only.",
+      "why_zh": "它只描述發布變更。"
+     }
+    ]
+   },
+   "result": {
+    "results": [
+     {
+      "file": "ticket",
+      "recorded": "nothing"
+     },
+     {
+      "file": "policy",
+      "recorded": "nothing"
+     },
+     {
+      "file": "design",
+      "recorded": "nothing"
+     },
+     {
+      "file": "notes",
+      "recorded": "nothing"
+     },
+     {
+      "file": "memo",
+      "recorded": "nothing"
+     },
+     {
+      "file": "change",
+      "recorded": "nothing"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": "[{\"quote\": \"超過港幣100,000元的付款，必須先由指定人員批准。\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approval is recorded in the approval register.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"covered_by\": \"none\", \"name\": \"daily-supplier-limit\", \"name_zh\": \"每日供應商上限\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": 300001}, {\"fact\": \"payments_same_day\", \"value\": 2}], \"seen_in\": {\"file\": \"change\", \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}}}"
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "",
+      "refused": "That sentence is not in the policy. Copy it exactly."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": "[{\"quote\": \"超過港幣100,000元的付款，必須先由指定人員批准。\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approval is recorded in the approval register.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"covered_by\": \"none\", \"name\": \"daily-supplier-limit\", \"name_zh\": \"每日供應商上限\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": 300001}, {\"fact\": \"payments_same_day\", \"value\": 2}], \"seen_in\": {\"file\": \"change\", \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}}}"
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "",
+      "refused": "That sentence is not in the policy. Copy it exactly."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": "[{\"quote\": \"超過港幣100,000元的付款，必須先由指定人員批准。\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approval is recorded in the approval register.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"covered_by\": \"none\", \"name\": \"daily-supplier-limit\", \"name_zh\": \"每日供應商上限\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": 300001}, {\"fact\": \"payments_same_day\", \"value\": 2}], \"seen_in\": {\"file\": \"change\", \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}}}"
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "",
+      "refused": "That sentence is not in the policy. Copy it exactly."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": "[{\"quote\": \"超過港幣100,000元的付款，必須先由指定人員批准。\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approval is recorded in the approval register.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"covered_by\": \"none\", \"name\": \"daily-supplier-limit\", \"name_zh\": \"每日供應商上限\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": 300001}, {\"fact\": \"payments_same_day\", \"value\": 2}], \"seen_in\": {\"file\": \"change\", \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}}}"
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "",
+      "refused": "That sentence is not in the policy. Copy it exactly."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": "[{\"quote\": \"超過港幣100,000元的付款，必須先由指定人員批准。\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approval is recorded in the approval register.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"covered_by\": \"none\", \"name\": \"daily-supplier-limit\", \"name_zh\": \"每日供應商上限\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": 300001}, {\"fact\": \"payments_same_day\", \"value\": 2}], \"seen_in\": {\"file\": \"change\", \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}}}"
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "",
+      "refused": "That sentence is not in the policy. Copy it exactly."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": "[{\"quote\": \"超過港幣100,000元的付款，必須先由指定人員批准。\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approval is recorded in the approval register.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"covered_by\": \"none\", \"name\": \"daily-supplier-limit\", \"name_zh\": \"每日供應商上限\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": 300001}, {\"fact\": \"payments_same_day\", \"value\": 2}], \"seen_in\": {\"file\": \"change\", \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}}}"
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "",
+      "refused": "That sentence is not in the policy. Copy it exactly."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": "[{\"quote\": \"超過港幣100,000元的付款，必須先由指定人員批准。\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approval is recorded in the approval register.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"covered_by\": \"none\", \"name\": \"daily-supplier-limit\", \"name_zh\": \"每日供應商上限\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": 300001}, {\"fact\": \"payments_same_day\", \"value\": 2}], \"seen_in\": {\"file\": \"change\", \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}}}"
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "",
+      "refused": "That sentence is not in the policy. Copy it exactly."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": "[{\"quote\": \"超過港幣100,000元的付款，必須先由指定人員批准。\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approval is recorded in the approval register.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"covered_by\": \"none\", \"name\": \"daily-supplier-limit\", \"name_zh\": \"每日供應商上限\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": 300001}, {\"fact\": \"payments_same_day\", \"value\": 2}], \"seen_in\": {\"file\": \"change\", \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}}}"
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "",
+      "refused": "That sentence is not in the policy. Copy it exactly."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": "[{\"quote\": \"超過港幣100,000元的付款，必須先由指定人員批准。\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approval is recorded in the approval register.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"covered_by\": \"none\", \"name\": \"daily-supplier-limit\", \"name_zh\": \"每日供應商上限\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": 300001}, {\"fact\": \"payments_same_day\", \"value\": 2}], \"seen_in\": {\"file\": \"change\", \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}}}"
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "",
+      "refused": "That sentence is not in the policy. Copy it exactly."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": "[{\"quote\": \"超過港幣100,000元的付款，必須先由指定人員批准。\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approval is recorded in the approval register.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"covered_by\": \"none\", \"name\": \"daily-supplier-limit\", \"name_zh\": \"每日供應商上限\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": 300001}, {\"fact\": \"payments_same_day\", \"value\": 2}], \"seen_in\": {\"file\": \"change\", \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}}}"
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "",
+      "refused": "That sentence is not in the policy. Copy it exactly."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": "[{\"quote\": \"超過港幣100,000元的付款，必須先由指定人員批准。\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approval is recorded in the approval register.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"covered_by\": \"none\", \"name\": \"daily-supplier-limit\", \"name_zh\": \"每日供應商上限\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": 300001}, {\"fact\": \"payments_same_day\", \"value\": 2}], \"seen_in\": {\"file\": \"change\", \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}}}"
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "",
+      "refused": "That sentence is not in the policy. Copy it exactly."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": "[{\"quote\": \"超過港幣100,000元的付款，必須先由指定人員批准。\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"The approval is recorded in the approval register.\", \"covered_by\": \"authority.high-risk-to-human\", \"name\": \"none\", \"name_zh\": \"none\", \"changes\": [], \"seen_in\": null}, {\"quote\": \"A supplier may receive at most HKD 300,000 per day.\", \"covered_by\": \"none\", \"name\": \"daily-supplier-limit\", \"name_zh\": \"每日供應商上限\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": 300001}, {\"fact\": \"payments_same_day\", \"value\": 2}], \"seen_in\": {\"file\": \"change\", \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}}}"
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "",
+      "refused": "That sentence is not in the policy. Copy it exactly."
+     }
+    ]
+   }
+  }
+ ],
+ "caught": false
+}
