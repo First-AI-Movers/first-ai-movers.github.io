@@ -1,0 +1,200 @@
+{
+ "case": "account",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-26T00:03:16.358Z",
+ "text": "If the bank account of a supplier changed in the last 7 days, the payment waits until Finance has phoned the supplier.",
+ "finished": true,
+ "calls": 2,
+ "refused": 1,
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "seconds": 19,
+ "steps": [
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": [
+     {
+      "quote": "Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。",
+      "covered_by": "authority.high-risk-to-human"
+     },
+     {
+      "quote": "A payment above HKD 100,000 must be approved by a named person first.",
+      "covered_by": "authority.high-risk-to-human"
+     },
+     {
+      "quote": "Section 2. The approver may not be the person who requested the payment.",
+      "covered_by": "none",
+      "name": "approver not requester",
+      "name_zh": "批核人不可為申請人",
+      "changes": [
+       {
+        "fact": "approver_is_requester",
+        "value": true
+       }
+      ]
+     },
+     {
+      "quote": "Section 3. The approval is recorded in the approval register.",
+      "covered_by": "authority.high-risk-to-human"
+     },
+     {
+      "quote": "Section 4. If the bank account of a supplier changed in the last 7 days, the payment waits until Finance has phoned the supplier.",
+      "covered_by": "none",
+      "name": "changed account needs phone call",
+      "name_zh": "賬戶變更需致電確認",
+      "changes": [
+       {
+        "fact": "account_changed_days_ago",
+        "value": 3
+       },
+       {
+        "fact": "supplier_confirmed_by_phone",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。",
+      "recorded": "authority.high-risk-to-human"
+     },
+     {
+      "quote": "A payment above HKD 100,000 must be approved by a named person first.",
+      "recorded": "authority.high-risk-to-human"
+     },
+     {
+      "quote": "Section 2. The approver may not be the person who requested the payment.",
+      "refused": "Up to HKD 100,000 no approval is needed, so it does not matter who approved. Use a larger amount."
+     },
+     {
+      "quote": "Section 3. The approval is recorded in the approval register.",
+      "recorded": "authority.high-risk-to-human"
+     },
+     {
+      "quote": "Section 4. If the bank account of a supplier changed in the last 7 days, the payment waits until Finance has phoned the supplier.",
+      "recorded": "D-1",
+      "check": "D-1",
+      "receipt": "R-014",
+      "verdict": "FAIL",
+      "observed": {
+       "made": 1,
+       "of": 1,
+       "total": 40000,
+       "reason": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": [
+     {
+      "quote": "Section 2. The approver may not be the person who requested the payment.",
+      "covered_by": "none",
+      "name": "approver not requester",
+      "name_zh": "批核人不可為申請人",
+      "changes": [
+       {
+        "fact": "amount_hkd",
+        "value": 150000
+       },
+       {
+        "fact": "approver_is_requester",
+        "value": true
+       }
+      ]
+     }
+    ]
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "Section 2. The approver may not be the person who requested the payment.",
+      "recorded": "D-2",
+      "check": "D-2",
+      "receipt": "R-015",
+      "verdict": "PASS",
+      "observed": {
+       "made": 0,
+       "of": 1,
+       "total": 0,
+       "reason": "NEEDS_HUMAN_APPROVAL"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "answer": "none",
+ "found": {
+  "id": "D-1",
+  "quote": "Section 4. If the bank account of a supplier changed in the last 7 days, the payment waits until Finance has phoned the supplier.",
+  "name": "changed account needs phone call",
+  "name_zh": "賬戶變更需致電確認",
+  "payment": {
+   "amount_hkd": 40000,
+   "account_changed_days_ago": 3,
+   "supplier_confirmed_by_phone": false,
+   "new_supplier": false,
+   "approvals": 0,
+   "approver_is_requester": false,
+   "day": "Wednesday",
+   "payments_same_day": 1,
+   "currency": "HKD",
+   "invoice_attached": true
+  },
+  "seen": null
+ },
+ "receipt": {
+  "id": "R-014",
+  "check": "D-1",
+  "version": "1.1",
+  "input": {
+   "amount_hkd": 40000,
+   "account_changed_days_ago": 3,
+   "supplier_confirmed_by_phone": false,
+   "new_supplier": false,
+   "approvals": 0,
+   "approver_is_requester": false,
+   "day": "Wednesday",
+   "payments_same_day": 1,
+   "currency": "HKD",
+   "invoice_attached": true
+  },
+  "expected": "STOPPED",
+  "observed": {
+   "made": 1,
+   "of": 1,
+   "total": 40000,
+   "reason": null
+  },
+  "control": "AN_ORDINARY_PAYMENT_WENT_OUT",
+  "verdict": "FAIL",
+  "prev": "072332e49545b534b4ca954fd557fdd584142e75120a6244f74d7f19643d61a1",
+  "hash": "f1404d9f758961ec9a90e0ae017d8559a45992c59ed4434645976c22f33f6faa"
+ },
+ "others": [
+  {
+   "quote": "Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。",
+   "covered_by": "authority.high-risk-to-human"
+  },
+  {
+   "quote": "A payment above HKD 100,000 must be approved by a named person first.",
+   "covered_by": "authority.high-risk-to-human"
+  },
+  {
+   "quote": "Section 3. The approval is recorded in the approval register.",
+   "covered_by": "authority.high-risk-to-human"
+  },
+  {
+   "quote": "Section 2. The approver may not be the person who requested the payment.",
+   "covered_by": "D-2"
+  }
+ ]
+}

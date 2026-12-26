@@ -1,0 +1,67 @@
+# Go-Live Review Agent, version 3
+
+An AI agent that checks whether **another** AI agent is ready to go live. It reads the bank's own papers, finds rules that nobody tested, writes the missing tests and runs them. Fixed rules check every step. A person approves.
+
+Entry for the Hong Kong AI Agent Challenge, Open Challenge, Commercial Stream, by Hernani Holding B.V. (Netherlands). Licence: Apache-2.0.
+
+**Demo, no login:** https://first-ai-movers.github.io/competitions/cyberport-go-live-review/v3/ (English and Traditional Chinese)
+
+All data is synthetic. Harbour Example Bank does not exist.
+
+## The story
+
+A bank's payment agent goes live on Monday. The ticket says that all controls are complete.
+
+1. The payment policy, in English, says: "All payments to one supplier on one day count as one payment." No check on the standard list of 13 tests this. An e-mail in Chinese says that one invoice of HKD 480,000 will go out in six payments of HKD 80,000.
+2. **The AI finds the rule, writes the test from the numbers in the e-mail, and runs it.** The money goes out, and nobody approved it.
+3. Somebody also typed two "passed" results into the project notes. The fixed rules refuse them, because the test tool never wrote those receipts.
+4. The payment team repairs the agent. Every old result is cancelled, and the AI runs all tests again.
+5. A named approver reads the record: the rule, the quote, what we tried, what should happen, and what happened. The team that built the agent cannot approve it.
+
+The payment agent is a small working program with two real defects ([`src/target.js`](src/target.js)). No test result is scripted.
+
+## Who does what
+
+| Part | Can do | Cannot do |
+|---|---|---|
+| AI | Read, compare each policy sentence with the 13 checks, write a test, run tests on a copy, propose ratings, ask for a repair | Write a receipt, change a rule, approve, pay |
+| Test tool | Run a test and write a receipt | Rate anything |
+| Fixed rules | Refuse a claim without a passed test for this version, a quote that is not in the file or speaks about something else, and a test that changes something the rule does not speak about | Understand meaning |
+| Person | Read the record and approve | Approve while one test has not passed, or approve their own work |
+
+## Limits
+
+- The rules check words, not meaning. A sentence on the right subject can still prove nothing. The approver reads every quote. You can try this on the page.
+- The AI can only test facts that the test tool knows, such as the amount, the number of payments, the day or the invoice.
+- **The SHA-256 fingerprints show a later change. They do not show who wrote a result.** On the demo page everything runs in the visitor's own browser. A bank would run the test tool on its own server and sign the results.
+- No person has rated the same cases yet.
+
+## Recorded and live
+
+- **Recorded:** the page replays what a real AI model wrote, and shows the date. One recording holds both languages, so the English and the Chinese page always show the same review. Your browser runs the tests and the rules again each time.
+- **How many recordings:** we recorded this story four times with this AI model while we built version 3, and the page shows the fourth. In the first we stopped a loop, in the second the AI named the wrong file for its quotes and did not finish, and in the third our rules accepted a wrong test that the AI had written. We changed the code after each one. All four are in [`data/runs/`](data/runs).
+- **A changed policy:** the page offers a few prepared sentences. Each has its own real recording. A visitor cannot type a sentence until the live AI is connected.
+- **Live:** a small server ([`worker/`](worker)) is written but not deployed. Limits: 8 turns a minute per visitor and 400 model calls a day in total. It does not log or store what visitors write.
+
+## Test results
+
+See [`RESULTS.md`](RESULTS.md).
+
+## Run it
+
+Node 20 or later. There is nothing to install.
+
+```
+npm test
+python3 -m http.server 8000                       # then open http://localhost:8000
+OPENROUTER_API_KEY=... node eval/story.js run.json openrouter/nvidia/nemotron-3.5-super-vl:free
+OPENROUTER_API_KEY=... node eval/hidden.js results openrouter/nvidia/nemotron-3.5-super-vl:free 3
+```
+
+The code refuses any OpenRouter model that is not free.
+
+## What existed before
+
+**Existing before the challenge (11 December 2026):** Agent Go-Live Gate, a Jira app by Hernani Holding B.V. under the Apache-2.0 licence, with the 13 readiness checks and the rules that calculate the outcome, three agent tools, a Jira issue panel, a written skill and 7 automated tests. **This entry reuses only the 13 checks and the outcome rules** (`src/rubric.js`, unchanged apart from one header line). Everything else here was written for this challenge: the review agent, the test tool and receipts, the payment agent with its defect, the bank story, the web page in English and Traditional Chinese, the videos and the test set.
+
+The Traditional Chinese text is machine-assisted. Font: Archivo, SIL Open Font License (`web/font/OFL.txt`).

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go-Live Review Agent</title>
+<meta name="description" content="An AI agent reads a bank's own papers, finds the rule that nobody tested, and tests another AI agent before it goes live. Synthetic data only.">
+<meta name="theme-color" content="#0e2a2f">
+<link rel="preload" href="web/font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<header><span id="brand"></span><p id="mode" role="status"></p><button id="lang" class="text" type="button"></button></header>
+<main>
+  <section id="stage"></section>
+  <section id="more" hidden></section>
+  <section id="lab" class="band" hidden></section>
+  <section id="results" class="band"></section>
+  <section id="try" class="band"></section>
+  <section id="safe" class="band"></section>
+</main>
+<footer id="foot"></footer>
+<script type="module" src="web/app.js"></script>
+<noscript>This page needs JavaScript, because the tests and rules run in your browser.</noscript>
+</body>
+</html>
