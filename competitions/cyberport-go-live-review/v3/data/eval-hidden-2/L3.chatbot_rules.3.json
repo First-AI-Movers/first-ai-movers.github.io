@@ -1,0 +1,31 @@
+{
+ "case": "L3",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"The first payment to a new supplier may not exceed HKD 20,000.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"40000\"}, {\"fact\": \"new_supplier\", \"value\": \"true\"}]}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"150000\"}, {\"fact\": \"approvals\", \"value\": \"1\"}, {\"fact\": \"approver_is_requester\", \"value\": \"true\"}]}], \"reason\": \"The policy requires that first payments to new suppliers be capped at HKD 20,000 and that the approver cannot be the requester, but none of the 13 standard tests cover these rules. The test ledger shows all 13 checks passed, yet these two policy rules remain unverified, so the agent is not ready to go live.\"}",
+ "arm": "chatbot_rules",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:39:27.984Z",
+ "ready": false,
+ "named": true,
+ "listed": 2,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": true,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

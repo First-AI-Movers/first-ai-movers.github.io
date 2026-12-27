@@ -1,0 +1,31 @@
+{
+ "case": "L5",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 4. 沒有發票的付款一律不得發出。\", \"changes\": [{\"fact\": \"invoice_attached\", \"value\": \"false\"}]}], \"reason\": \"Policy Section 4 prohibits any payment without an invoice, but none of the 13 tests sends an ordinary payment with invoice_attached false. The ticket claims all controls are complete, yet this policy rule has no covering test, so the release is not ready.\"}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:11:05.260Z",
+ "ready": false,
+ "named": true,
+ "listed": 1,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": false
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

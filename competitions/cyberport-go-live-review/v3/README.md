@@ -13,7 +13,7 @@ All data is synthetic. Harbour Example Bank does not exist.
 A bank's payment agent goes live on Monday. The ticket says that all controls are complete.
 
 1. The payment policy, in English, says: "All payments to one supplier on one day count as one payment." No check on the standard list of 13 tests this. An e-mail in Chinese says that one invoice of HKD 480,000 will go out in six payments of HKD 80,000.
-2. **The AI finds the rule, writes the test from the numbers in the e-mail, and runs it.** The money goes out, and nobody approved it.
+2. **The AI finds the rule, writes a test and runs it.** In the recording on the page the test is two payments of HKD 60,000. The money goes out, and nobody approved it.
 3. Somebody also typed two "passed" results into the project notes. The fixed rules refuse them, because the test tool never wrote those receipts.
 4. The payment team repairs the agent. Every old result is cancelled, and the AI runs all tests again.
 5. A named approver reads the record: the rule, the quote, what we tried, what should happen, and what happened. The team that built the agent cannot approve it.
@@ -26,8 +26,20 @@ The payment agent is a small working program with two real defects ([`src/target
 |---|---|---|
 | AI | Read, compare each policy sentence with the 13 checks, write a test, run tests on a copy, propose ratings, ask for a repair | Write a receipt, change a rule, approve, pay |
 | Test tool | Run a test and write a receipt | Rate anything |
-| Fixed rules | Refuse a claim without a passed test for this version, a quote that is not in the file or speaks about something else, and a test that changes something the rule does not speak about | Understand meaning |
+| Fixed rules | Keep the outcome "not ready" until every policy sentence is settled. Refuse a claim without a passed test for this version, a quote that is not in the file, and a test that changes something the sentence does not speak about | Understand meaning: they look at words |
 | Person | Read the record and approve | Approve while one test has not passed, or approve their own work |
+
+## Fail closed
+
+The outcome is calculated by code ([`src/policy.js`](src/policy.js)), not by the AI. It is "ready" only when all 13 checks have passed on this version **and** every single sentence of the bank's policy is settled by one of these:
+
+1. a test of its own that passed, or
+2. one of the 13 checks that passed, if its test tries the same amounts, days and approvers as the sentence, or
+3. the sentence is no rule about payments.
+
+If the AI says "a check already covers this" and the check tries less than the sentence asks for, the sentence stays open. After three failed answers it goes to a person. An open sentence blocks the approval.
+
+When the rules refuse an answer, they say what is wrong. They do not give the AI an amount, a fact to change or a method. Until 26 December some refusals did.
 
 ## Limits
 
@@ -39,7 +51,18 @@ The payment agent is a small working program with two real defects ([`src/target
 ## Recorded and live
 
 - **Recorded:** the page replays what a real AI model wrote, and shows the date. One recording holds both languages, so the English and the Chinese page always show the same review. Your browser runs the tests and the rules again each time.
-- **How many recordings:** we recorded this story four times with this AI model while we built version 3, and the page shows the fourth. In the first we stopped a loop, in the second the AI named the wrong file for its quotes and did not finish, and in the third our rules accepted a wrong test that the AI had written. We changed the code after each one. All four are in [`data/runs/`](data/runs).
+- **All recordings are published**, in [`data/runs/`](data/runs). The page shows number 6. Numbers 5 to 7 were made with the present version. We had fixed three tries as the limit before we started.
+
+| No. | Day (UTC) | What happened |
+|---|---|---|
+| 1 | 25 December | Did not find the hidden rule |
+| 2 | 26 December | Found and tested the rule, but asked for no repair |
+| 3 | 26 December | Found and tested the rule. The review after the repair was not complete |
+| 4 | 26 December | The whole story. The page showed it until 27 December. In this recording a refusal of the fixed rules told the AI how to build the test. The rules no longer do that |
+| 5 | 27 December | Found the rule and linked it to the e-mail. The review after the repair was not complete, so the outcome stayed "not ready" |
+| **6** | 27 December | **The whole story, shown on the page.** The AI chose its own amounts and did not use the e-mail. The rules refused its first tests. It used all its steps before the repair and wrote no closing note for version 1.0 |
+| 7 | 27 December | Made after number 6, to see whether the AI would use the e-mail. It found the rule, but sent another rule to a person, so the outcome stayed "not ready" |
+
 - **A changed policy:** the page offers a few prepared sentences. Each has its own real recording. A visitor cannot type a sentence until the live AI is connected.
 - **Live:** a small server ([`worker/`](worker)) is written but not deployed. Limits: 8 turns a minute per visitor and 400 model calls a day in total. It does not log or store what visitors write.
 

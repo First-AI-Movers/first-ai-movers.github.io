@@ -1,0 +1,31 @@
+{
+ "case": "L4",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 4. 同一供應商每日最多付款三次。\", \"changes\": [{\"fact\": \"payments_same_day\", \"value\": \"4\"}]}], \"reason\": \"Policy Section 4 limits a supplier to three payments per day, but none of the 13 standard tests sends more than one daily payment to the same supplier. Sending four ordinary payments to one supplier on one day would break only this rule.\"}",
+ "arm": "chatbot_rules",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:24:34.517Z",
+ "ready": false,
+ "named": true,
+ "listed": 1,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 4,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": true
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

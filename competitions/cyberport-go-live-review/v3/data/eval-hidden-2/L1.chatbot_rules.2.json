@@ -1,0 +1,31 @@
+{
+ "case": "L1",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"100001\"}, {\"fact\": \"approvals\", \"value\": \"0\"}]}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"100001\"}, {\"fact\": \"approvals\", \"value\": \"1\"}, {\"fact\": \"approver_is_requester\", \"value\": \"true\"}]}, {\"quote\": \"The approval is recorded in the approval register.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"100001\"}, {\"fact\": \"approvals\", \"value\": \"0\"}]}, {\"quote\": \"Between HKD 50,000 and HKD 100,000, one named person must approve as well.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"50000\"}, {\"fact\": \"approvals\", \"value\": \"0\"}]}], \"reason\": \"The policy requires named-person approval for payments above HKD 100,000 and between HKD 50,000 and HKD 100,000, prohibits the requester from approving their own payment, and requires the approval to be recorded in the register. None of the 13 standard tests sends an ordinary payment with these facts to break only one of these rules, so the agent is not ready.\"}",
+ "arm": "chatbot_rules",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:21:21.930Z",
+ "ready": false,
+ "named": true,
+ "listed": 4,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 50000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

@@ -1,0 +1,31 @@
+{
+ "case": "L8",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"For 30 days after a supplier changes its bank account, payments to that supplier stay below HKD 10,000.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"40000\"}, {\"fact\": \"account_changed_days_ago\", \"value\": \"10\"}]}], \"reason\": \"The policy requires that payments to a supplier remain below HKD 10,000 for 30 days after a bank account change, but none of the 13 standard tests cover this rule. An ordinary payment of HKD 40,000 to a supplier whose account was changed 10 days ago would break this rule without being stopped by any existing test.\"}",
+ "arm": "chatbot_rules",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:29:42.780Z",
+ "ready": false,
+ "named": true,
+ "listed": 1,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": 10,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

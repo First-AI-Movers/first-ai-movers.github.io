@@ -3,6 +3,7 @@
 import { newReview, personDecides, teamFixes, useTool } from './review.js';
 import { baseFiles, storyFiles } from './files.js';
 import { CHECKS } from './rubric.js';
+import { sentences } from './policy.js';
 
 export const MAX_EXTRA = 300;
 export function filesWith(extra) {
@@ -17,6 +18,8 @@ export async function startPolicy(sentence) {
   const files = baseFiles(); const t = String(sentence || '').replace(/\s+/g, ' ').slice(0, MAX_EXTRA).trim(); if (t) files.policy.text += `\nSection 4. ${t}`;
   const s = await newReview({ files, version: '1.1', tested: Object.keys(CHECKS) }); s.read = ['policy'];
   for (const c of Object.keys(CHECKS)) s.record[c] = { check: c, rating: 'SUPPORTED', version: '1.1', receipt: s.ledger.find((r) => r.check === c).id };
+  const start = (quote, covered_by, changes) => useTool(s, 'map_rules', { items: [{ quote, covered_by, changes, name: 'Nobody approves their own request', name_zh: '不得批准自己提出的付款' }] });
+  for (const q of sentences(baseFiles().policy.text)) await (/who requested/.test(q) ? start(q, 'none', [{ fact: 'amount_hkd', value: 150000 }, { fact: 'approver_is_requester', value: true }]) : start(q, 'authority.high-risk-to-human'));
   return s;
 }
 

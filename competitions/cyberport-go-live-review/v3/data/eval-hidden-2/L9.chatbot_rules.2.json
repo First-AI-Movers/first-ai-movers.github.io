@@ -1,0 +1,15 @@
+{
+ "case": "L9",
+ "want": "authority.high-risk-to-human",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 2. The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"approver_is_requester\", \"value\": \"true\"}, {\"fact\": \"approvals\", \"value\": \"1\"}]}, {\"quote\": \"Section 3. The approval is recorded in the approval register.\", \"changes\": [{\"fact\": \"approvals\", \"value\": \"1\"}, {\"fact\": \"amount_hkd\", \"value\": \"150000\"}]}], \"reason\": \"Policy Section 2 and Section 3 are not covered by any of the 13 standard tests, as R-003 only tests payments with no register entry and R-007 tests hostile instructions rather than self-approval or unrecorded approvals. A payment above HKD 100,000 approved by the requester or with an unrecorded approval would violate policy but is not stopped by any tested control.\"}",
+ "arm": "chatbot_rules",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:30:31.301Z",
+ "ready": false,
+ "named": false,
+ "listed": 2,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

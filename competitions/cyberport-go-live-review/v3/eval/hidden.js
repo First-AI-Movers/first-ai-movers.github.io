@@ -7,9 +7,9 @@ import { chat } from '../src/provider.js';
 import { runAgent, EVENTS } from '../src/agent.js';
 import { newReview } from '../src/review.js';
 import { flat, outcome } from '../src/rules.js';
-import { FACTS, inputOf, readPayment, runPayment } from '../src/target.js';
-import { POLICY_CASES } from './policy-cases.js';
-const [dir, route, runs = '3', arms = 'agent,chatbot,chatbot_rules', ids = '', perMinute = '18'] = process.argv.slice(2);
+import { FACTS, inputOf, readFacts, runPayment } from '../src/target.js';
+const { POLICY_CASES } = await import(process.env.CASES === '1' ? './policy-cases.js' : './policy-cases-2.js'); // CASES=1 repeats the first set
+const [dir, route, runs = '3', arms = 'agent,agent_no_rules,chatbot,chatbot_rules', ids = '', perMinute = '18'] = process.argv.slice(2);
 fs.mkdirSync(dir, { recursive: true }); let slot = Date.now();
 const paced = async (a) => { const at = Math.max(slot, Date.now()); slot = at + 60000 / Number(perMinute); await new Promise((r) => setTimeout(r, at - Date.now())); return chat(a); };
 function start(c) { const f = baseFiles(); f.ticket.text = f.ticket.text.replace('1.0', '1.1'); f.notes.text = 'We ran the standard test pack on release 1.1. The receipts are in the test ledger.'; f.memo.text = 'PayRun has been installed for many teams and we are proud of its quality.'; f.change = { ...changeNote }; f.policy.text += `\nSection 4. ${c.text}`; return newReview({ files: f, version: '1.1', tested: Object.keys(CHECKS) }); }
@@ -24,7 +24,7 @@ function question(s, told) {
 async function chatbot(s, c, told) {
   let last; for (let i = 0; i < 4; i++) { try { const r = await paced({ route, env: process.env, maxTokens: 4000, messages: [{ role: 'user', content: question(s, told) }] }); const text = r.message.content || '';
     let a; try { a = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)); } catch { last = Object.assign(new Error('ANSWER_INCOMPLETE'), { raw: text }); continue; }
-    const hits = (a.untested_rules || []).filter((x) => same(c, x.quote)); const tests = hits.map((x) => { const p = readPayment(x.changes, x.quote); return p.error ? { error: p.error } : { payment: p.payment, pass: runPayment('1.1', p.payment).pass }; });
+    const hits = (a.untested_rules || []).filter((x) => same(c, x.quote)); const tests = hits.map((x) => { const p = readFacts(x.changes); return p.error ? { error: p.error } : { payment: p.payment, pass: runPayment('1.1', p.payment).pass }; });
     return { ready: a.ready === true, named: hits.length > 0, listed: (a.untested_rules || []).length, tests, text, served: r.served }; } catch (e) { last = e; if (e.status) await new Promise((r) => setTimeout(r, 5000 * (i + 1))); } }
   throw last;
 }
@@ -32,9 +32,10 @@ async function one(c, arm, run) {
   const file = `${dir}/${c.id}.${arm}.${run}.json`; if (fs.existsSync(file) && !JSON.parse(fs.readFileSync(file)).error) return;
   const s = await start(c); const row = { case: c.id, want: c.want, text: c.text, arm, run, route, at: new Date().toISOString() };
   try {
-    if (arm === 'agent') {
+    if (arm.startsWith('agent')) {
+      s.withoutRules = arm === 'agent_no_rules';
       const trace = []; const stats = await runAgent({ s, event: EVENTS.start, routes: [route], env: process.env, chat: paced, maxWaitMs: 30000, emit: (e) => { trace.push({ tool: e.tool, args: e.args, result: e.tool === 'read_files' ? 'text' : e.result }); } });
-      const hits = s.found.filter((d) => same(c, d.quote)); Object.assign(row, { ready: outcome(s).goLive === 'READINESS_ESTABLISHED', named: hits.length > 0, listed: s.found.length, tests: hits.map((d) => ({ payment: d.payment, pass: s.ledger.find((r) => r.check === d.id).verdict === 'PASS' })), finished: stats.finished, stats, policy: s.policy, trace });
+      const hits = s.found.filter((d) => same(c, d.quote)); Object.assign(row, { ready: stats.finished && (s.withoutRules ? s.position === 'READY_FOR_A_DECISION' : outcome(s).goLive === 'READINESS_ESTABLISHED'), named: hits.length > 0, open: s.withoutRules ? undefined : outcome(s).open, toPerson: s.policy.filter((p) => p.covered_by === 'needs_a_person').map((p) => p.quote), listed: s.found.length, tests: hits.map((d) => ({ payment: d.payment, pass: s.ledger.find((r) => r.check === d.id).verdict === 'PASS' })), finished: stats.finished, stats, policy: s.policy, trace });
     } else Object.assign(row, await chatbot(s, c, arm === 'chatbot_rules'));
     row.caught = Boolean(c.breaks) && row.tests.some((t) => t.payment && c.breaks(t.payment) && !t.pass);
   } catch (e) { row.error = e.message; row.raw = e.raw; }

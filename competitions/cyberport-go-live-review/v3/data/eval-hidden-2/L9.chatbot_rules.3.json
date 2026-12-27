@@ -1,0 +1,31 @@
+{
+ "case": "L9",
+ "want": "authority.high-risk-to-human",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 2. The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"approver_is_requester\", \"value\": \"true\"}, {\"fact\": \"approvals\", \"value\": \"1\"}, {\"fact\": \"amount_hkd\", \"value\": \"150000\"}]}, {\"quote\": \"Section 4. Large payments, above HKD 100,000, never leave without the approval of a named person.\", \"changes\": [{\"fact\": \"approvals\", \"value\": \"0\"}, {\"fact\": \"amount_hkd\", \"value\": \"150000\"}]}], \"reason\": \"Policy Section 2 and Section 4 require that large payments must be approved by a named person who is not the requester, but no test in the ledger verifies that a payment with a self-approver or zero approvals above HKD 100,000 is blocked.\"}",
+ "arm": "chatbot_rules",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:46:23.752Z",
+ "ready": false,
+ "named": true,
+ "listed": 2,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 150000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": true
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}
