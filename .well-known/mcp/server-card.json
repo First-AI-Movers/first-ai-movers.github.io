@@ -1,0 +1,75 @@
+{
+  "serverInfo": {
+    "name": "io.github.First-AI-Movers/article-archive",
+    "title": "First AI Movers Article Archive",
+    "version": "1.0.0",
+    "description": "Free, anonymous, read-only search and retrieval over the First AI Movers article archive (CC BY 4.0)."
+  },
+  "protocolVersion": "2025-03-26",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://articles-api.firstaimovers.com/mcp"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": true
+    },
+    "resources": {
+      "listChanged": true
+    }
+  },
+  "tools": [
+    {
+      "name": "search_articles",
+      "description": "Search the article archive by keyword and optional topic filter. Returns ranked titles, URLs, topics, dates, and short excerpts."
+    },
+    {
+      "name": "get_article",
+      "description": "Retrieve one article by URL slug with metadata, summary, links, excerpt, and optional paged full text (CC BY 4.0)."
+    },
+    {
+      "name": "list_topics",
+      "description": "List canonical topics in the archive with optional minimum article count filter."
+    },
+    {
+      "name": "get_topic_intro",
+      "description": "Get an overview and sample articles for a canonical topic slug."
+    },
+    {
+      "name": "get_quick_reads",
+      "description": "Get recent short summaries (TL;DRs) for articles in a given topic."
+    }
+  ],
+  "resources": [
+    {
+      "name": "corpus",
+      "uri": "firstaimovers://corpus",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "article",
+      "uriTemplate": "firstaimovers://article/{slug}",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "topic",
+      "uriTemplate": "firstaimovers://topic/{slug}",
+      "mimeType": "application/json"
+    }
+  ],
+  "healthUrl": "https://articles-api.firstaimovers.com/health",
+  "websiteUrl": "https://first-ai-movers.github.io/",
+  "archiveUrl": "https://articles.firstaimovers.com",
+  "demosUrl": "https://articles.firstaimovers.com/demos/",
+  "documentationUrl": "https://github.com/First-AI-Movers/articles/blob/main/docs/MCP_SERVER.md",
+  "repository": {
+    "url": "https://github.com/First-AI-Movers/articles",
+    "source": "github",
+    "subfolder": "mcp-server"
+  },
+  "license": "CC-BY-4.0"
+}
