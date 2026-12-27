@@ -22,29 +22,22 @@ engines and is where an internal detail would travel furthest.
 
 ## PR lifecycle
 
-Open the PR ready, arm squash auto-merge in the same step while the gate is still
-pending (GitHub refuses to arm an already-mergeable PR), do not request review, do
-not wait. `aeos-merge-ready` — the organization's required verdict, served from
-`First-AI-Movers/.github` — is the one merge-blocking check.
+Open the PR ready through the machine route (`scripts/machine_pr/publish.py` in
+`First-AI-Movers/agent-toolkit`), arm squash auto-merge in the same step while
+the gate is still pending (GitHub refuses to arm an already-mergeable PR), and
+request the check (`python3 scripts/admission_judge/__main__.py ask --pr <N>`).
+Do not request review, do not wait. `aeos-merge-judge` (GitHub App 5453110) is
+the one merge-blocking check. End every commit message with the canonical
+attribution trailer from `First-AI-Movers/agent-toolkit/AGENTS.md`.
 
 An admitted Issue is the authorization for the work it describes. There are no
 authorization levels and no per-turn approval phrases. Mechanical domain or DNS
 work within that authority follows the existing procedure. A new domain, wider
 authority, new legal or financial commitment, or a publication or disclosure
-decision that has not been made remains a principal decision.
-
-When an owned next effect is temporarily blocked on a routine dependency — a
-pending PR, a gate run, an AI review, or another owner — do exactly one of:
-(a) execute the next dependency-ready effect; (b) send one bounded
-GitHub-native handoff (an Issue or PR comment) to the existing known owner and
-continue disjoint work; or (c) persist a typed wake predicate and yield to the
-existing continuation machinery, which wakes exactly one successor when the
-predicate changes (`DEPENDENCY_WAIT_PERSISTS_WAKE_PREDICATE`). A successor
-session reconstructs from GitHub Issues, PRs and current `main` alone — no
-transcript, no operator copy-paste, no operator relay
-(`SESSION_ROLLOVER_RECONSTRUCTS_FROM_GITHUB`). A pending PR, gate, or review
-state is never a session terminal and never a reason to return to the operator
-for `continue`.
+decision that has not been made remains a principal decision. Follow the
+`AUTONOMOUS-MAIN-2031` continuation rules in
+`First-AI-Movers/agent-toolkit/AGENTS.md` (a pending PR, gate, or review is
+never a session terminal; successors reconstruct from GitHub and `main`).
 
 ## Constraints the stack imposes
 
