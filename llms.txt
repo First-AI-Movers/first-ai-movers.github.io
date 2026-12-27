@@ -13,6 +13,7 @@ product site. Its job is to direct humans and AI agents from the company's
 GitHub namespace `First-AI-Movers` to canonical public work.
 
 - Canonical URL: https://first-ai-movers.github.io/
+- Machine view (Markdown): https://first-ai-movers.github.io/index.md
 - Source: https://github.com/First-AI-Movers/first-ai-movers.github.io
 - License: page text and code are public; quote with attribution.
 

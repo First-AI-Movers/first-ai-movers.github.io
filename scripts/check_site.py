@@ -8,13 +8,20 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://first-ai-movers.github.io/'
+SIDECAR_ALLOWLIST = frozenset({
+    'title', 'author', 'publisher', 'canonical', 'archive_url',
+    'markdown_url', 'published', 'modified', 'licence', 'language',
+})
 
 
 class Page(HTMLParser):
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
         self.links, self.ids, self.headings, self.jsonld = [], set(), [], []
+        self.alternates = []
+        self.title = ''
         self.block = None
+        self._in_title = False
         self.feed(source)
         self.close()
         assert self.block is None, 'unclosed JSON-LD script'
@@ -27,6 +34,10 @@ class Page(HTMLParser):
         for key in ('href', 'src'):
             if key in attrs:
                 self.links.append(attrs[key])
+        if tag == 'link' and attrs.get('rel') == 'alternate':
+            self.alternates.append((attrs.get('type', ''), attrs.get('href', '')))
+        if tag == 'title':
+            self._in_title = True
         if tag in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
             self.headings.append(int(tag[1]))
         if tag == 'script' and attrs.get('type') == 'application/ld+json':
@@ -35,8 +46,12 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.block is not None:
             self.block += data
+        if self._in_title:
+            self.title += data
 
     def handle_endtag(self, tag):
+        if tag == 'title':
+            self._in_title = False
         if tag == 'script' and self.block is not None:
             self.jsonld.append(json.loads(self.block))
             self.block = None
@@ -51,6 +66,24 @@ def local_target(url):
         path /= 'index.html'
     assert path.is_file(), f'missing internal target: {parsed.path}'
     return path, unquote(parsed.fragment)
+
+
+def parse_front_matter(text):
+    lines = text.splitlines()
+    assert lines and lines[0].strip() == '---', 'index.md missing YAML front matter opening delimiter'
+    end = lines.index('---', 1)
+    meta = {}
+    for line in lines[1:end]:
+        if not line.strip():
+            continue
+        key, sep, raw = line.partition(':')
+        assert sep == ':', f'malformed front matter line: {line}'
+        key = key.strip()
+        val = raw.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'"):
+            val = val[1:-1]
+        meta[key] = val
+    return meta
 
 
 def main():
@@ -70,7 +103,25 @@ def main():
             if fragment:
                 assert target in pages and fragment in pages[target].ids, f'missing fragment: {href}'
             count += 1
-    assert pages[ROOT / 'index.html'].jsonld, 'homepage has no JSON-LD'
+
+    home = pages[ROOT / 'index.html']
+    assert home.jsonld, 'homepage has no JSON-LD'
+    graph_types = {node.get('@type') for block in home.jsonld for node in block.get('@graph', [])}
+    for required_type in ('Organization', 'Person', 'WebSite', 'FAQPage'):
+        assert required_type in graph_types, f'homepage JSON-LD missing {required_type}'
+
+    md_url = ORIGIN + 'index.md'
+    assert ('text/markdown', md_url) in home.alternates, 'index.html missing alternate text/markdown link'
+    sidecar = ROOT / 'index.md'
+    assert sidecar.is_file(), 'missing index.md Machine View sidecar'
+    meta = parse_front_matter(sidecar.read_text())
+    unexpected = set(meta) - SIDECAR_ALLOWLIST
+    assert not unexpected, f'index.md front matter has non-allowlisted keys: {sorted(unexpected)}'
+    assert meta.get('canonical') == ORIGIN, 'index.md canonical mismatch'
+    assert meta.get('markdown_url') == md_url, 'index.md markdown_url mismatch'
+    assert meta.get('title') == home.title.strip(), 'index.md title disagrees with index.html'
+    assert md_url in (ROOT / 'llms.txt').read_text(), 'llms.txt does not link index.md'
+
     ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
     sitemap = ET.parse(ROOT / 'sitemap.xml').getroot()
     assert sitemap.tag == ns + 'urlset', 'invalid sitemap root'
@@ -80,7 +131,7 @@ def main():
         target, fragment = local_target(location)
         assert target in pages and not fragment, 'sitemap must name an HTML page without fragment'
     assert 'Sitemap: ' + ORIGIN + 'sitemap.xml' in (ROOT / 'robots.txt').read_text()
-    print(f'PASS: {len(pages)} HTML pages, {count} internal links, {len(locations)} sitemap URLs, JSON-LD and headings')
+    print(f'PASS: {len(pages)} HTML pages, {count} internal links, {len(locations)} sitemap URLs, index.md sidecar, JSON-LD ({", ".join(sorted(graph_types))}) and headings')
 
 
 if __name__ == '__main__':

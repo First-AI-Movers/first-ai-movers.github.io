@@ -22,7 +22,8 @@ live page or in [`llms.txt`](./llms.txt).
 
 | File | Purpose |
 |---|---|
-| `index.html` | Single-page bridge with hero, About, Intelligence Surfaces, Open Work, Free Tools, Workstreams, Contact |
+| `index.html` | Single-page bridge with hero, About, Intelligence Surfaces, Open Work, Free Tools, Workstreams, Common Questions, Contact |
+| `index.md` | Machine View Markdown sidecar of the bridge page with allow-listed metadata front matter |
 | `styles.css` | Dark theme, system fonts, mobile-first responsive |
 | `404.html` | Themed not-found page |
 | `robots.txt` | Crawl + AI-agent allowlist with `Sitemap` directive |
@@ -37,11 +38,11 @@ live page or in [`llms.txt`](./llms.txt).
 
 The page advertises:
 
-- Canonical `<link>` to `https://first-ai-movers.github.io/`
+- Canonical `<link>` to `https://first-ai-movers.github.io/` and `<link rel="alternate" type="text/markdown">` to `index.md`
 - Open Graph + Twitter Card metadata
-- JSON-LD `Organization` + `Person` (founder) schema (Schema.org `@graph`)
+- JSON-LD `Organization`, `Person` (founder), `WebSite`, and `FAQPage` schema (Schema.org `@graph`)
 - Semantic HTML, WCAG-friendly contrast, keyboard-accessible links
-- `llms.txt` for AI answer-engine retrieval
+- `index.md` Machine View sidecar and `llms.txt` for AI answer-engine retrieval
 - Explicit robots policy for major search and AI crawlers
 
 ## Scope discipline
