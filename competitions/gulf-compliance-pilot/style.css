@@ -6,3 +6,4 @@ button{font:inherit;font-weight:600;min-height:2.75rem;padding:.5rem 1rem;border
 .q{margin-bottom:1rem}.f{border-top:1px solid var(--line);padding:1rem 0}.f p{margin:.35rem 0}.tag{font-weight:700;font-size:.85rem}.OK{color:var(--ok)}.ACTION{color:var(--act)}.OPTION{color:var(--soft)}.EXPERT,.UNKNOWN{color:var(--warn)}.REFUSED,.err{color:var(--stop)}blockquote{margin:.4rem 0;padding-left:.8rem;border-left:2px solid var(--line)}a{color:var(--act)}ol{padding-left:1.4rem}li{overflow-wrap:anywhere}.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 .check{display:flex;align-items:center;gap:.6rem;margin:.8rem 0 .2rem}.check input{width:1.5rem;height:1.5rem;margin:0;flex:none}.check label{margin:0}
 .hint{margin:.3rem 0 0}
+button:disabled{opacity:.55;cursor:default}

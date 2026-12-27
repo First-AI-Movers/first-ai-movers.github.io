@@ -38,7 +38,7 @@ We wrote 36 made-up business plans with the facts each one states, before runnin
 The one wrong value came from a rule ("will be exported" read as an activity). We fixed it after this run, so the table shows the result before the fix. The same team wrote the texts and the agent, so an outside test is still needed.
 
 - Logic: 19 of 19 tests pass (`npm test`).
-- Two failures and their repairs: [`evidence/`](evidence). Model comparison: [`evidence/model-choice.md`](evidence/model-choice.md).
+- Three failures and their repairs: [`evidence/`](evidence). Model comparison: [`evidence/model-choice.md`](evidence/model-choice.md).
 - Cost per run: no paid service is used. The model runs on the visitor's device.
 
 ## Run it

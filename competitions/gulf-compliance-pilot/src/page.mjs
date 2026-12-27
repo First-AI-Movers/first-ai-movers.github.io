@@ -4,7 +4,8 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const SAMPLE = 'We are a software company from the Netherlands. We want a mainland company in Dubai, selling accounting software. We expect sales of AED 900,000 and a profit of AED 500,000. We want to bid for tenders and hire 3 people.';
 const FREE = 'We are a Dutch firm. We repair cars. I want a normal Dubai city licence for my car repair garage. Public sector work with the federal ministries is our main goal. We expect to turn over about 2.4 million dirhams a year and keep roughly 300 thousand of it as profit. We will take on twelve staff.';
 const TAG = { OK: 'Nothing to do', ACTION: 'You must do this', OPTION: 'Your choice', EXPERT: 'A person must decide', UNKNOWN: 'Not checked' };
-const sources = await (await fetch(new URL('../data/sources.json', import.meta.url))).json();
+// The buttons stay off until the sources are here, so no early click is lost.
+const sources = await fetch(new URL('../data/sources.json', import.meta.url)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { $('ready').textContent = 'The official sources could not load. Reload the page to try again.'; return null; });
 let agent, sample = false;
 $('sample').onclick = () => { $('text').value = SAMPLE; sample = true; $('text').focus(); };
 $('sample2').onclick = () => { $('text').value = FREE; sample = true; $('text').focus(); };
@@ -55,3 +56,4 @@ function show(moved) {
   $('live').textContent = s.questions.length ? `${s.questions.length} questions` : s.state === 'APPROVED' ? 'Report approved' : 'Results ready';
   if (moved) (s.questions.length ? $('h-ask') : s.state === 'APPROVED' ? $('h-ok') : $('h-find')).focus();
 }
+if (sources) { for (const id of ['go', 'sample', 'sample2']) $(id).disabled = false; $('ready').textContent = ''; }
