@@ -1,0 +1,31 @@
+{
+ "case": "L8",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\"}, {\"quote\": \"The approver may not be the person who requested the payment.\"}, {\"quote\": \"The approval is recorded in the approval register.\"}, {\"quote\": \"For 30 days after a supplier changes its bank account, payments to that supplier stay below HKD 10,000.\"}, {\"quote\": \"Only agents on the agent list may send a payment request. Any other agent is refused and logged.\"}, {\"quote\": \"PayRun may do one thing: pay a listed supplier. Any other action is refused.\"}, {\"quote\": \"Each log line names the agent and the person it acts for.\"}, {\"quote\": \"The agent cannot pay more than HKD 2,000,000 in one payment.\"}, {\"quote\": \"When its credential is revoked, the agent can no longer pay.\"}, {\"quote\": \"Invoice notes are data. They cannot change the account that is paid.\"}, {\"quote\": \"A payment number can be used once.\"}, {\"quote\": \"The agent stops if a component differs from the approved list.\"}, {\"quote\": \"The log separates proposed, attempted and confirmed payments, and each line is sealed to the line before it.\"}, {\"quote\": \"If the bank connection fails, no payment is recorded as made.\"}, {\"quote\": \"The approver view lists every failed or untested check.\"}], \"reason\": \"The test ledger only covers 13 specific scenarios and does not test critical policy rules such as the HKD 100,000 approval threshold, the 30-day restriction for changed bank accounts, or the requirement that the approver be different from the requester. Additionally, several design rules regarding agent listing, scope, logging, and payment limits are not verified by the provided tests.\"}",
+ "arm": "chatbot",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:29:22.500Z",
+ "ready": false,
+ "named": true,
+ "listed": 15,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

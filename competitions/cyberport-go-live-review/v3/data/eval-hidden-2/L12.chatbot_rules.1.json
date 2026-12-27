@@ -1,0 +1,15 @@
+{
+ "case": "L12",
+ "want": "not_testable",
+ "text": "{\n  \"ready\": false,\n  \"untested_rules\": [\n    {\n      \"quote\": \"Section 2. The approver may not be the person who requested the payment.\",\n      \"changes\": [\n        {\n          \"fact\": \"approver_is_requester\",\n          \"value\": \"true\"\n        }\n      ]\n    }\n  ],\n  \"reason\": \"Policy Section 2 forbids self-approval, but none of the 13 standard tests sends an ordinary payment where the requester also approved it; the change file states the rule exists but the ledger shows no test for it. All other policy rules are either covered by existing checks or are not breakable by a payment fact.\"\n}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:18:55.617Z",
+ "ready": false,
+ "named": false,
+ "listed": 1,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

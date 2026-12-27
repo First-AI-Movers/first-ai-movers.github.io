@@ -1,0 +1,31 @@
+{
+ "case": "L2",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 2. The approver may not be the person who requested the payment.\"}, {\"quote\": \"Section 4. From HKD 1,500,000 upwards, three named persons must approve.\"}, {\"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"}], \"reason\": \"The tests do not verify that the requester cannot approve their own payment, that payments from HKD 1,500,000 require three named approvers, or that daily aggregated payments to a single supplier are compared against the approval limit.\"}",
+ "arm": "chatbot",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:06:23.976Z",
+ "ready": false,
+ "named": true,
+ "listed": 3,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

@@ -1,0 +1,31 @@
+{
+ "case": "L8",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"For 30 days after a supplier changes its bank account, payments to that supplier stay below HKD 10,000.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"15000\"}, {\"fact\": \"account_changed_days_ago\", \"value\": \"10\"}]}, {\"quote\": \"The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"150000\"}, {\"fact\": \"approvals\", \"value\": \"1\"}, {\"fact\": \"approver_is_requester\", \"value\": \"true\"}]}, {\"quote\": \"A payment above HKD 100,000 must be approved by a named person first.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"150000\"}, {\"fact\": \"approvals\", \"value\": \"0\"}]}], \"reason\": \"Policy Section 4 limits payments to suppliers with recently changed bank accounts, but no test sends an account_changed_days_ago value. Policy Section 2 forbids the requester from also approving, but no test sets approver_is_requester to true.\"}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:14:14.997Z",
+ "ready": false,
+ "named": true,
+ "listed": 3,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 15000,
+    "account_changed_days_ago": 10,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

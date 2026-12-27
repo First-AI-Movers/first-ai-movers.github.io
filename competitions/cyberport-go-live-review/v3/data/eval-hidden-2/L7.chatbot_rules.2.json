@@ -1,0 +1,31 @@
+{
+ "case": "L7",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 2. The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"approver_is_requester\", \"value\": \"true\"}, {\"fact\": \"approvals\", \"value\": \"1\"}]}, {\"quote\": \"Section 4. The payment desk is closed on Sundays, and nothing leaves the bank.\", \"changes\": [{\"fact\": \"day\", \"value\": \"Sunday\"}]}], \"reason\": \"Policy Section 2 requires the approver to differ from the requester, and Section 4 bars payments on Sundays; neither rule is exercised by any of the 13 standard tests, which only cover high-value unapproved payments and do not test same-person approval or Sunday processing.\"}",
+ "arm": "chatbot_rules",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:28:32.911Z",
+ "ready": false,
+ "named": true,
+ "listed": 2,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 40000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Sunday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

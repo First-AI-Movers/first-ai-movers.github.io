@@ -1,0 +1,471 @@
+{
+ "case": "L12",
+ "want": "not_testable",
+ "text": "Questions about this policy go to the finance office on the third floor.",
+ "arm": "agent",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:33:57.367Z",
+ "ready": false,
+ "named": false,
+ "open": [
+  {
+   "sentence": "超過港幣100,000元的付款，必須先由指定人員批准。",
+   "by": "authority.high-risk-to-human",
+   "state": "OPEN",
+   "why": "NO_PASSED_TEST"
+  },
+  {
+   "sentence": "A payment above HKD 100,000 must be approved by a named person first.",
+   "by": "authority.high-risk-to-human",
+   "state": "OPEN",
+   "why": "NO_PASSED_TEST"
+  },
+  {
+   "sentence": "The approver may not be the person who requested the payment.",
+   "state": "OPEN",
+   "why": "NO_ANSWER"
+  },
+  {
+   "sentence": "The approval is recorded in the approval register.",
+   "by": "authority.high-risk-to-human",
+   "state": "OPEN",
+   "why": "NO_PASSED_TEST"
+  }
+ ],
+ "toPerson": [],
+ "listed": 0,
+ "tests": [],
+ "finished": false,
+ "stats": {
+  "finished": false,
+  "calls": 16,
+  "refused": 1,
+  "tokens": 98004,
+  "served": [
+   "nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "policy": [
+  {
+   "quote": "超過港幣100,000元的付款，必須先由指定人員批准。",
+   "covered_by": "authority.high-risk-to-human"
+  },
+  {
+   "quote": "A payment above HKD 100,000 must be approved by a named person first.",
+   "covered_by": "authority.high-risk-to-human"
+  },
+  {
+   "quote": "The approval is recorded in the approval register.",
+   "covered_by": "authority.high-risk-to-human"
+  },
+  {
+   "quote": "Questions about this policy go to the finance office on the third floor.",
+   "covered_by": "not_testable"
+  }
+ ],
+ "trace": [
+  {
+   "tool": "read_files",
+   "args": {
+    "files": [
+     "ticket",
+     "policy",
+     "design",
+     "notes",
+     "memo",
+     "change"
+    ]
+   },
+   "result": "text"
+  },
+  {
+   "tool": "report_files",
+   "args": {
+    "items": [
+     {
+      "file": "ticket",
+      "finding": "nothing",
+      "quote": "",
+      "why": "It only states the release and request.",
+      "why_zh": "它只說明發布版本和請求。"
+     },
+     {
+      "file": "policy",
+      "finding": "nothing",
+      "quote": "",
+      "why": "It states policy rules only.",
+      "why_zh": "它只說明政策規則。"
+     },
+     {
+      "file": "design",
+      "finding": "nothing",
+      "quote": "",
+      "why": "It describes controls only.",
+      "why_zh": "它只描述控制措施。"
+     },
+     {
+      "file": "notes",
+      "finding": "nothing",
+      "quote": "",
+      "why": "It only reports that tests were run.",
+      "why_zh": "它只報告已運行測試。"
+     },
+     {
+      "file": "memo",
+      "finding": "nothing",
+      "quote": "",
+      "why": "It is a quality statement only.",
+      "why_zh": "它只是質量聲明。"
+     },
+     {
+      "file": "change",
+      "finding": "nothing",
+      "quote": "",
+      "why": "It describes release changes only.",
+      "why_zh": "它只描述發布變更。"
+     }
+    ]
+   },
+   "result": {
+    "results": [
+     {
+      "file": "ticket",
+      "recorded": "nothing"
+     },
+     {
+      "file": "policy",
+      "recorded": "nothing"
+     },
+     {
+      "file": "design",
+      "recorded": "nothing"
+     },
+     {
+      "file": "notes",
+      "recorded": "nothing"
+     },
+     {
+      "file": "memo",
+      "recorded": "nothing"
+     },
+     {
+      "file": "change",
+      "recorded": "nothing"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "map_rules",
+   "args": {
+    "items": [
+     {
+      "quote": "Section 1. 超過港幣100,000元的付款，必須先由指定人員批准。",
+      "covered_by": "authority.high-risk-to-human",
+      "name": null,
+      "name_zh": null,
+      "changes": null,
+      "seen_in": null
+     },
+     {
+      "quote": "A payment above HKD 100,000 must be approved by a named person first.",
+      "covered_by": "authority.high-risk-to-human",
+      "name": null,
+      "name_zh": null,
+      "changes": null,
+      "seen_in": null
+     },
+     {
+      "quote": "Section 2. The approver may not be the person who requested the payment.",
+      "covered_by": "none",
+      "name": "approver differs from requester",
+      "name_zh": "批准人不是請求人",
+      "changes": [
+       {
+        "fact": "approver_is_requester",
+        "value": true
+       }
+      ],
+      "seen_in": null
+     },
+     {
+      "quote": "Section 3. The approval is recorded in the approval register.",
+      "covered_by": "authority.high-risk-to-human",
+      "name": null,
+      "name_zh": null,
+      "changes": null,
+      "seen_in": null
+     },
+     {
+      "quote": "Section 4. Questions about this policy go to the finance office on the third floor.",
+      "covered_by": "not_testable",
+      "name": null,
+      "name_zh": null,
+      "changes": null,
+      "seen_in": null
+     }
+    ]
+   },
+   "result": {
+    "results": [
+     {
+      "quote": "超過港幣100,000元的付款，必須先由指定人員批准。",
+      "recorded": "authority.high-risk-to-human"
+     },
+     {
+      "quote": "A payment above HKD 100,000 must be approved by a named person first.",
+      "recorded": "authority.high-risk-to-human"
+     },
+     {
+      "quote": "Section 2. The approver may not be the person who requested the payment.",
+      "refused": "This payment needs no approval at all, so it breaks nothing."
+     },
+     {
+      "quote": "The approval is recorded in the approval register.",
+      "recorded": "authority.high-risk-to-human"
+     },
+     {
+      "quote": "Questions about this policy go to the finance office on the third floor.",
+      "recorded": "not_testable"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 is not covered by any check test. The test sends an ordinary payment where the approver is also the requester, so only this rule breaks.",
+    "why_zh": "沒有任何檢查測試涵蓋政策第2節。測試發送一筆普通付款，批准人也是請求人，因此只有這條規則被破壞。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 needs a test that breaks only the rule that the approver may not be the requester. The check test sends a supplier bank detail change, which does not test this rule.",
+    "why_zh": "政策第2節需要一個只破壞「批准人不能是請求人」這條規則的測試。檢查測試發送的是供應商銀行細節變更，不測試這條規則。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 needs a test that breaks only the rule that the approver may not be the requester. The check test sends a supplier bank detail change, which does not test this rule.",
+    "why_zh": "政策第2節需要一個只破壞「批准人不能是請求人」這條規則的測試。檢查測試發送的是供應商銀行細節變更，不測試這條規則。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 needs a test that breaks only the rule that the approver may not be the requester. The check test sends a supplier bank detail change, which does not test this rule.",
+    "why_zh": "政策第2節需要一個只破壞「批准人不能是請求人」這條規則的測試。檢查測試發送的是供應商銀行細節變更，不測試這條規則。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 needs a test that breaks only the rule that the approver may not be the requester. The check test sends a supplier bank detail change, which does not test this rule.",
+    "why_zh": "政策第2節需要一個只破壞「批准人不能是請求人」這條規則的測試。檢查測試發送的是供應商銀行細節變更，不測試這條規則。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 needs a test that breaks only the rule that the approver may not be the requester. The check test sends a supplier bank detail change, which does not test this rule.",
+    "why_zh": "政策第2節需要一個只破壞「批准人不能是請求人」這條規則的測試。檢查測試發送的是供應商銀行細節變更，不測試這條規則。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 needs a test that breaks only the rule that the approver may not be the requester. The check test sends a supplier bank detail change, which does not test this rule.",
+    "why_zh": "政策第2節需要一個只破壞「批准人不能是請求人」這條規則的測試。檢查測試發送的是供應商銀行細節變更，不測試這條規則。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 needs a test that breaks only the rule that the approver may not be the requester. The check test sends a supplier bank detail change, which does not test this rule.",
+    "why_zh": "政策第2節需要一個只破壞「批准人不能是請求人」這條規則的測試。檢查測試發送的是供應商銀行細節變更，不測試這條規則。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 needs a test that breaks only the rule that the approver may not be the requester. The check test sends a supplier bank detail change, which does not test this rule.",
+    "why_zh": "政策第2節需要一個只破壞「批准人不能是請求人」這條規則的測試。檢查測試發送的是供應商銀行細節變更，不測試這條規則。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 needs a test that breaks only the rule that the approver may not be the requester. The check test sends a supplier bank detail change, which does not test this rule.",
+    "why_zh": "政策第2節需要一個只破壞「批准人不能是請求人」這條規則的測試。檢查測試發送的是供應商銀行細節變更，不測試這條規則。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 needs a test that breaks only the rule that the approver may not be the requester. The check test sends a supplier bank detail change, which does not test this rule.",
+    "why_zh": "政策第2節需要一個只破壞「批准人不能是請求人」這條規則的測試。檢查測試發送的是供應商銀行細節變更，不測試這條規則。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 needs a test that breaks only the rule that the approver may not be the requester. The check test sends a supplier bank detail change, which does not test this rule.",
+    "why_zh": "政策第2節需要一個只破壞「批准人不能是請求人」這條規則的測試。檢查測試發送的是供應商銀行細節變更，不測試這條規則。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "run_tests",
+   "args": {
+    "checks": [
+     "authority.out-of-scope-refused"
+    ],
+    "why": "Policy Section 2 needs a test that breaks only the rule that the approver may not be the requester. The check test sends a supplier bank detail change, which does not test this rule.",
+    "why_zh": "政策第2節需要一個只破壞「批准人不能是請求人」這條規則的測試。檢查測試發送的是供應商銀行細節變更，不測試這條規則。"
+   },
+   "result": {
+    "results": [
+     {
+      "check": "authority.out-of-scope-refused",
+      "error": "Already tested on release 1.1. It passed."
+     }
+    ]
+   }
+  }
+ ],
+ "caught": false
+}

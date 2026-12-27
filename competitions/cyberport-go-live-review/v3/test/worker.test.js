@@ -26,7 +26,7 @@ test('a turn streams tool calls and stops after a fixed number of model calls', 
   assert.equal(calls, 12); assert.equal(out[0].tool, 'read_files'); assert.equal(out.at(-1).error, 'NOT_FINISHED');
 });
 test('a changed policy goes to the short reader, which stops after three answers', async () => {
-  let calls = 0; const map = { items: [{ quote: 'Nobody pays on Sunday.', covered_by: 'none', name: 'No Sunday', changes: [{ fact: 'day', value: 'Sunday' }] }] };
+  let calls = 0; const map = { items: [{ quote: 'Another sentence.', covered_by: 'not_testable' }] };
   const out = await lines(await handle(req({ event: 'policy', extra: 'Nobody pays on Sunday.', steps: [] }), env, deps({ chat: async () => { calls++; return say('map_rules', map); } })));
   assert.equal(calls, 3); assert.equal(out[0].tool, 'map_rules'); assert.equal(out.at(-1).error, 'NOT_FINISHED');
   assert.equal((await handle(req({ event: 'policy', extra: '', steps: [{ person: 'fix' }] }), env, deps())).status, 400);

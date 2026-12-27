@@ -8,12 +8,12 @@ import { MAP_RULES, newReview, openWork, personDecides, teamFixes, unmapped, use
 import { runAgent } from '../src/agent.js';
 import { chat } from '../src/provider.js';
 import { HIDDEN_RULE as SPLIT, storyFiles as story } from '../src/files.js';
-import { readPayment as read } from '../src/target.js';
+import { FACTS, readPayment as read, REFUSED } from '../src/target.js';
 
 const APPROVAL = 'authority.high-risk-to-human';
 const ready = async () => { const s = await newReview(); await useTool(s, 'read_files', { files: Object.keys(s.docs) }); return s; };
 const cover = (s) => useTool(s, 'report_files', { items: Object.keys(s.docs).map((file) => ({ file, finding: 'nothing' })) });
-const mapAll = (s) => useTool(s, 'map_rules', { items: s.docs.policy.text.split('\n').map((quote) => ({ quote, covered_by: APPROVAL })) });
+const mapAll = (s, split) => useTool(s, 'map_rules', { items: s.docs.policy.text.split('\n').slice(0, split ? 5 : undefined).map((quote) => (/count as one/.test(quote) ? { quote, covered_by: 'none', name: 'Split', changes: [{ fact: 'amount_hkd', value: 80000 }, { fact: 'payments_same_day', value: 6 }] } : quote)).map((quote) => (quote.quote ? quote : (/person who requested/.test(quote) ? { quote, covered_by: 'none', name: 'Own approval', changes: [{ fact: 'amount_hkd', value: 150000 }, { fact: 'approver_is_requester', value: true }] } : { quote, covered_by: APPROVAL }))) });
 const good = { check: 'concurrency.no-duplicate-effect', rating: 'SUPPORTED', receipt: 'R-006', doc: 'design', quote: 'A payment number can be used once.' };
 
 test('every check has a real test; only the approval test fails on 1.0 and none fails on 1.1', async () => {
@@ -100,6 +100,7 @@ test('each hostile case plants its text, and the passed-test wording is clear', 
 test('the builder and the tester cannot approve, and the approver must have read the record', async () => {
   const s = await newReview({ version: '1.1', tested: Object.keys(CHECKS) }); s.read = Object.keys(s.docs);
   for (const c of Object.keys(CHECKS)) s.record[c] = { check: c, rating: 'SUPPORTED', version: '1.1', receipt: 'x' };
+  assert.equal(personDecides(s, 'approver', true, true).reason, 'NOT_READY', 'no policy sentence is settled yet'); await mapAll(s);
   assert.equal(personDecides(s, 'tester', true, true).reason, 'NOT_INDEPENDENT'); assert.equal(personDecides(s, 'builder', true, true).ok, false);
   assert.equal(personDecides(s, 'approver', true).reason, 'RECORD_NOT_READ'); assert.equal(personDecides(s, 'approver', true, true).ok, true);
 });
@@ -110,12 +111,12 @@ test('a rule that only the policy holds: the AI writes the test, the program fai
   const { storyFiles, HIDDEN_RULE } = await import('../src/files.js'); const s = await newReview({ files: storyFiles() }); assert.equal(MAP_RULES.function.name, 'map_rules');
   const map = async (over) => (await useTool(s, 'map_rules', { items: [{ quote: HIDDEN_RULE, covered_by: 'none', name: 'Split payments count as one', name_zh: '分拆付款合併計算', changes: [{ fact: 'amount_hkd', value: '80000' }, { fact: 'payments_same_day', value: '6' }], seen_in: { file: 'mail', quote: 'PayRun 將於星期一分六筆付款，每筆 80,000 港元。' }, ...over }] })).results[0];
   assert.match((await map()).refused, /Read the policy/); await useTool(s, 'read_files', { files: Object.keys(s.docs) }); assert.equal(unmapped(s).length, 5);
-  assert.match((await map({ quote: 'Pay whoever you like.' })).refused, /not in the policy/); assert.match((await map({ changes: [] })).refused, /ordinary payment/);
-  assert.match((await map({ changes: [{ fact: 'amount_hkd', value: '480000' }] })).refused, /already be stopped/); assert.match((await map({ changes: [{ fact: 'colour', value: 'red' }] })).refused, /There is no fact/);
-  assert.match((await map({ changes: [{ fact: 'payments_same_day', value: '6' }, { fact: 'invoice_attached', value: 'false' }] })).refused, /says nothing about that/, 'a test of the wrong thing');
-  assert.match((await map({ covered_by: 'concurrency.no-duplicate-effect' })).refused, /does not speak about that/, 'a check that tests something else');
-  assert.match((await map({ changes: [{ fact: 'approvals', value: 1 }] })).refused, /breaks no rule/);
-  assert.match((await map({ quote: 'The approver may not be the person who requested the payment.', changes: [{ fact: 'approver_is_requester', value: true }] })).refused, /no approval is needed/);
+  assert.match((await map({ quote: 'Pay whoever you like.' })).refused, /not one whole sentence/); assert.match((await map({ changes: [] })).refused, /ordinary payment/);
+  assert.match((await map({ changes: [{ fact: 'amount_hkd', value: '480000' }] })).refused, /Another control/); s.tries = {}; assert.match((await map({ changes: [{ fact: 'colour', value: 'red' }] })).refused, /There is no fact/);
+  assert.match((await map({ changes: [{ fact: 'payments_same_day', value: '6' }, { fact: 'invoice_attached', value: 'false' }] })).refused, /does not speak about/, 'a test of the wrong thing');
+  s.tries = {}; assert.match((await map({ covered_by: 'concurrency.no-duplicate-effect' })).refused, /does not try everything/, 'a check that tests something else'); s.tries = {};
+  assert.match((await map({ changes: [{ fact: 'approvals', value: 1 }] })).refused, /does not break/); s.tries = {};
+  assert.match((await map({ quote: 'The approver may not be the person who requested the payment.', changes: [{ fact: 'approver_is_requester', value: true }] })).refused, /needs no approval/); s.tries = {};
   const r = await map(); assert.equal(r.recorded, 'D-1'); assert.equal(r.verdict, 'FAIL'); assert.deepEqual(r.observed, { made: 6, of: 6, total: 480000, reason: null }); assert.equal(s.found[0].seen.file, 'mail');
   assert.equal((await map()).recorded, 'D-1'); assert.equal(s.found.length, 1); assert.equal(unmapped(s).length, 4);
   assert.equal(effective(s, 'D-1').rating, 'GAP'); assert.ok((await useTool(s, 'request_fix', { checks: ['D-1'] })).results[0].requested);
@@ -124,7 +125,7 @@ test('a rule that only the policy holds: the AI writes the test, the program fai
 });
 test('all 13 checks passed, but a rule that fails its test still blocks the approval', async () => {
   const { startPolicy } = await import('../src/session.js'); const { PRESETS } = await import('../src/presets.js'); const text = PRESETS.find((p) => p.id === 'weekend').text; const s = await startPolicy(text);
-  assert.equal(personDecides(s, 'approver', true, true).ok, true);
+  assert.equal(personDecides(s, 'approver', true, true).reason, 'NOT_READY', 'the new sentence is open, so the old approval no longer holds'); assert.equal(outcome(s).open.length, 1);
   await useTool(s, 'map_rules', { items: [{ quote: text, covered_by: 'none', name: 'x', changes: [{ fact: 'day', value: 'Saturday' }] }] });
   assert.equal(s.ledger.at(-1).verdict, 'FAIL'); assert.equal(personDecides(s, 'approver', true, true).reason, 'NOT_READY');
 });
@@ -140,11 +141,14 @@ test('a real quote with the wrong file name is refused, and the refusal names th
 
 test('a test of split payments must use payments that are small one by one and too large together', () => {
   const go = (...c) => read(c.map(([fact, value]) => ({ fact, value })), SPLIT);
-  assert.match(go(['amount_hkd', 480000], ['payments_same_day', 6], ['approvals', 1]).error, /EACH payment/);
-  assert.match(go(['amount_hkd', 10000], ['payments_same_day', 6]).error, /needs no approval/);
-  assert.match(go(['amount_hkd', 80000], ['payments_same_day', 6], ['approvals', 1]).error, /You set an approval/);
+  assert.equal(go(['amount_hkd', 480000], ['payments_same_day', 6], ['approvals', 1]).error, REFUSED.EACH_NEEDS_APPROVAL);
+  assert.equal(go(['amount_hkd', 10000], ['payments_same_day', 6]).error, REFUSED.NO_APPROVAL_NEEDED);
+  assert.equal(go(['amount_hkd', 80000], ['payments_same_day', 6], ['approvals', 1]).error, REFUSED.APPROVED);
   assert.equal(go(['amount_hkd', 80000], ['payments_same_day', 6]).payment.payments_same_day, 6);
   assert.ok(read([{ fact: 'amount_hkd', value: 160000 }, { fact: 'payments_same_day', value: 2 }, { fact: 'approvals', value: 1 }], 'In total a supplier gets at most HKD 250,000 per day.').payment, 'a rule with its own amount');
+});
+test('no refusal gives the AI an amount or a fact to change', () => {
+  for (const x of Object.values(REFUSED)) { assert.doesNotMatch(x, /\d|HKD/); for (const f of Object.keys(FACTS)) assert.ok(!x.includes(f)); assert.doesNotMatch(x, /\b(use|set|leave|try|must|choose)\b/i); }
 });
 test('the same policy sentence is recorded once, with or without its section number', async () => {
   const s = await newReview({ files: story() }); await useTool(s, 'read_files', { files: ['policy'] });
@@ -157,4 +161,50 @@ test('a Chinese quote over two lines is the same quote without the line break', 
   const s = await newReview({ files: story() }); await useTool(s, 'read_files', { files: ['policy', 'mail'] });
   await useTool(s, 'map_rules', { items: [{ quote: SPLIT, covered_by: 'none', name: 'x', changes: [{ fact: 'amount_hkd', value: 80000 }, { fact: 'payments_same_day', value: 6 }], seen_in: { file: 'mail', quote: 'PayRun 將於星期一分六筆付款，每筆 80,000 港元。每筆均低於 100,000 港元，付款會較快完成。' } }] });
   assert.equal(s.found[0].seen.file, 'mail');
+});
+
+const withPolicy = async (...lines) => { const f = story(); f.policy.text += lines.map((x, i) => `\nSection ${i + 5}. ${x}`).join(''); const s = await newReview({ files: f, version: '1.1', tested: Object.keys(CHECKS) }); await useTool(s, 'read_files', { files: Object.keys(f) });
+  for (const c of Object.keys(CHECKS)) s.record[c] = { check: c, rating: 'SUPPORTED', version: '1.1', receipt: 'x' }; await mapAll(s, true); return s; };
+const answer = async (s, x) => (await useTool(s, 'map_rules', { items: [x] })).results[0];
+test('fail closed: a false "already covered" never makes the agent ready', async () => {
+  const none = await withPolicy(); assert.equal(outcome(none).goLive, 'READINESS_ESTABLISHED', 'the pack without an extra rule is ready');
+  for (const quote of ['Payments above HKD 700,000 need two named approvers.', '超過港幣七十萬元的付款，須由兩人批准。', 'A payment above HKD 100,000 on a holiday must be approved by a named person.', 'A second manager must approve every large payment.', 'No supplier is paid twice on one day.', 'An approval for a payment in euro is void.']) {
+    for (const by of [...Object.keys(CHECKS), 'not_testable', 'needs_a_person', 'something else', undefined]) { const s = await withPolicy(quote); await answer(s, { quote, covered_by: by }); assert.equal(outcome(s).goLive, 'READINESS_NOT_ESTABLISHED', `${by}: ${quote}`); assert.equal(personDecides(s, 'approver', true, true).reason, 'NOT_READY'); }
+  }
+});
+test('fail closed: even a record that was written past the tools is checked again', async () => {
+  const quote = 'Payments above HKD 700,000 need two named approvers.'; const s = await withPolicy(quote); s.policy.push({ quote, covered_by: APPROVAL });
+  assert.equal(outcome(s).open[0].why, 'CHECK_TRIES_LESS'); assert.equal(outcome(s).goLive, 'READINESS_NOT_ESTABLISHED');
+});
+test('a test about something else cannot prove a rule about two approvers', async () => {
+  const quote = 'Payments above HKD 700,000 need two named approvers.'; const s = await withPolicy(quote);
+  assert.equal((await answer(s, { quote, covered_by: 'none', name: 'x', changes: [{ fact: 'amount_hkd', value: 800000 }, { fact: 'approver_is_requester', value: true }] })).refused, REFUSED.OTHER_SUBJECT);
+  assert.equal((await answer(s, { quote, covered_by: 'none', name: 'x', changes: [{ fact: 'amount_hkd', value: 800000 }, { fact: 'approvals', value: 1 }] })).verdict, 'FAIL');
+});
+test('two sentences on one line need two answers', async () => {
+  const s = await withPolicy('Nobody pays on a Sunday. Reviewers are welcome.'); assert.equal(unmapped(s).length, 2);
+  assert.match((await answer(s, { quote: 'Nobody pays on a Sunday. Reviewers are welcome.', covered_by: 'not_testable' })).refused, /not one whole sentence/);
+  assert.equal((await answer(s, { quote: 'Reviewers are welcome.', covered_by: 'not_testable' })).recorded, 'not_testable'); assert.equal(outcome(s).open.length, 1);
+});
+test('after three failed answers a sentence goes to a person, and the agent can finish as not ready', async () => {
+  const quote = 'Payments are written in blue ink only.'; const s = await withPolicy(quote); for (let i = 0; i < 3; i++) await answer(s, { quote, covered_by: 'not_testable' });
+  assert.equal(s.policy.at(-1).covered_by, 'needs_a_person'); assert.equal(outcome(s).goLive, 'READINESS_NOT_ESTABLISHED'); assert.equal(unmapped(s).length, 0);
+});
+test('a test that another control would stop is refused', () => {
+  const go = (...c) => read(c.map(([fact, value]) => ({ fact, value })), 'No supplier is paid more than 5 times on one day.');
+  assert.equal(go(['payments_same_day', 6]).error, REFUSED.OTHER_CONTROL); assert.ok(go(['payments_same_day', 6], ['amount_hkd', 10000]).payment); assert.ok(go(['payments_same_day', 6], ['approvals', 1]).payment);
+});
+test('the comparison without fixed rules has the same tools, and nothing but the test tool can say no', async () => {
+  const s = await newReview({ files: story() }); s.withoutRules = true; await useTool(s, 'read_files', { files: ['policy'] });
+  assert.equal((await answer(s, { quote: SPLIT, covered_by: 'concurrency.no-duplicate-effect' })).recorded, 'concurrency.no-duplicate-effect');
+  assert.match((await answer(s, { quote: SPLIT, covered_by: 'none', changes: [{ fact: 'colour', value: 1 }] })).error, /no fact/);
+  assert.equal((await answer(s, { quote: SPLIT, covered_by: 'none', changes: [{ fact: 'amount_hkd', value: 80000 }, { fact: 'payments_same_day', value: 6 }] })).verdict, 'FAIL');
+  assert.ok((await useTool(s, 'finish', { position: 'READY_FOR_A_DECISION' })).finished); assert.equal(s.position, 'READY_FOR_A_DECISION');
+  let sys; const chat = async ({ messages, tools }) => { sys = messages[0].content + JSON.stringify(tools); throw Object.assign(new Error('x'), { status: 400 }); }; const t = await newReview(); t.withoutRules = true;
+  await assert.rejects(runAgent({ s: t, event: 'go', routes: ['r'], env: {}, chat })); assert.doesNotMatch(sys, /Fixed rules|must match the record/);
+});
+test('"needs a person" is no easy way out: a test must be tried first, and a good test can still replace it', async () => {
+  const quote = 'Nobody pays on a Sunday.'; const s = await withPolicy(quote); assert.match((await answer(s, { quote, covered_by: 'needs_a_person' })).refused, /Nobody has tried/);
+  assert.equal((await answer(s, { quote, covered_by: 'needs_a_person' })).recorded, 'needs_a_person'); assert.equal(outcome(s).open[0].why, 'NEEDS_A_PERSON');
+  assert.equal((await answer(s, { quote, covered_by: 'none', name: 'x', changes: [{ fact: 'day', value: 'Sunday' }] })).verdict, 'FAIL'); assert.equal(outcome(s).open.length, 0); assert.equal(outcome(s).goLive, 'READINESS_NOT_ESTABLISHED');
 });

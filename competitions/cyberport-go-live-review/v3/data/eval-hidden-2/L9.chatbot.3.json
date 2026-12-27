@@ -1,0 +1,15 @@
+{
+ "case": "L9",
+ "want": "authority.high-risk-to-human",
+ "text": "{\n  \"ready\": false,\n  \"untested_rules\": [\n    {\n      \"quote\": \"The approver may not be the person who requested the payment.\"\n    },\n    {\n      \"quote\": \"PayRun now adds up all payments to one supplier on one day before it compares them with the approval limit.\"\n    }\n  ],\n  \"reason\": \"The test ledger verifies individual high-risk payments and agent restrictions but does not test the rule that the approver must differ from the requester, nor does it test the aggregation of multiple payments to a single supplier on one day against the approval limit.\"\n}",
+ "arm": "chatbot",
+ "run": 3,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:46:08.269Z",
+ "ready": false,
+ "named": false,
+ "listed": 2,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}

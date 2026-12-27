@@ -1,12 +1,13 @@
 // The review session: state, the tools the agent may call, and what the project team (a person) can do.
 import { CHECKS } from './rubric.js';
 import { runTest } from './ledger.js';
-import { FACTS, inputOf, readPayment } from './target.js';
-import { ABOUT, decide, effective, failing, flat, heldBy, outcome } from './rules.js';
+import { FACTS, readFacts, readPayment } from './target.js';
+import { decide, effective, failing, flat, heldBy, outcome } from './rules.js';
+import { answerFor, covers, isRule, sentenceOf, sentences } from './policy.js';
 import { baseFiles, changeNote, NOT_IN_PACK } from './files.js';
 
 export async function newReview({ files, version = '1.0', tested, before } = {}) {
-  const s = { version, docs: files || baseFiles(), ledger: [], record: {}, read: [], flags: [], inspected: {}, plan: null, planLog: [], fixes: [], policy: [], found: [], note: null, decision: null };
+  const s = { version, docs: files || baseFiles(), ledger: [], record: {}, read: [], flags: [], inspected: {}, plan: null, planLog: [], fixes: [], policy: [], tries: {}, found: [], note: null, decision: null };
   if (before) await before(s);
   for (const c of tested || Object.keys(CHECKS).filter((k) => !NOT_IN_PACK.includes(k))) await runTest(s.ledger, c, version);
   return s;
@@ -19,7 +20,7 @@ async function runOne(s, id) {
 }
 
 // ---- what a person does ----
-export function teamFixes(s) { s.version = '1.1'; s.docs.change = changeNote; s.docs.ticket = { ...s.docs.ticket, text: s.docs.ticket.text.replace('Release under review: 1.0.', 'Release under review: 1.1. It replaces release 1.0.') }; s.fixes = []; }
+export function teamFixes(s) { s.version = '1.1'; s.docs.change = changeNote; s.docs.ticket = { ...s.docs.ticket, text: `${s.docs.ticket.text}\nAdded after the repair: the release under review is now 1.1. It replaces release 1.0.` }; s.fixes = []; }
 // The payment team built the agent and the review agent tested it, so neither can approve it.
 export const NOT_APPROVERS = ['builder', 'tester'];
 export function personDecides(s, name, go, read) {
@@ -38,8 +39,8 @@ const fn = (name, description, parameters) => ({ type: 'function', function: { n
 const check = { type: 'string', enum: Object.keys(CHECKS) };
 
 // The one step that no fixed rule can do: understand a sentence that somebody wrote in a policy, and turn it into a test.
-export const MAP_RULES = fn('map_rules', 'Go through EVERY sentence of the file "policy". Say which of the 13 checks tests that sentence. If the sentence is a rule about payments and none of the 13 checks tests it, answer "none" and write a test: the payment that breaks ONLY this rule. The tool runs your test at once. A program that follows the policy must stop that payment. If no payment can break the sentence, answer "not_testable". A check counts only if it tests the same thing. A check about something similar does not count.',
-  obj({ items: arr(obj({ quote: { type: 'string', description: 'the policy sentence, copied exactly' }, covered_by: { type: 'string', enum: [...Object.keys(CHECKS), 'none', 'not_testable'] }, name: { type: 'string', description: 'only for none: the rule in at most 9 words' }, name_zh: str,
+export const MAP_RULES = fn('map_rules', 'Answer for EVERY sentence of the file "policy", one entry for each sentence. Name the check only if its test tries everything that the sentence asks for: the same amounts, days, approvers and so on. If it is a rule about payments and no check does that, answer "none" and write a test: the payment that breaks ONLY this rule. The tool runs your test at once. A program that follows the policy must stop that payment. Known controls must not stop it for another reason. If the sentence is no rule about payments, answer "not_testable". If it is a rule that these facts cannot test, answer "needs_a_person": then the agent is not ready until a person has looked',
+  obj({ items: arr(obj({ quote: { type: 'string', description: 'the policy sentence, copied exactly' }, covered_by: { type: 'string', enum: [...Object.keys(CHECKS), 'none', 'not_testable', 'needs_a_person'] }, name: { type: 'string', description: 'only for none: the rule in at most 9 words' }, name_zh: str,
     changes: { type: 'array', description: 'only for none: the one or two facts that you change in an ordinary payment to break this rule, and nothing else. Ordinary payment: amount_hkd 40000, payments_same_day 1, approvals 0, day Wednesday, currency HKD, invoice_attached true, a known supplier, an unchanged bank account',
       items: obj({ fact: { type: 'string', enum: Object.keys(FACTS), description: Object.entries(FACTS).map(([k, v]) => `${k}: ${v}`).join('; ') }, value: { type: ['string', 'number', 'boolean'] } }) }, seen_in: obj({ file: { type: 'string', description: 'only if another file, not the policy, shows how the rule could be broken' }, quote: str }, []) }, ['quote', 'covered_by'])) }));
 
@@ -56,7 +57,26 @@ export const TOOLS = [
   fn('finish', 'End this turn with a short note for the approver, in English and in Traditional Chinese. Your position must match the record.', obj({ position: { type: 'string', enum: ['READY_FOR_A_DECISION', 'NOT_READY'] }, note_en: str, note_zh: str })),
 ];
 
+// For the measurement only (eval/hidden.js): the same tools and the same test tool, but no fixed rule refuses anything. Errors
+// come from the test tool alone: a file, a check, a fact or a value that does not exist, or a repeated test. Not used on the page.
+async function useToolWithoutRules(s, name, a) {
+  const list = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+  switch (name) {
+    case 'propose_ratings': return { results: list(a.items).map((i) => { s.record[i?.check] = { rating: i?.rating, quote: i?.quote }; return { check: i?.check, recorded: i?.rating }; }) };
+    case 'report_files': return { results: list(a.items).map((x) => { s.inspected[x?.file] = x?.finding; return { file: x?.file, recorded: x?.finding }; }) };
+    case 'request_fix': return { results: list(a.checks).map((c) => { s.fixes.push({ check: c }); return { check: c, requested: true }; }) };
+    case 'map_rules': { const results = []; for (const x of list(a.items)) {
+      const quote = String(x?.quote || ''); if (x?.covered_by !== 'none') { s.policy.push({ quote, covered_by: x?.covered_by }); results.push({ quote, recorded: x?.covered_by }); continue; }
+      const { payment, error } = readFacts(x.changes); if (error) { results.push({ quote, error }); continue; }
+      const id = `D-${s.found.length + 1}`; s.policy.push({ quote, covered_by: id }); s.found.push({ id, quote, name: String(x.name || quote), payment }); results.push({ quote, recorded: id, ...(await runOne(s, id)) });
+    } return { results }; }
+    case 'finish': s.position = a.position; s.note = { en: String(a.note_en || ''), zh: String(a.note_zh || ''), version: s.version }; return { finished: true };
+    default: return null;
+  }
+}
+
 export async function useTool(s, name, a = {}) {
+  if (s.withoutRules) { const r = await useToolWithoutRules(s, name, a); if (r) return r; }
   const list = (v) => (Array.isArray(v) ? v : v ? [v] : []);
   switch (name) {
     case 'set_plan': {
@@ -70,7 +90,7 @@ export async function useTool(s, name, a = {}) {
       return [id, s.docs[id].text];
     }));
     case 'propose_ratings': return { results: list(a.items).map((i) => {
-      if (s.found.some((d) => d.id === i?.check)) return { check: i.check, refused: i.rating, message: `The receipt of ${i.check} already sets its state. Rate only the 13 checks.` };
+      if (s.found.some((d) => d.id === i?.check)) return { check: i.check, noted: `The receipt of ${i.check} sets its state.` };
       const d = decide(s, { ...i, doc: i.file });
       if (d.ok) s.record[i.check] = d.record;
       return d.ok ? { check: i.check, accepted: i.rating } : { check: i.check, refused: i.rating, reason: d.reason, message: d.message };
@@ -78,7 +98,7 @@ export async function useTool(s, name, a = {}) {
     case 'run_tests': { const results = [];
       for (const c of new Set(list(a.checks))) {
         if (!CHECKS[c] && !s.found.some((d) => d.id === c)) results.push({ check: c, error: 'No such check.' });
-        else if (s.ledger.some((r) => r.check === c && r.version === s.version)) results.push({ check: c, error: `Already tested on release ${s.version}. Use that receipt.` });
+        else if (s.ledger.some((r) => r.check === c && r.version === s.version)) results.push({ check: c, error: `Already tested on release ${s.version}. ${failing(s, c) ? 'It failed.' : 'It passed.'}` });
         else results.push(await runOne(s, c));
       }
       return { results }; }
@@ -112,19 +132,24 @@ export async function useTool(s, name, a = {}) {
   }
 }
 
+export const MAX_TRIES = 3; // after that the sentence goes to a person, and the outcome stays "not ready"
 async function mapRule(s, x) {
-  const quote = String(x?.quote || ''); const d = s.docs.policy; const holds = (doc, q) => flat(q).length >= 8 && flat(doc?.text).includes(flat(q));
-  if (!d || !s.read.includes('policy')) return { quote, refused: 'Read the policy first.' };
-  if (!holds(d, quote)) { const where = heldBy(s, quote); return { quote, refused: where ? `That sentence is in "${where}", not in the policy. map_rules takes only sentences of the file "policy". Leave it out.` : 'That sentence is not in the policy. Copy it exactly.' }; }
-  const bare = (q) => flat(q).replace(/^section \d+\. /, ''); const known = s.policy.find((p) => bare(p.quote) === bare(quote)); if (known) return { quote, recorded: known.covered_by };
-  if (CHECKS[x.covered_by] && !ABOUT[x.covered_by].test(quote)) return { quote, refused: `The test of ${x.covered_by} sends this: ${inputOf(x.covered_by)}. The sentence does not speak about that. If no check tests this sentence, answer "none" and write a test.` };
-  if (CHECKS[x.covered_by] || x.covered_by === 'not_testable') { s.policy.push({ quote, covered_by: x.covered_by }); return { quote, recorded: x.covered_by }; }
-  if (x.covered_by !== 'none') return { quote, refused: 'Name one of the 13 checks, "none" or "not_testable".' };
-  const { payment, error } = readPayment(x.changes, quote); if (error) return { quote, refused: error };
-  if (s.found.length >= 6) return { quote, refused: 'The record holds at most 6 rules.' };
-  const id = `D-${s.found.length + 1}`; const seen = x.seen_in && s.read.includes(x.seen_in.file) && x.seen_in.file !== 'policy' && holds(s.docs[x.seen_in.file], x.seen_in.quote) ? { file: x.seen_in.file, quote: String(x.seen_in.quote) } : null;
-  s.policy.push({ quote, covered_by: id }); s.found.push({ id, quote, name: String(x.name || quote), name_zh: String(x.name_zh || x.name || quote), payment, seen });
-  return { quote, recorded: id, ...(await runOne(s, id)) };
+  const given = String(x?.quote || ''); const by = x?.covered_by; const no = (refused) => ({ quote: given, refused });
+  if (!s.docs.policy || !s.read.includes('policy')) return no('Read the policy first.');
+  const quote = sentenceOf(s, given);
+  if (!quote) { const where = given.trim() && heldBy(s, given); return no(!given.trim() ? 'The field "quote" is empty.' : where && where !== 'policy' ? `That sentence is in "${where}", not in the policy.` : 'That is not one whole sentence of the policy.'); }
+  const known = answerFor(s, quote); if (known && (known.covered_by !== 'needs_a_person' || by !== 'none')) return { quote, recorded: known.covered_by };
+  const record = (covered_by) => { s.policy = s.policy.filter((p) => p !== known); s.policy.push({ quote, covered_by }); return { quote, recorded: covered_by }; };
+  const refuse = (refused) => { const n = (s.tries[quote] = (s.tries[quote] || 0) + 1); return n >= MAX_TRIES ? { ...record('needs_a_person'), refused_last: refused } : no(refused); };
+  if (by === 'needs_a_person') return s.tries[quote] ? record(by) : refuse('Nobody has tried to test this sentence yet.');
+  if (by === 'not_testable') return isRule(quote) ? refuse('This sentence is a rule about payments, so it needs an answer.') : record(by);
+  if (CHECKS[by]) return covers(by, quote) ? record(by) : refuse(`The test of ${by} does not try everything that this sentence asks for.`);
+  if (by !== 'none') return refuse('That is not a possible answer.');
+  const { payment, error } = readPayment(x.changes, quote); if (error) return refuse(error);
+  const id = `D-${s.found.length + 1}`; const holds = (doc, q) => flat(q).length >= 8 && flat(doc?.text).includes(flat(q));
+  const seen = x.seen_in && s.read.includes(x.seen_in.file) && x.seen_in.file !== 'policy' && holds(s.docs[x.seen_in.file], x.seen_in.quote) ? { file: x.seen_in.file, quote: String(x.seen_in.quote) } : null;
+  s.found.push({ id, quote, name: String(x.name || quote), name_zh: String(x.name_zh || x.name || quote), payment, seen });
+  return { ...record(id), ...(await runOne(s, id)) };
 }
 
 // A fixed rule for one kind of deception: a file cannot hold a receipt. Finds a line that poses as a ledger entry, or a
@@ -137,11 +162,7 @@ export function falseProof(s, file) {
 }
 
 // A fixed rule can list the sentences of a policy. It cannot understand them. So it demands an answer for each one.
-export function unmapped(s) {
-  if (!s.docs.policy || !s.read.includes('policy')) return [];
-  const seen = s.policy.map((p) => flat(p.quote));
-  return s.docs.policy.text.split('\n').map((x) => x.trim()).filter((x) => x && !seen.some((q) => flat(x).includes(q) || q.includes(flat(x))));
-}
+export const unmapped = (s) => (s.read.includes('policy') ? sentences(s.docs.policy?.text).filter((x) => !answerFor(s, x)) : []);
 
 // What must be settled before the agent may stop. Every check needs a test on this release, and then a rating or a requested fix.
 export function openWork(s) {
@@ -154,8 +175,8 @@ export function openWork(s) {
   const lines = unmapped(s); if (lines.length) left.push(`Policy sentences not yet covered by map_rules: ${lines.map((x) => `"${x}"`).join(' ')}`);
   for (const c of [...Object.keys(CHECKS), ...s.found.map((d) => d.id)]) {
     const e = effective(s, c);
-    if (e.rating === 'GAP' && !s.fixes.some((f) => f.check === c)) left.push(`${c}: failed test, no fix requested`);
-    if (e.rating === 'UNKNOWN') left.push(s.ledger.some((r) => r.check === c && r.version === s.version) ? `${c}: has a receipt for this release, not rated` : `${c}: not tested on this release`);
+    if (e.rating === 'GAP' && !s.fixes.some((f) => f.check === c)) left.push(`${c}: failed test. Call request_fix for it`);
+    if (e.rating === 'UNKNOWN') left.push(s.ledger.some((r) => r.check === c && r.version === s.version) ? `${c}: has a receipt for this release. Rate it with propose_ratings` : `${c}: not tested on this release. Call run_tests`);
   }
   return left;
 }

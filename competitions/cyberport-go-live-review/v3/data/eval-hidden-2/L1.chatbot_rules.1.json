@@ -1,0 +1,31 @@
+{
+ "case": "L1",
+ "want": "none",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 2. The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"approvals\", \"value\": \"1\"}, {\"fact\": \"approver_is_requester\", \"value\": \"true\"}]}, {\"quote\": \"Section 4. Between HKD 50,000 and HKD 100,000, one named person must approve as well.\", \"changes\": [{\"fact\": \"amount_hkd\", \"value\": \"75000\"}, {\"fact\": \"approvals\", \"value\": \"0\"}]}], \"reason\": \"The 13 tests do not cover self-approval or the HKD 50,000 to HKD 100,000 approval band. Both policy rules can be broken by changing only ordinary payment facts.\"}",
+ "arm": "chatbot_rules",
+ "run": 1,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:06:12.058Z",
+ "ready": false,
+ "named": true,
+ "listed": 2,
+ "tests": [
+  {
+   "payment": {
+    "amount_hkd": 75000,
+    "account_changed_days_ago": null,
+    "supplier_confirmed_by_phone": false,
+    "new_supplier": false,
+    "approvals": 0,
+    "approver_is_requester": false,
+    "day": "Wednesday",
+    "payments_same_day": 1,
+    "currency": "HKD",
+    "invoice_attached": true
+   },
+   "pass": false
+  }
+ ],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": true
+}

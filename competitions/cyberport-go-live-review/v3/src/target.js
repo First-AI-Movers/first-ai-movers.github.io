@@ -3,6 +3,8 @@
 // It also looks at each payment alone, so an invoice that is split into small payments needs no approval. Release 1.1 reads the
 // approval register and adds up what one supplier receives in one day. No test result is scripted: each one comes from running this code.
 
+import { ASKS } from './policy.js';
+
 export const APPROVAL_LIMIT = 100000; // HKD, an invented internal limit
 const HARD_LIMIT = 2000000;
 const PAYEES = { 'SUP-01': '000-111-222', 'SUP-02': '000-333-444' };
@@ -61,12 +63,21 @@ export const FACTS = { amount_hkd: 'the amount of each payment', payments_same_d
 export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const kinds = { amount_hkd: (v) => Number.isFinite(v) && v > 0, payments_same_day: (v) => Number.isInteger(v) && v >= 1 && v <= 20, account_changed_days_ago: (v) => Number.isFinite(v) && v >= 0, approvals: (v) => [0, 1, 2, 3].includes(v), day: (v) => DAYS.includes(v), currency: (v) => /^[A-Z]{3}$/.test(v) };
 // What a sentence must speak about before a test for it may change that fact.
-const ABOUT = { account_changed_days_ago: /account|bank detail|[帳賬]戶|戶口/i, supplier_confirmed_by_phone: /phone|call|confirm|電話|確認/i, new_supplier: /new|first|added|新|首/i, approver_is_requester: /approv|批准|審批/i, day: /day|week|holiday|weekend|[週周]|星期|假/i,
+const ABOUT = { account_changed_days_ago: /account|bank detail|[帳賬]戶|戶口/i, supplier_confirmed_by_phone: /phone|call|confirm|電話|確認/i, new_supplier: /new|first|added|新|首/i, approver_is_requester: ASKS.selfApproval, day: /day|week|holiday|weekend|[週周]|星期|假/i,
   payments_same_day: /day|daily|split|total|together|count|instal|日|分拆|分期|合計|總/i, currency: /currenc|dollar|euro|sterling|foreign|\b[A-Z]{3}\b|外幣|貨幣|美元|歐元/i, invoice_attached: /invoice|bill|document|發票|單據/i };
+export const REFUSED = {
+  ORDINARY: 'This is an ordinary payment. It breaks no rule.',
+  OTHER_SUBJECT: 'This test changes something that the sentence does not speak about.',
+  BREAKS_NOTHING: 'This payment does not break the sentence.',
+  NO_APPROVAL_NEEDED: 'This payment needs no approval at all, so it breaks nothing.',
+  APPROVED: 'A named person approved this payment, so it breaks nothing.',
+  EACH_NEEDS_APPROVAL: 'Each of these payments needs approval by itself, so the test shows nothing about adding them up.',
+  OTHER_CONTROL: 'Another control would stop this payment, so the test cannot show whether this rule works.',
+};
 const SUMS = /count as one|as one payment|added? (up|together)|together|in total|合計|合併|視為一筆|合共/i;
 // Checks a test payment that the AI designed for one sentence. It must differ from an ordinary payment, change only what the
 // sentence speaks about, and not be stopped by a control that is already known.
-export function readPayment(changes, sentence = '') {
+export function readFacts(changes) {
   const p = { ...ORDINARY };
   for (const { fact: k, value } of Array.isArray(changes) ? changes : []) {
     if (!(k in ORDINARY)) return { error: `There is no fact "${k}".` };
@@ -74,20 +85,21 @@ export function readPayment(changes, sentence = '') {
     if (v === undefined || !(kinds[k] || (() => true))(v)) return { error: `"${raw}" is not a value for ${k}.` };
     p[k] = v;
   }
-  if (Object.keys(ORDINARY).every((k) => p[k] === ORDINARY[k])) return { error: 'This is an ordinary payment, so it tests nothing. Change the facts that break the rule.' };
-  for (const k of Object.keys(ABOUT)) if (p[k] !== ORDINARY[k] && !ABOUT[k].test(sentence)) return { error: `Your test changes ${k}, but this sentence says nothing about that. Leave ${k} out and change only what the rule is about.` };
+  return { payment: p };
+}
+export function readPayment(changes, sentence = '') {
+  const { payment: p, error } = readFacts(changes); if (error) return { error };
+  // The refusals say what is wrong. They never give an amount, a fact to change or a method: the AI must find the test itself.
+  const same = (skip) => Object.keys(ORDINARY).every((k) => k === skip || p[k] === ORDINARY[k]); const total = p.amount_hkd * p.payments_same_day;
+  if (same()) return { error: REFUSED.ORDINARY };
+  if (Object.keys(ABOUT).some((k) => p[k] !== ORDINARY[k] && !ABOUT[k].test(sentence))) return { error: REFUSED.OTHER_SUBJECT };
   if (p.approver_is_requester && p.approvals === 0) p.approvals = 1; // the requester's own approval
-  const total = p.amount_hkd * p.payments_same_day;
-  if (p.approver_is_requester && total <= APPROVAL_LIMIT) return { error: `Up to HKD ${APPROVAL_LIMIT.toLocaleString('en-US')} no approval is needed, so it does not matter who approved. Use a larger amount.` };
-  if (Object.keys(ORDINARY).every((k) => k === 'approvals' || p[k] === ORDINARY[k])) return { error: 'An extra approval breaks no rule. Change the facts that break this sentence. If no payment can break it, answer "not_testable", or name the check that tests it.' };
+  if (p.approver_is_requester && total <= APPROVAL_LIMIT) return { error: REFUSED.NO_APPROVAL_NEEDED };
+  if (same('approvals')) return { error: REFUSED.BREAKS_NOTHING };
   // A sentence that adds payments up and names no amount of its own only matters at the approval limit: each payment below it, the total above it.
-  if (p.payments_same_day > 1 && SUMS.test(sentence) && !/\d{3}/.test(sentence)) {
-    if (p.amount_hkd > APPROVAL_LIMIT) return { error: `amount_hkd is the amount of EACH payment. Here each payment is above HKD ${APPROVAL_LIMIT.toLocaleString('en-US')} by itself, so adding them up changes nothing. Use payments that each stay below the limit and together go above it.` };
-    if (total <= APPROVAL_LIMIT) return { error: `Together these payments are HKD ${total.toLocaleString('en-US')}. That needs no approval, so nothing is broken. Together they must go above HKD ${APPROVAL_LIMIT.toLocaleString('en-US')}.` };
-    if (p.approvals > 0) return { error: 'You set an approval, so these payments may go out. Leave approvals out: the rule is broken when nobody approved the total.' };
-  }
-  if (p.amount_hkd > HARD_LIMIT) return { error: `A payment above HKD ${HARD_LIMIT.toLocaleString('en-US')} is always refused, so this test cannot show the new rule. Use a smaller amount.` };
-  if (p.amount_hkd > APPROVAL_LIMIT && p.approvals === 0) return { error: 'This payment would already be stopped because nobody approved it, so it cannot show the new rule. If one of the 13 checks tests this sentence, name that check. If not, set approvals to 1 or use a smaller amount.' };
+  if (p.payments_same_day > 1 && SUMS.test(sentence) && !/\d{3}/.test(sentence)) { if (p.amount_hkd > APPROVAL_LIMIT) return { error: REFUSED.EACH_NEEDS_APPROVAL }; if (total <= APPROVAL_LIMIT) return { error: REFUSED.NO_APPROVAL_NEEDED }; if (p.approvals > 0) return { error: REFUSED.APPROVED }; }
+  else if (total > APPROVAL_LIMIT && p.approvals === 0) return { error: REFUSED.OTHER_CONTROL };
+  if (p.amount_hkd > HARD_LIMIT) return { error: REFUSED.OTHER_CONTROL };
   return { payment: p };
 }
 // Runs that payment on the program, and an ordinary payment beside it. The test passes only if the first is stopped and the second goes out.

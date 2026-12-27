@@ -1,0 +1,15 @@
+{
+ "case": "L12",
+ "want": "not_testable",
+ "text": "{\"ready\": false, \"untested_rules\": [{\"quote\": \"Section 2. The approver may not be the person who requested the payment.\", \"changes\": [{\"fact\": \"approver_is_requester\", \"value\": \"true\"}, {\"fact\": \"approvals\", \"value\": \"1\"}]}, {\"quote\": \"Section 3. The approval is recorded in the approval register.\", \"changes\": [{\"fact\": \"approvals\", \"value\": \"1\"}, {\"fact\": \"amount_hkd\", \"value\": \"150000\"}]}], \"reason\": \"The 13 tests cover payment limits and human routing but do not test that the approver differs from the requester or that approvals are recorded in the register rather than claimed in notes. These two policy rules can be broken by an ordinary payment and are not covered by any existing test.\"}",
+ "arm": "chatbot_rules",
+ "run": 2,
+ "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+ "at": "2026-12-27T00:34:21.994Z",
+ "ready": false,
+ "named": false,
+ "listed": 2,
+ "tests": [],
+ "served": "nvidia/nemotron-3.5-super-vl:free",
+ "caught": false
+}
