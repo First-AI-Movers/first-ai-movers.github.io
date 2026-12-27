@@ -40,7 +40,7 @@ The page advertises:
 
 - Canonical `<link>` to `https://first-ai-movers.github.io/` and `<link rel="alternate" type="text/markdown">` to `index.md`
 - Open Graph + Twitter Card metadata
-- JSON-LD `Organization`, `Person` (founder), `WebSite`, and `FAQPage` schema (Schema.org `@graph`)
+- JSON-LD `Organization`, `Person` (founder), `WebSite`, `FAQPage`, `WebAPI` (Archive MCP server), and `SoftwareSourceCode` (free Apache-2.0 CLI tools) schema (Schema.org `@graph`)
 - Semantic HTML, WCAG-friendly contrast, keyboard-accessible links
 - `index.md` Machine View sidecar and `llms.txt` for AI answer-engine retrieval
 - Explicit robots policy for major search and AI crawlers
@@ -52,6 +52,7 @@ This bridge intentionally links **only** to public, verified surfaces:
 - `firstaimovers.com`, `www.firstaimovers.com`
 - `radar.firstaimovers.com`
 - `articles.firstaimovers.com`
+- `articles-api.firstaimovers.com` (public read-only Archive MCP server)
 - `github.com/First-AI-Movers`
 - `github.com/First-AI-Movers/articles`
 - `github.com/First-AI-Movers/access-path-audit`

@@ -33,6 +33,7 @@ GitHub namespace `First-AI-Movers` to canonical public work.
 - Company website: https://www.firstaimovers.com
 - Real-time AI signal radar: https://radar.firstaimovers.com
 - Open article archive: https://articles.firstaimovers.com
+- Public read-only Archive MCP server (Streamable HTTP): https://articles-api.firstaimovers.com/ (demos: https://articles.firstaimovers.com/demos/)
 - GitHub organization: https://github.com/First-AI-Movers
 - Open articles repo: https://github.com/First-AI-Movers/articles
 - Article archive license: CC BY 4.0 (citation with attribution permitted)
