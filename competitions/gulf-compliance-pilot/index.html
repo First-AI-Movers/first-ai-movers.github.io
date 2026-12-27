@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GulfCompliancePilot</title>
+<meta name="description" content="An agent that checks what your company must do before it starts in Dubai, with an official source for every line.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>GulfCompliancePilot</h1><p>Describe your plan for Dubai. The agent works out which official rules apply, checks each one, and shows its source.</p><p class="note">Prototype. Information from official pages, not legal or tax advice. Your text stays in this browser, also when the AI reader is on.</p></header>
+<main><section aria-labelledby="h-goal"><h2 id="h-goal">1. Your plan</h2><form id="goal"><label for="text">What do you want to do in Dubai?</label><textarea id="text" rows="5" required></textarea><p class="check"><input type="checkbox" id="ai" checked aria-describedby="ai-n"><label for="ai">Use the AI reader</label></p><p class="note" id="ai-n">A small language model that runs on your own device. The first time, it downloads about 90 MB from Hugging Face and jsDelivr. It only suggests answers. You confirm them.</p><div class="row"><button>Start the agent</button><button type="button" id="sample" class="quiet">Use the sample (made-up company)</button><button type="button" id="sample2" class="quiet">Sample in free words, for the AI reader</button></div></form></section>
+<section id="s-ai" aria-labelledby="h-ai" hidden><h2 id="h-ai" tabindex="-1">The AI reader is working</h2><p id="ai-p" role="status"></p><div class="row"><button type="button" id="skip" class="quiet">Continue without it</button></div></section>
+<section id="s-ask" aria-labelledby="h-ask" hidden><h2 id="h-ask" tabindex="-1">2. What the agent still needs</h2><div id="ask"></div></section>
+<section id="s-find" aria-labelledby="h-find" hidden><h2 id="h-find" tabindex="-1">3. What the agent found</h2><p id="read"></p><div id="find"></div></section>
+<section id="s-ok" aria-labelledby="h-ok" hidden><h2 id="h-ok" tabindex="-1">4. Your approval</h2><div id="ok"></div></section>
+<section id="s-log" aria-labelledby="h-log" hidden><h2 id="h-log">What the agent did</h2><ol id="log"></ol></section></main>
+<p id="live" class="sr" role="status"></p><script type="module" src="src/page.mjs"></script></body></html>

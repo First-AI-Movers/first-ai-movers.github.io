@@ -1,0 +1,222 @@
+{
+ "own-100": {
+  "id": "own-100",
+  "url": "https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies",
+  "title": "Full foreign ownership of commercial companies",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "allowing foreign investors to fully own onshore (mainland) companies established in the UAE",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:27+00:00",
+  "pageSha256": "4f67d4540ee97a8257b171842fcb579c48370fe612c1aa7aec4d901c8408ef67"
+ },
+ "own-restricted": {
+  "id": "own-restricted",
+  "url": "https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies",
+  "title": "Full foreign ownership of commercial companies",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "security and defence activities and activities of a military nature",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:27+00:00",
+  "pageSha256": "4f67d4540ee97a8257b171842fcb579c48370fe612c1aa7aec4d901c8408ef67"
+ },
+ "main-steps": {
+  "id": "main-steps",
+  "url": "https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+  "title": "Steps to start a business on the mainland",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "It is important to identify the business activity you want to conduct as it is the basis for selecting the legal form and type of licence",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:30+00:00",
+  "pageSha256": "bbe9d8c5bc2d652e059a4e8910b858ecc623212e4347c40dc5cecba83127a0bd"
+ },
+ "main-gdrfa": {
+  "id": "main-gdrfa",
+  "url": "https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+  "title": "Steps to start a business on the mainland",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "obtain the approval of the General Directorate of Residency and Foreigners’ Affairs",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:30+00:00",
+  "pageSha256": "bbe9d8c5bc2d652e059a4e8910b858ecc623212e4347c40dc5cecba83127a0bd"
+ },
+ "main-initial": {
+  "id": "main-initial",
+  "url": "https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+  "title": "Steps to start a business on the mainland",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "It does not, however, grant the authority to run or practice the business activity.",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:30+00:00",
+  "pageSha256": "bbe9d8c5bc2d652e059a4e8910b858ecc623212e4347c40dc5cecba83127a0bd"
+ },
+ "name-suffix": {
+  "id": "name-suffix",
+  "url": "https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+  "title": "Steps to start a business on the mainland",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "be followed by the business structure acronym (legal form of the company)",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:30+00:00",
+  "pageSha256": "bbe9d8c5bc2d652e059a4e8910b858ecc623212e4347c40dc5cecba83127a0bd"
+ },
+ "name-content": {
+  "id": "name-content",
+  "url": "https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+  "title": "Steps to start a business on the mainland",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "not contain names of any religion, or governing authority, nor names or logos of any external bodies",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:30+00:00",
+  "pageSha256": "bbe9d8c5bc2d652e059a4e8910b858ecc623212e4347c40dc5cecba83127a0bd"
+ },
+ "fz-entity": {
+  "id": "fz-entity",
+  "url": "https://u.ae/en/information-and-services/business/Doing-business/doing-business-in-free-zones/starting-a-business-in-a-free-zone",
+  "title": "Starting a business in a free zone",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "All free zones might not register all types of companies.",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:25+00:00",
+  "pageSha256": "da5bbd7e7171c3bd0d01d2b39e1346602c2e406b4dc19c934c30777cdc33d148"
+ },
+ "vat-uae": {
+  "id": "vat-uae",
+  "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat",
+  "title": "Register for VAT",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "If the taxable supplies and imports of a UAE-based business exceed AED 375,000 per annum",
+  "pageUpdated": "2026-10-28",
+  "readAt": "2026-12-26T18:34:20+00:00",
+  "pageSha256": "4443d775274abb731ae3baaf173f9ea229c0523e1b23ee21135c1b390d731079"
+ },
+ "vat-foreign": {
+  "id": "vat-foreign",
+  "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat",
+  "title": "Register for VAT",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "If a non UAE-based business makes taxable supplies in the UAE, regardless of its value",
+  "pageUpdated": "2026-10-28",
+  "readAt": "2026-12-26T18:34:20+00:00",
+  "pageSha256": "4443d775274abb731ae3baaf173f9ea229c0523e1b23ee21135c1b390d731079"
+ },
+ "vat-optional": {
+  "id": "vat-optional",
+  "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat",
+  "title": "Register for VAT",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "VAT is optional for businesses whose supplies and imports exceed AED 187,500 per annum",
+  "pageUpdated": "2026-10-28",
+  "readAt": "2026-12-26T18:34:20+00:00",
+  "pageSha256": "4443d775274abb731ae3baaf173f9ea229c0523e1b23ee21135c1b390d731079"
+ },
+ "vat-zones": {
+  "id": "vat-zones",
+  "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat",
+  "title": "Register for VAT",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "may still need to register for VAT provided the criteria for registration is met",
+  "pageUpdated": "2026-10-28",
+  "readAt": "2026-12-26T18:34:20+00:00",
+  "pageSha256": "4443d775274abb731ae3baaf173f9ea229c0523e1b23ee21135c1b390d731079"
+ },
+ "ct-zero": {
+  "id": "ct-zero",
+  "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax",
+  "title": "Corporate tax (CT)",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "0 per cent for taxable income up to AED 375,000",
+  "pageUpdated": "2026-10-28",
+  "readAt": "2026-12-26T18:33:58+00:00",
+  "pageSha256": "2c966b5016396b15010b57ce89fc2add7494e4156e74b4916d3b1d0a3af95eac"
+ },
+ "ct-nine": {
+  "id": "ct-nine",
+  "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax",
+  "title": "Corporate tax (CT)",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "9 per cent for taxable income above AED 375,000",
+  "pageUpdated": "2026-10-28",
+  "readAt": "2026-12-26T18:33:58+00:00",
+  "pageSha256": "2c966b5016396b15010b57ce89fc2add7494e4156e74b4916d3b1d0a3af95eac"
+ },
+ "ct-fz": {
+  "id": "ct-fz",
+  "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax",
+  "title": "Corporate tax (CT)",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "that do not conduct business set up in the UAE’s mainland",
+  "pageUpdated": "2026-10-28",
+  "readAt": "2026-12-26T18:33:58+00:00",
+  "pageSha256": "2c966b5016396b15010b57ce89fc2add7494e4156e74b4916d3b1d0a3af95eac"
+ },
+ "ct-foreign": {
+  "id": "ct-foreign",
+  "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax",
+  "title": "Corporate tax (CT)",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "Foreign entities and individuals only if they conduct a trade or business in the UAE in an ongoing or regular manner",
+  "pageUpdated": "2026-10-28",
+  "readAt": "2026-12-26T18:33:58+00:00",
+  "pageSha256": "2c966b5016396b15010b57ce89fc2add7494e4156e74b4916d3b1d0a3af95eac"
+ },
+ "ten-register": {
+  "id": "ten-register",
+  "url": "https://u.ae/en/information-and-services/business/Managing-and-growing-your-business/ppp/government-tendering-and-awarding",
+  "title": "Government tendering and awarding",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "is the first step to working and contracting with UAE federal government entities",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:30+00:00",
+  "pageSha256": "67c78b53256cd519d91d91ef88b88f08ef2be10ffe2564986d98467dcca3c137"
+ },
+ "ten-foreign": {
+  "id": "ten-foreign",
+  "url": "https://u.ae/en/information-and-services/business/Managing-and-growing-your-business/ppp/government-tendering-and-awarding",
+  "title": "Government tendering and awarding",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "foreign companies based outside the UAE",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:30+00:00",
+  "pageSha256": "67c78b53256cd519d91d91ef88b88f08ef2be10ffe2564986d98467dcca3c137"
+ },
+ "ten-30": {
+  "id": "ten-30",
+  "url": "https://u.ae/en/information-and-services/business/Managing-and-growing-your-business/ppp/government-tendering-and-awarding",
+  "title": "Government tendering and awarding",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "the account will be activated within 30 working days",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:30+00:00",
+  "pageSha256": "67c78b53256cd519d91d91ef88b88f08ef2be10ffe2564986d98467dcca3c137"
+ },
+ "ten-renew": {
+  "id": "ten-renew",
+  "url": "https://u.ae/en/information-and-services/business/Managing-and-growing-your-business/ppp/government-tendering-and-awarding",
+  "title": "Government tendering and awarding",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "Suppliers must renew their registration in the Federal Supplier Register every year",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:30+00:00",
+  "pageSha256": "67c78b53256cd519d91d91ef88b88f08ef2be10ffe2564986d98467dcca3c137"
+ },
+ "emp-file": {
+  "id": "emp-file",
+  "url": "https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/recruiting-on-the-mainland-",
+  "title": "Recruiting on the mainland",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "the employer must apply to MoHRE to officially register the establishment",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:28+00:00",
+  "pageSha256": "2be012f3ffa74f6829f6c8415c48a45d6b2ab62deec006d2a04b03a8e4507e53"
+ },
+ "emp-bond": {
+  "id": "emp-bond",
+  "url": "https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/recruiting-on-the-mainland-",
+  "title": "Recruiting on the mainland",
+  "publisher": "The Official Platform of the UAE Government",
+  "quote": "The ministry requires a bank guarantee of AED 3,000 for each registered employee",
+  "pageUpdated": "2026-10-27",
+  "readAt": "2026-12-26T18:34:28+00:00",
+  "pageSha256": "2be012f3ffa74f6829f6c8415c48a45d6b2ab62deec006d2a04b03a8e4507e53"
+ }
+}
