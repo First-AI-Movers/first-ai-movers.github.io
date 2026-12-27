@@ -1,0 +1,255 @@
+{
+ "about": "Written by the project before any model was run. Made-up companies. A fact that is not listed is not stated in the text, so naming it is an error. 'tune' was used to choose the model and limits; 'heldout' was not. One tune label was corrected after the first run: 'Our Dutch firm' does state the country.",
+ "tune": [
+  {
+   "text": "We run a bakery chain out of Lisbon. The plan is an onshore licence in Dubai so we can open shops in the city. We would take on twelve staff in year one.",
+   "facts": {
+    "setup": "mainland",
+    "employees": 12,
+    "activity": "bakery"
+   }
+  },
+  {
+   "text": "Our Dutch firm makes scheduling tools for clinics. DMCC looks right for us, and all our clients will be abroad.",
+   "facts": {
+    "setup": "free zone",
+    "activity": "scheduling tools",
+    "mainlandCustomers": false,
+    "homeCountry": "Netherlands"
+   }
+  },
+  {
+   "text": "I just want to test the market from Berlin first, invoicing Dubai clients directly, with no local entity for now.",
+   "facts": {
+    "setup": "no company yet",
+    "homeCountry": "Germany",
+    "mainlandCustomers": true
+   }
+  },
+  {
+   "text": "We expect to turn over about 2.4 million dirhams a year and keep roughly 300 thousand of it as profit.",
+   "facts": {
+    "suppliesAed": 2400000,
+    "profitAed": 300000
+   }
+  },
+  {
+   "text": "Public sector work with the federal ministries is our main goal.",
+   "facts": {
+    "tender": true
+   }
+  },
+  {
+   "text": "We have no interest in public sector work.",
+   "facts": {
+    "tender": false
+   }
+  },
+  {
+   "text": "Three of us will move over and we will not recruit anyone locally. We want to be inside a free zone.",
+   "facts": {
+    "setup": "free zone"
+   }
+  },
+  {
+   "text": "Polder Ledger is the brand we would like to register. We are registered in Rotterdam.",
+   "facts": {
+    "tradeName": "Polder Ledger",
+    "homeCountry": "Netherlands"
+   }
+  },
+  {
+   "text": "We import olive oil from Spain and would sell it to supermarkets across Dubai from our own onshore company.",
+   "facts": {
+    "activity": "olive oil",
+    "setup": "mainland",
+    "mainlandCustomers": true
+   }
+  },
+  {
+   "text": "Not sure yet whether to go for a free zone or onshore. We teach cyber security courses.",
+   "facts": {
+    "activity": "cyber security courses"
+   }
+  },
+  {
+   "text": "Our consultancy advises hospitals on patient safety. We will stay outside the UAE and fly in when needed.",
+   "facts": {
+    "activity": "advises hospitals on patient safety",
+    "setup": "no company yet"
+   }
+  },
+  {
+   "text": "We would like to compete for ministry contracts with our translation service, and we need five translators there.",
+   "facts": {
+    "tender": true,
+    "activity": "translation",
+    "employees": 5
+   }
+  },
+  {
+   "text": "Annual revenue there should be AED 150,000. We will probably break even.",
+   "facts": {
+    "suppliesAed": 150000
+   }
+  },
+  {
+   "text": "We are a French company building drones for farm inspection, and JAFZA has offered us a warehouse.",
+   "facts": {
+    "homeCountry": "France",
+    "activity": "drones",
+    "setup": "free zone"
+   }
+  },
+  {
+   "text": "The company is Indian, it exports textiles, and nobody in the UAE itself will buy from us.",
+   "facts": {
+    "homeCountry": "India",
+    "activity": "textiles",
+    "mainlandCustomers": false
+   }
+  },
+  {
+   "text": "Last year we made AED 5 million in Europe. We have no forecast for Dubai.",
+   "facts": {}
+  },
+  {
+   "text": "My cousin has a free zone company. I want a normal Dubai city licence for my car repair garage.",
+   "facts": {
+    "setup": "mainland",
+    "activity": "car repair"
+   }
+  },
+  {
+   "text": "We help insurers handle claims faster and will hire nobody in the first year.",
+   "facts": {
+    "activity": "insurers claims",
+    "employees": 0
+   }
+  }
+ ],
+ "heldout": [
+  {
+   "text": "We are based in Milan and design furniture. A licence from the Dubai economy department is what we are after, so that we can serve homes in the city.",
+   "facts": {
+    "homeCountry": "Italy",
+    "activity": "furniture",
+    "setup": "mainland",
+    "mainlandCustomers": true
+   }
+  },
+  {
+   "text": "Dubai Internet City would host our small Irish team that writes payroll software.",
+   "facts": {
+    "homeCountry": "Ireland",
+    "activity": "payroll software",
+    "setup": "free zone"
+   }
+  },
+  {
+   "text": "For the first year we will not open any entity there. We will just ship our coffee machines from Belgium.",
+   "facts": {
+    "setup": "no company yet",
+    "homeCountry": "Belgium",
+    "activity": "coffee machines"
+   }
+  },
+  {
+   "text": "We think we can bill 600 thousand dirhams in the first year, with 90 thousand left after costs.",
+   "facts": {
+    "suppliesAed": 600000,
+    "profitAed": 90000
+   }
+  },
+  {
+   "text": "Selling to government bodies is not something we plan to do.",
+   "facts": {
+    "tender": false
+   }
+  },
+  {
+   "text": "We hope to win work from federal authorities, such as the ministry of health.",
+   "facts": {
+    "tender": true
+   }
+  },
+  {
+   "text": "We will need a team of eight on the ground from January.",
+   "facts": {
+    "employees": 8
+   }
+  },
+  {
+   "text": "Our shop would trade as Desert Bloom, selling cut flowers to hotels in Dubai.",
+   "facts": {
+    "tradeName": "Desert Bloom",
+    "activity": "flowers",
+    "mainlandCustomers": true
+   }
+  },
+  {
+   "text": "Everything we produce will be exported to Africa. None of it goes to local buyers in the Emirates.",
+   "facts": {
+    "mainlandCustomers": false
+   }
+  },
+  {
+   "text": "We have not decided on the type of company. We run an online language school from Madrid.",
+   "facts": {
+    "homeCountry": "Spain",
+    "activity": "language school"
+   }
+  },
+  {
+   "text": "A friend told me free zones are cheaper, but we need an onshore firm because our buyers are restaurants in Deira.",
+   "facts": {
+    "setup": "mainland",
+    "mainlandCustomers": true
+   }
+  },
+  {
+   "text": "Turnover in the Emirates should reach AED 3.5 million, and we expect a loss at first.",
+   "facts": {
+    "suppliesAed": 3500000
+   }
+  },
+  {
+   "text": "We rent out construction cranes. The Egyptian parent company owns forty of them.",
+   "facts": {
+    "homeCountry": "Egypt",
+    "activity": "construction cranes"
+   }
+  },
+  {
+   "text": "We employ sixty people in Lyon today. The number for Dubai is open.",
+   "facts": {
+    "homeCountry": "France"
+   }
+  },
+  {
+   "text": "Could you tell me what the rules are for opening a dental clinic?",
+   "facts": {
+    "activity": "dental clinic"
+   }
+  },
+  {
+   "text": "DIFC is where our fund administration business wants to be, with four hires.",
+   "facts": {
+    "setup": "free zone",
+    "activity": "fund administration",
+    "employees": 4
+   }
+  },
+  {
+   "text": "We are from Singapore. We sell tea.",
+   "facts": {
+    "homeCountry": "Singapore",
+    "activity": "tea"
+   }
+  },
+  {
+   "text": "Hello, can you help me?",
+   "facts": {}
+  }
+ ]
+}

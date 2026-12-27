@@ -1,0 +1,55 @@
+heldout rules only: right 12, wrong 1, left for the person to answer 21
+{
+  wrong: [
+    'activity=will be exported (want undefined) in "Everything we produce will be exported to Africa. None of it goes to l"'
+  ],
+  missed: [
+    'setup=mainland',
+    'mainlandCustomers=true',
+    'setup=no company yet',
+    'homeCountry=Belgium',
+    'activity=coffee machines',
+    'suppliesAed=600000',
+    'profitAed=90000',
+    'tender=false',
+    'tender=true',
+    'tradeName=Desert Bloom',
+    'mainlandCustomers=true',
+    'mainlandCustomers=false',
+    'homeCountry=Spain',
+    'setup=mainland',
+    'mainlandCustomers=true',
+    'homeCountry=Egypt',
+    'activity=construction cranes',
+    'homeCountry=France',
+    'activity=dental clinic',
+    'activity=fund administration',
+    'employees=4'
+  ]
+}
+heldout rules + AI reader, limit 0.6: right 16, wrong 1, left for the person to answer 17
+{
+  wrong: [
+    'activity=will be exported (want undefined) in "Everything we produce will be exported to Africa. None of it goes to l"'
+  ],
+  missed: [
+    'mainlandCustomers=true',
+    'setup=no company yet',
+    'homeCountry=Belgium',
+    'activity=coffee machines',
+    'suppliesAed=600000',
+    'profitAed=90000',
+    'tender=false',
+    'tradeName=Desert Bloom',
+    'homeCountry=Spain',
+    'setup=mainland',
+    'mainlandCustomers=true',
+    'homeCountry=Egypt',
+    'activity=construction cranes',
+    'homeCountry=France',
+    'activity=dental clinic',
+    'activity=fund administration',
+    'employees=4'
+  ]
+}
+24 sentences, 148 ms each

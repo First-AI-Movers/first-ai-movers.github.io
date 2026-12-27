@@ -1,0 +1,1 @@
+{"name":"gulf-compliance-pilot","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test","sources":"node tools/build-sources.mjs"},"license":"Apache-2.0"}
