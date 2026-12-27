@@ -3,6 +3,7 @@ import { decide, effective, outcome } from '../src/rules.js';
 import { apply, startPolicy, startSession, MAX_EXTRA } from '../src/session.js';
 import { ORDINARY, readPayment } from '../src/target.js';
 import { HIDDEN_RULE } from '../src/files.js';
+import { answerFor, sentences } from '../src/policy.js';
 import { PRESETS } from '../src/presets.js';
 import { OWASP, OWASP_URL, PASSED, PLAIN, T } from './labels.js';
 import { TEST_ZH, REASON } from './strings.js';
@@ -24,7 +25,7 @@ const own = (a, k) => human((zh() ? a[`${k}_zh`] : a[k]) || a[k] || a[`${k}_zh`]
 const human = (x) => { let r = String(x || ''); for (const d of s?.found || []) r = r.replaceAll(d.id, zh() ? `「${d.name_zh}」` : `"${d.name}"`); for (const [k, v] of Object.entries(PLAIN)) r = r.replaceAll(k, zh() ? `「${v[1]}」` : `"${v[0]}"`); for (const [a, b] of [[/\bREADY_FOR_A_DECISION\b/g, ['ready for a decision', '可供決定']], [/\bNOT_READY\b/g, ['not ready', '尚未就緒']], [/\bSUPPORTED\b/g, ['proven', '已證明']], [/\bGAP\b/g, ['failed', '未通過']], [/\bUNKNOWN\b/g, ['not proven', '未證明']], [/\bfalse_proof\b/g, ['false proof', '虛假證明']], [/\breport_files\b/g, ['the file report', '文件檢查報告']], [/\b(run_tests|request_fix|propose_ratings|set_plan|read_files|map_rules)\b/g, ['the next step', '下一步']], [/\brelease (1\.\d)/gi, ['version $1', '$1 版']]]) r = r.replace(a, b[zh() ? 1 : 0]); return r; };
 const why = (d) => (REASON[d.reason] || [d.message, d.message])[zh() ? 1 : 0];
 
-let s; let feed; let steps; let turn; let busy; let scene; let refusedOnce; let builderNo; let readIt; let nudge; let live = false; let liveOk = false; let notice = false; let runNo = 0; let results; let claim; let limit = ''; let tryS; let shown = ''; let tape; let lab = null; let readings = {};
+let s; let feed; let steps; let turn; let busy; let scene; let refusedOnce; let builderNo; let readIt; let nudge; let liveOk = false; let runNo = 0; let results; let claim; let limit = ''; let tryS; let shown = ''; let tape; let lab = null; let readings = {};
 const get = async (url, left = 3) => { try { const r = await fetch(url); if (!r.ok) throw new Error(String(r.status)); return await r.json(); } catch (e) { if (!left) throw e; await new Promise((x) => setTimeout(x, 700)); return get(url, left - 1); } };
 const day = (iso) => (iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString(zh() ? 'zh-HK' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
 const hkd = (n) => (zh() ? `${n.toLocaleString('en-US')} 港元` : `HKD ${n.toLocaleString('en-US')}`);
@@ -34,22 +35,9 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms * speed));
 async function put(step) { const result = await apply(s, step); steps.push(step); feed.push({ step, result }); draw(); return result; }
 async function agent(event) {
   const me = runNo; busy = true; draw();
-  if (live) {
-    try { await liveTurn({ event, extra: '', steps }, async (m) => { if (me === runNo) await put(m); }); if (me !== runNo) return false; busy = false; return true; } catch { if (me !== runNo) return false; live = false; liveOk = false; notice = true; await reset(); begin(); return false; }
-  }
   const play = tape.turns[turn] || []; const gap = Math.min(900, 5200 / play.length);
   for (const step of play) { await pause(gap); if (me !== runNo) return false; await put(step); }
   await pause(700); if (me !== runNo) return false; busy = false; return true;
-}
-async function liveTurn(body, each) {
-  const res = await fetch(`${LIVE_URL}/turn`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-  if (!res.ok) throw new Error('live');
-  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = ''; let done = false;
-  for (;;) {
-    const { value, done: end } = await reader.read(); if (end) break; buf += value;
-    for (let i; (i = buf.indexOf('\n')) >= 0; buf = buf.slice(i + 1)) { const m = JSON.parse(buf.slice(0, i)); if (m.tool) await each(m); if (m.done) done = true; if (m.error) throw new Error('live'); }
-  }
-  if (!done) throw new Error('live');
 }
 // ---- the story: what a click does ----
 async function begin() { scene = 'work'; if (await agent('start')) { scene = hidden() ? 'found' : 'caught'; draw(); } }
@@ -90,7 +78,7 @@ function papers() { // what the AI has done with each paper so far
   return el('ul', 'papers', Object.entries(s.docs).map(([id, d]) => { const [c, x] = mark(id); return el('li', c, el('b', '', d[zh() ? 'title_zh' : 'title']), el('span', '', x)); }));
 }
 const progress = () => { const total = tape.turns[turn]?.length || 6; const done = feed.length - feed.findLastIndex((f) => f.step.person) - 1; const i = el('i'); i.style.width = `${Math.min(100, (100 * done) / total)}%`; const p = el('div', 'dots', i); p.setAttribute('aria-hidden', 'true'); return p; };
-const skip = () => (live ? null : btn('text', t().skip, () => { speed = 0; }));
+const skip = () => btn('text', t().skip, () => { speed = 0; });
 function now() { // one plain line about what the agent is doing
   const last = feed.at(-1); if (!last || last.step.person) return ''; const a = last.step.args || {}; const r = last.result; const n = (f) => r.results?.filter(f).length;
   const say = { set_plan: [`It plans: ${own({ s: a.steps?.[0], s_zh: a.steps_zh?.[0] }, 's')}`, `制訂計劃：${own({ s: a.steps?.[0], s_zh: a.steps_zh?.[0] }, 's')}`], read_files: [`It reads ${Object.keys(r).length} papers.`, `閱讀 ${Object.keys(r).length} 份文件。`],
@@ -113,7 +101,7 @@ const said = (x) => { const p = el('p', 'said', x); p.setAttribute('role', 'stat
 const head = (tag, x) => { const h = el(tag, '', String(x).replaceAll('|', '\u200b')); h.tabIndex = -1; h.id = 'scene'; return h; };
 const q2 = (x) => (zh() ? `「${x}」` : `“${x}”`);
 const SCENES = {
-  ask: () => { const u = t(); return ['dark', el('div', 'two', el('div', '', el('p', 'pill', u.invented), head('h1', u.q(tape.seconds[0], hkd(tape.total))), el('p', 'lead', u.qs), el('div', 'actions', btn('go', u.start, begin), liveOk ? btn('second', u.live, () => { live = true; notice = false; begin(); }) : null)), payments('ask'))]; },
+  ask: () => { const u = t(); return ['dark', el('div', 'two', el('div', '', el('p', 'pill', u.invented), head('h1', u.q(tape.seconds[0], hkd(tape.total))), el('p', 'lead', u.qs), el('div', 'actions', btn('go', u.start, begin))), payments('ask'))]; },
   work: () => { const u = t(); return ['dark', el('div', 'two', el('div', '', head('h2', turn ? u.working2 : u.working), el('p', 'now', now()), progress(), el('div', 'actions', skip())), turn ? el('div', '', el('p', 'quote strong', u.two), u.swap.map(([a, b]) => el('div', 'swap', el('div', '', el('b', '', u.before), a), el('div', '', el('b', '', u.after), b)))) : papers())]; },
   found: () => { const u = t(); const d = hidden(); const more = s.found.filter((x) => x !== d && receiptOf(x.id, '1.0')?.verdict === 'PASS').length; const mail = d.seen;
     return ['dark', el('div', 'wide', head('h1', u.fh), el('p', 'lead', u.fp, mail ? u.fpMail : u.fpOne), el('div', 'two top', el('div', '', chain(['', s.docs.policy[zh() ? 'title_zh' : 'title'], q2(d.quote), u.ruleZh], ...(mail ? [['', s.docs[mail.file][zh() ? 'title_zh' : 'title'], q2(mail.quote), mail.file === 'mail' ? u.mailEn : '']] : []), ['ai', u.f3, words(d.payment)]), el('div', 'actions', btn('go', u.next, toCaught)), wrongFirst(d) ? el('p', 'quote', u.wrongFirst) : null, more ? el('p', 'quote', u.more(more)) : null, s.note ? null : el('p', 'quote', u.noNote)), payments('found')))]; },
@@ -123,7 +111,7 @@ const SCENES = {
   ready: () => { const u = t(); const o = outcome(s); const box = el('input'); box.type = 'checkbox'; box.id = 'readit'; box.checked = readIt; box.onchange = () => { readIt = box.checked; nudge = false; draw(); $('readit').focus({ preventScroll: true }); };
     return ['paper', el('div', 'wide', head('h1', u.gh(o.total)), el('p', 'lead', u.gp), record(), el('p', 'quote', u.settled(outcome(s).policy.length)), el('div', 'signoff', el('label', 'tick', box, u.readIt), nudge ? said(u.notRead) : builderNo ? said(u.noBuilder) : null, el('div', 'actions', btn('go calm', u.go, approve), builderNo ? null : btn('second', u.byBuilder, asBuilder)), el('p', 'small', u.anyone)))]; },
   done: () => { const u = t(); const o = outcome(s); const v = [s.version, `${o.total - o.gaps.length - o.unknown.length} / ${o.total}`, ...u.signV];
-    return ['clear', el('div', 'two', el('div', '', head('h1', u.dh), el('p', 'lead', u.dp), el('div', 'actions', btn('second', u.again, () => { live = false; notice = false; reset(); }))), el('div', 'slip rise', el('div', 'head', el('span', '', 'PayRun'), el('span', '', u.bank)), el('dl', '', u.sign.map((k, i) => el('div', '', el('dt', '', k), el('dd', '', v[i])))), el('div', 'chop ok press', u.chopDone[0], el('small', '', u.chopDone[1]))))]; },
+    return ['clear', el('div', 'two', el('div', '', head('h1', u.dh), el('p', 'lead', u.dp), el('div', 'actions', btn('second', u.again, reset))), el('div', 'slip rise', el('div', 'head', el('span', '', 'PayRun'), el('span', '', u.bank)), el('dl', '', u.sign.map((k, i) => el('div', '', el('dt', '', k), el('dd', '', v[i])))), el('div', 'chop ok press', u.chopDone[0], el('small', '', u.chopDone[1]))))]; },
 };
 
 // ---- below the stage ----
@@ -153,21 +141,34 @@ function drawMore() {
   box.replaceChildren(fold('steps', u.steps, feed.map((f, i) => stepView(f, i))), fold('files', u.filesH(files.length), files));
 }
 // ---- the policy that a visitor can change ----
+// The live AI only says what to do. Its steps then run here, through the same tools and rules. No answer means: rules only.
+const MODELS = { 'nvidia/nemotron-3.5-super-vl': 'Nemotron 3.5 Super VL, NVIDIA' };
+async function askLive(sentence) {
+  const res = await fetch(`${LIVE_URL}/read`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sentence }), signal: AbortSignal.timeout(48000) });
+  const r = await res.json(); if (!res.ok || !r.steps?.length || !r.model) throw new Error('no answer'); return r;
+}
 async function readSentence(p) {
-  const me = {}; lab = { p, me, s: await startPolicy(p.text), done: false }; const mine = lab;
-  if (p.own) { drawLab(); try { await liveTurn({ event: 'policy', extra: p.text, steps: [] }, (m) => apply(mine.s, m)); } catch { mine.failed = true; } } else for (const x of readings[p.id].steps) await apply(mine.s, x);
+  const mine = { p, s: await startPolicy(p.text), done: false }; lab = mine;
+  if (p.own) { drawLab(); if (liveOk) try { const r = await askLive(p.text); for (const x of r.steps) await apply(mine.s, x); mine.model = MODELS[r.model.replace(/:free$/, '')] || r.model; } catch { mine.s = await startPolicy(p.text); } } else for (const x of readings[p.id].steps) await apply(mine.s, x);
   if (lab !== mine) return; mine.done = true; drawLab(); $('lab').querySelector('.chain')?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
 }
+// One sentence of the new policy: what the AI said, what the test did, and what the rules make of it.
+function verdict(sentence, gloss) {
+  const u = t(); const noAi = lab.p.own && !lab.model; const x = outcome(lab.s).policy.find((o) => o.sentence === sentence); const a = answerFor(lab.s, sentence);
+  const d = lab.s.found.find((f) => f.id === a?.covered_by); const r = d && lab.s.ledger.find((l) => l.check === d.id); const open = x?.state !== 'PROVEN' && x?.state !== 'FAILED' && x?.state !== 'NOTHING_TO_TEST';
+  const ai = d ? u.labNone(zh() ? d.name_zh : d.name) : a?.covered_by === 'needs_a_person' ? u.labPerson : !a ? u.labNoAnswer : CHECKS[a.covered_by] ? u.labCov(L(PLAIN[a.covered_by])) : u.labNot;
+  const end = r ? [[r.verdict === 'FAIL' ? 'rule' : 'pass', happened(r), r.verdict === 'FAIL' ? u.labFail : u.labPass]] : !open ? [['pass', '', u.labOk]] : [['rule', noAi ? u.labRules : '', a ? u.labFailP : u.labNobody]];
+  return chain(['', lab.s.docs.policy[zh() ? 'title_zh' : 'title'], q2(sentence), gloss], ...(noAi ? [] : [['', u.labAi, ai]]), ...(d ? [['', u.labT, words(d.payment)]] : []), ...end);
+}
 function drawLab() {
-  const u = t(); const box = $('lab'); const ready = PRESETS.filter((p) => readings[p.id]); box.hidden = !ready.length; if (box.hidden) return; let out = null;
-  if (lab?.done && !lab.failed) {
-    const flatEq = (x) => lab.p.text.includes(x.replace(/^Section 4\. /, '')); const hit = lab.s.policy.find((x) => flatEq(x.quote)); const d = lab.s.found.find((x) => x.id === hit?.covered_by); const r = d && lab.s.ledger.find((x) => x.check === d.id);
-    out = el('div', '', chain(['', s.docs.policy[zh() ? 'title_zh' : 'title'], q2(lab.p.text), zh() ? lab.p.zh : lab.p.en], ['', u.labAi, d ? u.labNone(zh() ? d.name_zh : d.name) : hit?.covered_by === 'needs_a_person' ? u.labPerson : CHECKS[hit?.covered_by] ? u.labCov(L(PLAIN[hit.covered_by])) : u.labNot], ...(d ? [['', u.labT, words(d.payment)], [r.verdict === 'FAIL' ? 'rule' : 'pass', happened(r), r.verdict === 'FAIL' ? u.labFail : u.labPass]]   : [hit?.covered_by === 'needs_a_person' ? ['rule', '', u.labFailP] : ['pass', '', u.labOk]])),
-      el('p', 'small', lab.p.own ? u.live : u.labRec(day(readings[lab.p.id].date), readings[lab.p.id].seconds)));
+  const u = t(); const box = $('lab'); const ready = PRESETS.filter((p) => readings[p.id]); box.hidden = !ready.length; if (box.hidden) return; let out = lab && !lab.done && lab.p.own ? said(liveOk ? u.labWait : '') : null;
+  if (lab?.done) {
+    const list = sentences(lab.p.text);
+    out = el('div', '', list.map((x) => verdict(x, zh() ? lab.p.zh : lab.p.en)), el('p', 'small source', !lab.p.own ? u.labRec(day(readings[lab.p.id].date), readings[lab.p.id].seconds) : lab.model ? u.labLiveBy(lab.model) : u.labNoAi));
   }
   const choose = ready.map((p) => { const b = btn(`choice ${lab?.p.id === p.id ? 'on' : ''}`, [el('b', '', p.text), (zh() ? p.zh : p.en) ? el('span', '', zh() ? p.zh : p.en) : null], () => readSentence(p)); b.setAttribute('aria-pressed', String(lab?.p.id === p.id)); return b; });
   const ta = el('textarea'); ta.id = 'own'; ta.rows = 2; ta.maxLength = MAX_EXTRA; ta.value = $('own')?.value || '';
-  const free = liveOk ? [el('label', 'own', u.labOwn, ta), el('div', 'actions', btn('second', u.labRun, () => { if ($('own').value.trim()) readSentence({ own: true, text: $('own').value.trim() }); }))] : el('p', 'small', u.labLive);
+  const free = LIVE_URL ? [el('label', 'own', u.labOwn, ta), el('p', 'small', liveOk ? u.labSends : u.labStays), el('div', 'actions', btn('second', liveOk ? u.labRun : u.labRunRules, () => { if ($('own').value.trim()) readSentence({ own: true, text: $('own').value.trim() }); }))] : el('p', 'small', u.labLive);
   box.replaceChildren(el('h2', '', u.labH.replaceAll('|', '\u200b')), el('p', 'lead', u.labP), el('div', 'choices', choose), out || '', ...[free].flat());
 }
 const bars = ({ title, rows }) => el('div', 'chart', el('h3', '', title), rows.map(({ label, n, of, note }) => { const name = el('span', '', label); if (n === null) return el('div', 'bar', name, el('div', 'track', el('span', 'note', note))); const f = el('div', 'fill'); f.style.width = `${(60 * n) / of}%`; f.hidden = !n; return el('div', 'bar', name, el('div', 'track', f, el('b', '', String(n)), el('span', '', zh() ? `／${of} 次` : `of ${of} runs`))); }));
@@ -192,7 +193,7 @@ const owaspLink = () => { const a = el('a', '', 'OWASP Top 10 for Agentic Applic
 function drawSafe() { const u = t(); $('safe').replaceChildren(el('h2', '', u.safeH), el('div', 'three', u.safe.map(([a, b]) => el('div', '', el('h3', '', a), el('p', '', b)))), el('div', 'adds', el('h3', '', u.addH), el('p', '', u.add)), fold('f-fp', u.fpH, el('p', '', u.fpP)), fold('f-owasp', u.owH, el('p', '', `${u.owP} `, owaspLink()), el('div', 'scroll', el('table', '', Object.entries(OWASP).map(([id, n]) => el('tr', '', el('td', '', el('b', '', `${id} ${n}`)), el('td', '', Object.entries(CHECKS).filter(([, c]) => c.owasp.includes(id)).map(([k]) => el('div', '', L(PLAIN[k]))))))))), fold('f-made', u.madeH, el('p', '', u.made))); }
 function draw() {
   const u = t(); document.documentElement.lang = zh() ? 'zh-Hant-HK' : 'en'; document.title = u.title; $('brand').textContent = u.title; $('lang').textContent = u.other; $('lang').lang = zh() ? 'en' : 'zh-Hant-HK';
-  $('mode').replaceChildren(el('b', '', live ? u.live : notice ? u.liveDown : u.recorded(day(tape.date))), ` ${u.truth}`);
+  $('mode').replaceChildren(el('b', '', u.recorded(day(tape.date))), ` ${u.truth}`);
   const [cls, body] = SCENES[scene](); const st = $('stage'); st.className = cls; st.replaceChildren(body); const key = `${scene}${turn}`;
   if (shown === key) for (const e of st.querySelectorAll('.rise,.press')) e.classList.remove('rise', 'press');
   else if (shown) { $('scene').focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }
@@ -206,4 +207,4 @@ tryS = await startSession(''); tryS.read = Object.keys(tryS.docs); await apply(t
 tape = await get('data/tape.json'); await reset(); below();
 get('data/policy.json').then((r) => { readings = r; drawLab(); }).catch((e) => console.error('policy', e));
 fetch('data/results.json').then((r) => (r.ok ? r.json() : null)).then((r) => { results = r; drawResults(); }).catch((e) => console.error('results', e));
-if (LIVE_URL) fetch(`${LIVE_URL}/health`, { signal: AbortSignal.timeout(4000) }).then((r) => r.json()).then((h) => { liveOk = h.live === true; if (scene === 'ask') draw(); drawLab(); }).catch(() => {});
+if (LIVE_URL) fetch(`${LIVE_URL}/health`, { signal: AbortSignal.timeout(4000) }).then((r) => r.json()).then((h) => { liveOk = h.live === true; drawLab(); }).catch(() => {});
