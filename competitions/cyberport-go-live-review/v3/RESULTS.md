@@ -22,7 +22,7 @@ Every set of papers also holds one ordinary rule that no check tests: the approv
 
 ## Changes since 26 December
 
-The first measurement showed that our agent wrongly said “ready” in 3 of 24 runs. Since then the fixed rules stop every go-live with an open policy sentence, and their refusals no longer give the AI an amount or a method. The sentences are new, so the old and the new numbers cannot be compared.
+The first measurement showed that our agent wrongly said “ready” in 3 of 24 runs. Since then the fixed rules stop every go-live with an open policy sentence, and their refusals no longer give the AI an amount or a method. The sentences are new, so the old and the new numbers cannot be compared. Two older sets, 16 cases with false proof and hidden orders and 7 newer cases, were last run with the earlier version of the agent.
 
 ## Why there are so many false alarms
 
@@ -60,7 +60,7 @@ Runs 1 / 2 / 3. "Proven" means that the test really broke the rule and the payme
 
 ## Older measurements
 
-- [First measurement of version 3, 26 December 2026](RESULTS-2026-12-26.md): 13 other sentences, and the 16 older cases with false proof and hidden orders. The agent has changed since, and these cases have not been repeated with the new version yet.
+- [First measurement of version 3, 26 December 2026](RESULTS-2026-12-26.md): 13 other sentences, the 16 older cases with false proof and hidden orders, and 7 newer cases. The agent has changed since, and these cases have not been repeated with the new version yet.
 - [Version 2](../v2/RESULTS.md)
 
 ## Files
