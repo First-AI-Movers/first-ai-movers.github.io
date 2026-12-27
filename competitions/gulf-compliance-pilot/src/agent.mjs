@@ -61,7 +61,7 @@ export function createAgent({ sources, checks = CHECKS, now = () => new Date().t
     dossier() {
       if (s.state !== 'APPROVED') throw new Error('not approved: the dossier stays closed');
       const used = [...new Set(s.findings.flatMap((f) => f.cites))];
-      return { notice: 'Information from official pages, not legal or tax advice.', goal: s.goal, facts: s.facts, factsFrom: s.from, findings: s.findings, refused: s.refused, sources: used.map((id) => sources[id]), approval: s.approval, log: s.log };
+      return { notice: 'Not tax or legal advice; rules not yet checked by an expert. Information from official pages.', goal: s.goal, facts: s.facts, factsFrom: s.from, findings: s.findings, refused: s.refused, sources: used.map((id) => sources[id]), approval: s.approval, log: s.log };
     },
   };
 }
