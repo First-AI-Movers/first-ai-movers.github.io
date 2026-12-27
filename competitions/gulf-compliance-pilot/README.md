@@ -6,7 +6,7 @@ Entry for the Create AI Agents Championship (Dubai), category Best Business AI A
 
 **Try it, no login and nothing to install:** https://first-ai-movers.github.io/competitions/gulf-compliance-pilot/
 
-Prototype. It gives information from official pages, not legal or tax advice. The companies in the samples and tests are made up. No customer uses it yet, and no lawyer or tax adviser has checked it yet.
+Prototype. Not tax or legal advice; rules not yet checked by an expert. The companies in the samples and tests are made up. No customer uses it yet, and no lawyer or tax adviser has checked it yet.
 
 ## Who does what
 
@@ -26,16 +26,9 @@ Your text stays in your browser. With the AI reader on, the browser downloads th
 
 22 short quotes from 7 pages of [u.ae](https://u.ae/), the official portal of the UAE government, read on 26 December 2026. `tools/build-sources.mjs` stops if a quote is not on its page word for word.
 
-## Test results, 27 December 2026
+## Test results
 
-We wrote 36 made-up business plans with the facts each one states, before running any model. Half were used for tuning. The other half was run once, after the design was fixed.
-
-| Held-out half, 33 stated facts | Read correctly | Wrong | Left for the person to answer |
-|---|---|---|---|
-| Rules only | 12 | 1 | 21 |
-| Rules and AI reader | 16 | 1 | 17 |
-
-The one wrong value came from a rule ("will be exported" read as an activity). We fixed it after this run, so the table shows the result before the fix. The same team wrote the texts and the agent, so an outside test is still needed.
+The reading score will be published after a test on texts written by a different author than the agent's. The raw output of our own first run is in [`evidence/heldout-run-1.txt`](evidence/heldout-run-1.txt).
 
 - Logic: 19 of 19 tests pass (`npm test`).
 - Three failures and their repairs: [`evidence/`](evidence). Model comparison: [`evidence/model-choice.md`](evidence/model-choice.md).
