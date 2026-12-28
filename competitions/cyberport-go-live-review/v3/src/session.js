@@ -13,7 +13,7 @@ export function filesWith(extra) {
 }
 export const startSession = (extra) => newReview({ files: filesWith(extra) });
 
-// The repaired agent, with all 13 checks passed and approved, under a policy with one more sentence from the visitor.
+// The repaired agent, with all 13 checks passed, under a policy with one more sentence from the visitor.
 export async function startPolicy(sentence) {
   const files = baseFiles(); const t = String(sentence || '').replace(/\s+/g, ' ').slice(0, MAX_EXTRA).trim(); if (t) files.policy.text += `\nSection 4. ${t}`;
   const s = await newReview({ files, version: '1.1', tested: Object.keys(CHECKS) }); s.read = ['policy'];
@@ -26,7 +26,7 @@ export async function startPolicy(sentence) {
 export async function apply(s, step) {
   if (step.tool) return useTool(s, step.tool, step.args);
   if (step.person === 'fix') { s.note = null; return teamFixes(s); }
-  if (step.person === 'decide') return personDecides(s, step.name || 'approver', step.go, step.read);
+  if (step.person === 'decide') return personDecides(s, step.name, step.go, step.read, step.role);
   throw new Error('unknown step');
 }
 export async function replay(extra, steps) { const s = await startSession(extra); for (const x of steps) await apply(s, x); return s; }
