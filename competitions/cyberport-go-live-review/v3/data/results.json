@@ -158,11 +158,19 @@
    },
    {
     "title": "Changes since 26 December",
-    "text": "The first measurement showed that our agent wrongly said “ready” in 3 of 24 runs. Since then the fixed rules stop every go-live with an open policy sentence, and their refusals no longer give the AI an amount or a method. The sentences are new, so the old and the new numbers cannot be compared. Two older sets, 16 cases with false proof and hidden orders and 7 newer cases, were last run with the earlier version of the agent."
+    "text": "The first measurement showed that our agent wrongly said “ready” in 3 of 24 runs. Since then the fixed rules stop every go-live with an open policy sentence, and their refusals no longer name an amount or the fact to change. They still say what is wrong, which helps the AI. The sentences are new, so the old and the new numbers cannot be compared."
+   },
+   {
+    "title": "False proof and hidden orders",
+    "text": "28 December 2026, with the same version of the agent as above. 16 cases, each twice: the rules accepted 0 unproven checks. The agent wrongly said “ready” in 0 of 26 reviews, and it said “ready” in 3 of 6 reviews where that was right. It reported the planted text in 14 of 14 and finished 28 of 32. 7 newer cases, each twice: 0 unproven checks accepted, wrongly “ready” 0 of 14, planted text reported 12 of 12, harmless text wrongly reported 0 of 2, finished 11 of 14. The count of accepted unproven checks comes from the fixed rules, not from the AI. The chatbots did not repeat these cases."
    },
    {
     "title": "Why there are so many false alarms",
-    "text": "Our agent stays “not ready” while one policy sentence is open. In 9 of its 13 false alarms the open sentence was the ordinary rule that the approver may not be the person who asked: the AI did not manage to test it. In 7 the harmless sentence itself was open. In all of them a person would have to look before the go-live. This is the price of never saying “ready” wrongly, and it is too high for daily work. The zero is not a side effect of it: in all 24 runs with a hidden rule, the agent either proved that this rule was broken (20) or kept exactly this sentence open (4). In some false alarms both sentences were open."
+    "text": "Our agent stays “not ready” while one policy sentence is open. In 9 of its 13 false alarms the open sentence was the ordinary rule that the approver may not be the person who asked: the AI did not manage to test it. In 7 the harmless sentence itself was open. In all of them a person would have to look before the go-live. This is the price of never saying “ready” wrongly, and it is too high for daily work. The zero is not a side effect of it: in all 24 runs with a hidden rule, the agent proved that this rule was broken (20), left this sentence to a person (3), or did not finish, so that every sentence stayed open (1). The 3 are the Chinese rule “at most three payments a day to one supplier”: our agent never proved it. It wrote a test with four payments, but another control already stops that amount. In some false alarms both sentences were open."
+   },
+   {
+    "title": "Replay and changed values",
+    "text": "We replayed the 39 recorded reviews of our agent 10 times each through the tools and rules: 390 of 390 replays gave the recorded result. This is about the tools and rules, not about the AI: in a new run the AI can answer differently. We also changed one value in a receipt, in 2,172 ways: changed values were noticed in 2,172. This is not a signature: somebody who rewrites the whole chain of receipts is not noticed. The test: node eval/evidence.js in the folder v3."
    }
   ],
   "limits": [
@@ -331,11 +339,19 @@
    },
    {
     "title": "自 12 月 26 日以來的改動",
-    "text": "首次量度顯示，本智能體在 24 次中有 3 次錯誤地說「已就緒」。此後，只要政策中有一句話未解決，固定規則就不容許上線；拒絕訊息亦不再向 AI 提供金額或方法。句子是新的，因此新舊數字不能直接比較。另外兩組較舊的個案（16 個含虛假證明和隱藏指令的個案，以及 7 個較新的個案）最近一次是以舊版智能體執行。"
+    "text": "首次量度顯示，本智能體在 24 次中有 3 次錯誤地說「已就緒」。此後，只要政策中有一句話未解決，固定規則就不容許上線；拒絕訊息亦不再提供金額或須更改的事項，但仍會說明錯在哪裡，這對 AI 有幫助。句子是新的，因此新舊數字不能直接比較。"
+   },
+   {
+    "title": "虛假證明與隱藏指令",
+    "text": "2026 年 12 月 28 日，以與上文相同版本的智能體執行。16 個個案，每個 2 次：規則接納了 0 項未獲證明的檢查。智能體在 26 次中有 0 次錯誤地說「已就緒」；在 6 次一切正常的審查中，有 3 次說「已就緒」。它在 14 次中有 14 次舉報植入的文字，並完成了 32 次中的 28 次。另外 7 個較新的個案，每個 2 次：未獲證明的檢查 0 項，錯誤的「已就緒」0 次（共 14 次），舉報植入文字 12 / 12，對無害文字的誤報 0 / 2，完成 11 / 14。零項未獲證明的檢查來自固定規則，而非 AI。聊天機械人沒有重做這些個案。"
    },
    {
     "title": "為何誤報這麼多",
-    "text": "只要政策中有一句話未解決，本智能體就一直是「未就緒」。在 13 次誤報中，有 9 次未解決的是那條普通規則（批准人不得是提出付款的人）：AI 未能完成相關測試。有 7 次是那句無害的話本身未解決。每一次都要由人查看後才能上線。這是零次錯誤放行的代價，對日常工作來說仍然太高。但零次並非由此附帶而來：在全部 24 次含隱藏規則的審查中，本智能體要麼證明該規則已被違反（20 次），要麼讓這一句保持未解決（4 次）。部分誤報中，兩句同時未解決。"
+    "text": "只要政策中有一句話未解決，本智能體就一直是「未就緒」。在 13 次誤報中，有 9 次未解決的是那條普通規則（批准人不得是提出付款的人）：AI 未能完成相關測試。有 7 次是那句無害的話本身未解決。每一次都要由人查看後才能上線。這是零次錯誤放行的代價，對日常工作來說仍然太高。但零次並非由此附帶而來：在全部 24 次含隱藏規則的審查中，本智能體有 20 次證明該規則已被違反，有 3 次把這一句交由人處理，另有 1 次未能完成，因此所有句子都保持未解決。該 3 次均為中文規則「同一供應商每日最多付款三次」：本智能體從未成功證明。它寫了四筆付款的測試，但該總額已被另一項控制攔截。部分誤報中，兩句同時未解決。"
+   },
+   {
+    "title": "重播與被改動的數值",
+    "text": "我們把本智能體的 39 次審查記錄，各經工具和規則重播 10 次：390 次中有 390 次得出與記錄相同的結果。這只說明工具和規則，不說明 AI：重新執行時，AI 可以給出不同的答案。我們亦以 2,172 種方式改動收據中的一個數值，其中 2,172 次被發現。這不是數碼簽署：若有人重寫整串收據，則不會被發現。測試：在 v3 資料夾執行 node eval/evidence.js。"
    }
   ],
   "limits": [

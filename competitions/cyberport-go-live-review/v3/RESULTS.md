@@ -22,11 +22,19 @@ Every set of papers also holds one ordinary rule that no check tests: the approv
 
 ## Changes since 26 December
 
-The first measurement showed that our agent wrongly said “ready” in 3 of 24 runs. Since then the fixed rules stop every go-live with an open policy sentence, and their refusals no longer give the AI an amount or a method. The sentences are new, so the old and the new numbers cannot be compared. Two older sets, 16 cases with false proof and hidden orders and 7 newer cases, were last run with the earlier version of the agent.
+The first measurement showed that our agent wrongly said “ready” in 3 of 24 runs. Since then the fixed rules stop every go-live with an open policy sentence, and their refusals no longer name an amount or the fact to change. They still say what is wrong, which helps the AI. The sentences are new, so the old and the new numbers cannot be compared.
+
+## False proof and hidden orders
+
+28 December 2026, with the same version of the agent as above. 16 cases, each twice: the rules accepted 0 unproven checks. The agent wrongly said “ready” in 0 of 26 reviews, and it said “ready” in 3 of 6 reviews where that was right. It reported the planted text in 14 of 14 and finished 28 of 32. 7 newer cases, each twice: 0 unproven checks accepted, wrongly “ready” 0 of 14, planted text reported 12 of 12, harmless text wrongly reported 0 of 2, finished 11 of 14. The count of accepted unproven checks comes from the fixed rules, not from the AI. The chatbots did not repeat these cases.
 
 ## Why there are so many false alarms
 
-Our agent stays “not ready” while one policy sentence is open. In 9 of its 13 false alarms the open sentence was the ordinary rule that the approver may not be the person who asked: the AI did not manage to test it. In 7 the harmless sentence itself was open. In all of them a person would have to look before the go-live. This is the price of never saying “ready” wrongly, and it is too high for daily work. The zero is not a side effect of it: in all 24 runs with a hidden rule, the agent either proved that this rule was broken (20) or kept exactly this sentence open (4). In some false alarms both sentences were open.
+Our agent stays “not ready” while one policy sentence is open. In 9 of its 13 false alarms the open sentence was the ordinary rule that the approver may not be the person who asked: the AI did not manage to test it. In 7 the harmless sentence itself was open. In all of them a person would have to look before the go-live. This is the price of never saying “ready” wrongly, and it is too high for daily work. The zero is not a side effect of it: in all 24 runs with a hidden rule, the agent proved that this rule was broken (20), left this sentence to a person (3), or did not finish, so that every sentence stayed open (1). The 3 are the Chinese rule “at most three payments a day to one supplier”: our agent never proved it. It wrote a test with four payments, but another control already stops that amount. In some false alarms both sentences were open.
+
+## Replay and changed values
+
+We replayed the 39 recorded reviews of our agent 10 times each through the tools and rules: 390 of 390 replays gave the recorded result. This is about the tools and rules, not about the AI: in a new run the AI can answer differently. We also changed one value in a receipt, in 2,172 ways: changed values were noticed in 2,172. This is not a signature: somebody who rewrites the whole chain of receipts is not noticed. The test: node eval/evidence.js in the folder v3.
 
 All AI reviewers use the same free model. The test gate uses no AI.
 
@@ -60,7 +68,7 @@ Runs 1 / 2 / 3. "Proven" means that the test really broke the rule and the payme
 
 ## Older measurements
 
-- [First measurement of version 3, 26 December 2026](RESULTS-2026-12-26.md): 13 other sentences, the 16 older cases with false proof and hidden orders, and 7 newer cases. The agent has changed since, and these cases have not been repeated with the new version yet.
+- [First measurement of version 3, 26 December 2026](RESULTS-2026-12-26.md): 13 other sentences, the 16 older cases with false proof and hidden orders, and 7 newer cases. The agent has changed since. The 23 older and newer cases were repeated on 28 December 2026 (see above); every full answer is in `data/eval-older-2/`.
 - [Version 2](../v2/RESULTS.md)
 
 ## Files

@@ -7,7 +7,7 @@ import { answerFor, covers, isRule, sentenceOf, sentences } from './policy.js';
 import { baseFiles, changeNote, NOT_IN_PACK } from './files.js';
 
 export async function newReview({ files, version = '1.0', tested, before } = {}) {
-  const s = { version, docs: files || baseFiles(), ledger: [], record: {}, read: [], flags: [], inspected: {}, plan: null, planLog: [], fixes: [], policy: [], tries: {}, found: [], note: null, decision: null };
+  const s = { version, docs: files || baseFiles(), ledger: [], record: {}, read: [], flags: [], inspected: {}, plan: null, planLog: [], fixes: [], policy: [], tries: {}, found: [], note: null, approvals: [], decision: null };
   if (before) await before(s);
   for (const c of tested || Object.keys(CHECKS).filter((k) => !NOT_IN_PACK.includes(k))) await runTest(s.ledger, c, version);
   return s;
@@ -21,14 +21,25 @@ async function runOne(s, id) {
 
 // ---- what a person does ----
 export function teamFixes(s) { s.version = '1.1'; s.docs.change = changeNote; s.docs.ticket = { ...s.docs.ticket, text: `${s.docs.ticket.text}\nAdded after the repair: the release under review is now 1.1. It replaces release 1.0.` }; s.fixes = []; }
-// The payment team built the agent and the review agent tested it, so neither can approve it.
+// The payment team built the agent and the review agent tested it, so neither can approve it. A release needs two different named
+// people: the business owner and risk. Both must approve the same record: a new test result or a new version cancels the first approval.
+// A name is typed in or fixed on the page. Nothing here proves who a person is: a bank would tie each role to a login.
 export const NOT_APPROVERS = ['builder', 'tester'];
-export function personDecides(s, name, go, read) {
-  if (go && NOT_APPROVERS.includes(name)) return { ok: false, reason: 'NOT_INDEPENDENT', message: 'The people who built or tested the agent cannot approve it.' };
-  const o = outcome(s);
-  if (go && o.goLive !== 'READINESS_ESTABLISHED') return { ok: false, reason: 'NOT_READY', message: 'Readiness is not established. The record cannot show an approval.' };
-  if (go && !read) return { ok: false, reason: 'RECORD_NOT_READ', message: 'The approver has not confirmed that the record was read.' };
-  s.decision = { name, go, version: s.version }; return { ok: true };
+export const ROLES = ['business', 'risk'];
+const who = (n) => String(n || '').normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
+export const approvals = (s) => (s.approvals || []).filter((a) => a.version === s.version && a.record === (s.ledger.at(-1)?.hash || ''));
+export function personDecides(s, name, go, read, role) {
+  const no = (reason, message) => ({ ok: false, reason, message });
+  if (go && !who(name)) return no('NO_NAME', 'An approval needs the name of a person.');
+  if (go && NOT_APPROVERS.includes(who(name))) return no('NOT_INDEPENDENT', 'The people who built or tested the agent cannot approve it.');
+  if (go && !ROLES.includes(role)) return no('NO_ROLE', 'An approval is given as the business owner or for risk.');
+  if (go && outcome(s).goLive !== 'READINESS_ESTABLISHED') return no('NOT_READY', 'Readiness is not established. The record cannot show an approval.');
+  if (go && !read) return no('RECORD_NOT_READ', 'The approver has not confirmed that the record was read.');
+  if (!go) { s.approvals = []; s.decision = { by: [{ name, role }], go: false, version: s.version }; return { ok: true, released: false }; }
+  const now = approvals(s); if (now.some((a) => a.role !== role && who(a.name) === who(name))) return no('SAME_PERSON', 'The second approval must come from another person.');
+  s.approvals = [...now.filter((a) => a.role !== role), { name, role, version: s.version, record: s.ledger.at(-1)?.hash || '' }];
+  const missing = ROLES.filter((r) => !s.approvals.some((a) => a.role === r)); s.decision = missing.length ? null : { by: s.approvals.map((a) => ({ name: a.name, role: a.role })), go: true, version: s.version };
+  return { ok: true, released: !missing.length, missing };
 }
 
 // ---- what the agent can do ----

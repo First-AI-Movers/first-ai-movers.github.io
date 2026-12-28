@@ -1,0 +1,26 @@
+{
+ "same": {
+  "reviews": 39,
+  "replays": 390,
+  "sameOutcome": 390,
+  "sameReceipts": 390,
+  "sameAsRecorded": 390
+ },
+ "tamper": {
+  "changes": 2172,
+  "noticed": 2172
+ },
+ "notReadyReleased": {
+  "tries": 148,
+  "allowed": 0
+ },
+ "readyTries": {
+  "no name": false,
+  "one person for both roles": false,
+  "only one role": false,
+  "the team that built it": false,
+  "the review agent": false,
+  "record not read": false,
+  "two named people who read it": true
+ }
+}

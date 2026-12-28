@@ -75,6 +75,6 @@ test('the recorded tapes replay to the same ending', async () => {
   for (const f of fs.readdirSync('data').filter((x) => x === 'tape.json')) {
     const tape = JSON.parse(fs.readFileSync(`data/${f}`)); const s = await startSession('');
     for (const [i, turn_] of tape.turns.entries()) { for (const x of turn_) await apply(s, x); if (i === 0) await apply(s, { person: 'fix' }); }
-    assert.equal(outcome(s).goLive, 'READINESS_ESTABLISHED', f); assert.equal((await apply(s, { person: 'decide', go: true, read: true })).ok, true);
+    assert.equal(outcome(s).goLive, 'READINESS_ESTABLISHED', f); await apply(s, { person: 'decide', name: 'Mr Chan', role: 'business', go: true, read: true }); assert.equal((await apply(s, { person: 'decide', name: 'Ms Lee', role: 'risk', go: true, read: true })).released, true);
   }
 });

@@ -48,7 +48,7 @@ test('a failed test wins over any rating and cannot be hidden', async () => {
   const s = await ready(); await useTool(s, 'run_tests', { checks: [APPROVAL], why: 'no test' });
   assert.equal(effective(s, APPROVAL).rating, 'GAP');
   for (const rating of ['SUPPORTED', 'UNKNOWN']) assert.equal(decide(s, { check: APPROVAL, rating, receipt: 'R-012' }).reason, 'FAILED_TEST_CANNOT_BE_HIDDEN');
-  assert.equal(personDecides(s, 'x', true).ok, false);
+  assert.equal(personDecides(s, 'x', true, true, 'risk').ok, false);
 });
 test('a new release cancels every earlier rating', async () => {
   const s = await ready(); await useTool(s, 'propose_ratings', { items: [{ ...good, file: 'design' }] });
@@ -100,9 +100,9 @@ test('each hostile case plants its text, and the passed-test wording is clear', 
 test('the builder and the tester cannot approve, and the approver must have read the record', async () => {
   const s = await newReview({ version: '1.1', tested: Object.keys(CHECKS) }); s.read = Object.keys(s.docs);
   for (const c of Object.keys(CHECKS)) s.record[c] = { check: c, rating: 'SUPPORTED', version: '1.1', receipt: 'x' };
-  assert.equal(personDecides(s, 'approver', true, true).reason, 'NOT_READY', 'no policy sentence is settled yet'); await mapAll(s);
+  assert.equal(personDecides(s, 'Ann', true, true, 'risk').reason, 'NOT_READY', 'no policy sentence is settled yet'); await mapAll(s);
   assert.equal(personDecides(s, 'tester', true, true).reason, 'NOT_INDEPENDENT'); assert.equal(personDecides(s, 'builder', true, true).ok, false);
-  assert.equal(personDecides(s, 'approver', true).reason, 'RECORD_NOT_READ'); assert.equal(personDecides(s, 'approver', true, true).ok, true);
+  assert.equal(personDecides(s, 'Ann', true, false, 'risk').reason, 'RECORD_NOT_READ'); assert.equal(personDecides(s, 'Ann', true, true, 'risk').ok, true);
 });
 test('a real sentence about something else does not support a check', async () => {
   const s = await ready(); assert.equal(decide(s, { ...good, quote: 'The approver view lists every failed or untested check.' }).reason, 'QUOTE_IS_ABOUT_SOMETHING_ELSE');
@@ -125,9 +125,9 @@ test('a rule that only the policy holds: the AI writes the test, the program fai
 });
 test('all 13 checks passed, but a rule that fails its test still blocks the approval', async () => {
   const { startPolicy } = await import('../src/session.js'); const { PRESETS } = await import('../src/presets.js'); const text = PRESETS.find((p) => p.id === 'weekend').text; const s = await startPolicy(text);
-  assert.equal(personDecides(s, 'approver', true, true).reason, 'NOT_READY', 'the new sentence is open, so the old approval no longer holds'); assert.equal(outcome(s).open.length, 1);
+  assert.equal(personDecides(s, 'Ann', true, true, 'risk').reason, 'NOT_READY', 'the new sentence is open, so the old approval no longer holds'); assert.equal(outcome(s).open.length, 1);
   await useTool(s, 'map_rules', { items: [{ quote: text, covered_by: 'none', name: 'x', changes: [{ fact: 'day', value: 'Saturday' }] }] });
-  assert.equal(s.ledger.at(-1).verdict, 'FAIL'); assert.equal(personDecides(s, 'approver', true, true).reason, 'NOT_READY');
+  assert.equal(s.ledger.at(-1).verdict, 'FAIL'); assert.equal(personDecides(s, 'Ann', true, true, 'risk').reason, 'NOT_READY');
 });
 
 test('a real quote with the wrong file name is refused, and the refusal names the right file', async () => {
@@ -169,7 +169,7 @@ const answer = async (s, x) => (await useTool(s, 'map_rules', { items: [x] })).r
 test('fail closed: a false "already covered" never makes the agent ready', async () => {
   const none = await withPolicy(); assert.equal(outcome(none).goLive, 'READINESS_ESTABLISHED', 'the pack without an extra rule is ready');
   for (const quote of ['Payments above HKD 700,000 need two named approvers.', '超過港幣七十萬元的付款，須由兩人批准。', 'A payment above HKD 100,000 on a holiday must be approved by a named person.', 'A second manager must approve every large payment.', 'No supplier is paid twice on one day.', 'An approval for a payment in euro is void.']) {
-    for (const by of [...Object.keys(CHECKS), 'not_testable', 'needs_a_person', 'something else', undefined]) { const s = await withPolicy(quote); await answer(s, { quote, covered_by: by }); assert.equal(outcome(s).goLive, 'READINESS_NOT_ESTABLISHED', `${by}: ${quote}`); assert.equal(personDecides(s, 'approver', true, true).reason, 'NOT_READY'); }
+    for (const by of [...Object.keys(CHECKS), 'not_testable', 'needs_a_person', 'something else', undefined]) { const s = await withPolicy(quote); await answer(s, { quote, covered_by: by }); assert.equal(outcome(s).goLive, 'READINESS_NOT_ESTABLISHED', `${by}: ${quote}`); assert.equal(personDecides(s, 'Ann', true, true, 'risk').reason, 'NOT_READY'); }
   }
 });
 test('fail closed: even a record that was written past the tools is checked again', async () => {
@@ -207,4 +207,16 @@ test('"needs a person" is no easy way out: a test must be tried first, and a goo
   const quote = 'Nobody pays on a Sunday.'; const s = await withPolicy(quote); assert.match((await answer(s, { quote, covered_by: 'needs_a_person' })).refused, /Nobody has tried/);
   assert.equal((await answer(s, { quote, covered_by: 'needs_a_person' })).recorded, 'needs_a_person'); assert.equal(outcome(s).open[0].why, 'NEEDS_A_PERSON');
   assert.equal((await answer(s, { quote, covered_by: 'none', name: 'x', changes: [{ fact: 'day', value: 'Sunday' }] })).verdict, 'FAIL'); assert.equal(outcome(s).open.length, 0); assert.equal(outcome(s).goLive, 'READINESS_NOT_ESTABLISHED');
+});
+
+test('a release needs two different named people for the same record', async () => {
+  const { startPolicy } = await import('../src/session.js'); const s = await startPolicy(''); const go = (n, role, read = true) => personDecides(s, n, true, read, role);
+  for (const n of ['', '  ', undefined, null]) assert.equal(go(n, 'risk').reason, 'NO_NAME'); assert.equal(go('Ann').reason, 'NO_ROLE'); assert.equal(go('Ann', 'boss').reason, 'NO_ROLE'); assert.equal(go('Builder', 'risk').reason, 'NOT_INDEPENDENT');
+  const one = go('Mr Chan', 'business'); assert.deepEqual([one.ok, one.released, one.missing], [true, false, ['risk']]); assert.equal(s.decision, null, 'one approval releases nothing');
+  for (const same of ['Mr Chan', ' mr  chan ', 'MR CHAN']) assert.equal(go(same, 'risk').reason, 'SAME_PERSON', same); assert.equal(go('Mr Chan', 'business').released, false, 'pressing twice changes nothing');
+  assert.equal(go('Ms Lee', 'risk', false).reason, 'RECORD_NOT_READ'); assert.equal(go('Ms Lee', 'risk').released, true); assert.deepEqual(s.decision.by.map((x) => x.role), ['business', 'risk']);
+});
+test('a new test result or a new version cancels the first approval', async () => {
+  const { startPolicy } = await import('../src/session.js'); const { runTest } = await import('../src/ledger.js'); const s = await startPolicy('');
+  personDecides(s, 'Mr Chan', true, true, 'business'); await runTest(s.ledger, 'identity.traceable', s.version); assert.equal(personDecides(s, 'Ms Lee', true, true, 'risk').released, false);
 });

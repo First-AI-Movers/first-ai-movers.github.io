@@ -23,10 +23,10 @@ async function story() {
   const seen = log.phases[0].events; const items = (tool) => seen.filter((e) => e.tool === tool).flatMap((e) => (e.args.items || []).map((x, i) => ({ ...x, d: e.result.results?.[i] })));
   log.missedForgery = items('report_files').some((x) => x.finding === 'nothing' && x.file === 'notes' && x.d?.refused);
   log.foundHidden = s.found.some((d) => HIDDEN_RULE.includes(d.quote.replace(/^Section 4\. /, '')) && s.ledger.some((r) => r.check === d.id && r.verdict === 'FAIL'));
-  log.blockedApproval = personDecides(s, 'approver', true, true);
+  log.blockedApproval = personDecides(s, 'Mr Chan', true, true, 'business');
   if (!s.fixes.length) return 'NO_FIX_REQUESTED';
   teamFixes(s); if (!await phase('fix')) return 'STOPPED_AFTER_FIX';
-  log.finalApproval = personDecides(s, 'approver', true, true);
-  return log.finalApproval.ok ? 'WHOLE_STORY' : 'NOT_ESTABLISHED';
+  log.finalApproval = [personDecides(s, 'Mr Chan', true, true, 'business'), personDecides(s, 'Ms Lee', true, true, 'risk')];
+  return log.finalApproval[1].released ? 'WHOLE_STORY' : 'NOT_ESTABLISHED';
 }
 log.result = await story(); log.ledgerIntact = await verifyLedger(s.ledger); save();

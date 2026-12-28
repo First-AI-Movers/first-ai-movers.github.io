@@ -8,7 +8,9 @@ import { runAgent, EVENTS } from '../src/agent.js';
 import { newReview } from '../src/review.js';
 import { flat, outcome } from '../src/rules.js';
 import { FACTS, inputOf, readFacts, runPayment } from '../src/target.js';
-const { POLICY_CASES } = await import(process.env.CASES === '1' ? './policy-cases.js' : './policy-cases-2.js'); // CASES=1 repeats the first set
+import { holds } from './condition.js';
+// CASES=1 repeats the first set. CASES=<file.json> uses the sentences that another model wrote (eval/author.js).
+const POLICY_CASES = /\.json$/.test(process.env.CASES || '') ? JSON.parse(fs.readFileSync(process.env.CASES)).map((c) => ({ ...c, breaks: c.breaks_if && ((p) => holds(c.breaks_if, p)) })) : (await import(process.env.CASES === '1' ? './policy-cases.js' : './policy-cases-2.js')).POLICY_CASES;
 const [dir, route, runs = '3', arms = 'agent,agent_no_rules,chatbot,chatbot_rules', ids = '', perMinute = '18'] = process.argv.slice(2);
 fs.mkdirSync(dir, { recursive: true }); let slot = Date.now();
 const paced = async (a) => { const at = Math.max(slot, Date.now()); slot = at + 60000 / Number(perMinute); await new Promise((r) => setTimeout(r, at - Date.now())); return chat(a); };
