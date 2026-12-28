@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate the static Pages tree without network access or dependencies."""
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -106,21 +107,47 @@ def main():
 
     home = pages[ROOT / 'index.html']
     assert home.jsonld, 'homepage has no JSON-LD'
-    graph_types = {node.get('@type') for block in home.jsonld for node in block.get('@graph', [])}
-    for required_type in ('Organization', 'Person', 'WebSite', 'FAQPage'):
+    graph_nodes = [node for block in home.jsonld for node in block.get('@graph', [])]
+    graph_types = {node.get('@type') for node in graph_nodes}
+    for required_type in ('Organization', 'Person', 'WebSite', 'FAQPage', 'WebAPI', 'SoftwareSourceCode'):
         assert required_type in graph_types, f'homepage JSON-LD missing {required_type}'
+
+    software_repos = {
+        node.get('codeRepository')
+        for node in graph_nodes
+        if node.get('@type') == 'SoftwareSourceCode'
+    }
+    expected_tools = {
+        'https://github.com/First-AI-Movers/access-path-audit',
+        'https://github.com/First-AI-Movers/kev-exposure-check',
+    }
+    assert expected_tools <= software_repos, (
+        f'homepage JSON-LD missing SoftwareSourceCode repos: {sorted(expected_tools - software_repos)}'
+    )
+    api_urls = {node.get('url') for node in graph_nodes if node.get('@type') == 'WebAPI'}
+    mcp_url = 'https://articles-api.firstaimovers.com/'
+    assert mcp_url in api_urls, f'homepage JSON-LD missing WebAPI {mcp_url}'
 
     md_url = ORIGIN + 'index.md'
     assert ('text/markdown', md_url) in home.alternates, 'index.html missing alternate text/markdown link'
     sidecar = ROOT / 'index.md'
     assert sidecar.is_file(), 'missing index.md Machine View sidecar'
-    meta = parse_front_matter(sidecar.read_text())
+    sidecar_text = sidecar.read_text()
+    meta = parse_front_matter(sidecar_text)
     unexpected = set(meta) - SIDECAR_ALLOWLIST
     assert not unexpected, f'index.md front matter has non-allowlisted keys: {sorted(unexpected)}'
     assert meta.get('canonical') == ORIGIN, 'index.md canonical mismatch'
     assert meta.get('markdown_url') == md_url, 'index.md markdown_url mismatch'
     assert meta.get('title') == home.title.strip(), 'index.md title disagrees with index.html'
-    assert md_url in (ROOT / 'llms.txt').read_text(), 'llms.txt does not link index.md'
+    assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', meta.get('modified', '')), (
+        f'index.md modified must be YYYY-MM-DD, got {meta.get("modified")!r}'
+    )
+    llms_text = (ROOT / 'llms.txt').read_text()
+    assert md_url in llms_text, 'llms.txt does not link index.md'
+    for shared_url in sorted(expected_tools | {mcp_url}):
+        assert shared_url in home.links, f'index.html missing link {shared_url}'
+        assert shared_url in sidecar_text, f'index.md missing link {shared_url}'
+        assert shared_url in llms_text, f'llms.txt missing link {shared_url}'
 
     ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
     sitemap = ET.parse(ROOT / 'sitemap.xml').getroot()

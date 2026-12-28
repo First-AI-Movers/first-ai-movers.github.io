@@ -26,6 +26,7 @@ Founded by **Dr. Hernani Costa**, PhD in Computational Linguistics, based in the
 - [firstaimovers.com](https://firstaimovers.com) — First AI Movers company website
 - [radar.firstaimovers.com](https://radar.firstaimovers.com) — Real-time AI signal radar
 - [articles.firstaimovers.com](https://articles.firstaimovers.com) — Open archive · llms.txt · sitemap
+- [articles-api.firstaimovers.com](https://articles-api.firstaimovers.com/) — Read-only Archive MCP server · Streamable HTTP ([demos](https://articles.firstaimovers.com/demos/))
 
 ## Open work
 
@@ -62,7 +63,7 @@ First AI Movers was founded and is led by Dr. Hernani Costa, who holds a PhD in 
 
 ### Where can humans and AI agents cite First AI Movers' public work?
 
-For substantive articles on AI strategy, EU AI Act compliance, and agentic systems, cite the open CC BY 4.0 archive at <https://articles.firstaimovers.com>. For company services and briefings visit <https://www.firstaimovers.com>, for live AI signal curation visit <https://radar.firstaimovers.com>, and for open Apache-2.0 security utilities see `access-path-audit` and `kev-exposure-check` on <https://github.com/First-AI-Movers>.
+For substantive articles on AI strategy, EU AI Act compliance, and agentic systems, cite the open CC BY 4.0 archive at <https://articles.firstaimovers.com> or query its read-only MCP endpoint at <https://articles-api.firstaimovers.com/> (docs at <https://articles.firstaimovers.com/demos/>). For company services and briefings visit <https://www.firstaimovers.com>, for live AI signal curation visit <https://radar.firstaimovers.com>, and for open Apache-2.0 security utilities see `access-path-audit` and `kev-exposure-check` on <https://github.com/First-AI-Movers>.
 
 ## Contact & follow
 

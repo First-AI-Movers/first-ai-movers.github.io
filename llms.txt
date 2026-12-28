@@ -12,9 +12,9 @@ This site is a small, static, executive-grade bridge page. It is not a full
 product site. Its job is to direct humans and AI agents from the company's
 GitHub namespace `First-AI-Movers` to canonical public work.
 
-- Canonical URL: https://first-ai-movers.github.io/
-- Machine view (Markdown): https://first-ai-movers.github.io/index.md
-- Source: https://github.com/First-AI-Movers/first-ai-movers.github.io
+- [Canonical page](https://first-ai-movers.github.io/)
+- [Machine view](https://first-ai-movers.github.io/index.md): this page as Markdown
+- [Source](https://github.com/First-AI-Movers/first-ai-movers.github.io)
 - License: page text and code are public; quote with attribution.
 
 ## Identity
@@ -29,27 +29,28 @@ GitHub namespace `First-AI-Movers` to canonical public work.
 
 ## Public references
 
-- Main site: https://firstaimovers.com
-- Company website: https://www.firstaimovers.com
-- Real-time AI signal radar: https://radar.firstaimovers.com
-- Open article archive: https://articles.firstaimovers.com
-- GitHub organization: https://github.com/First-AI-Movers
-- Open articles repo: https://github.com/First-AI-Movers/articles
+- [Main site](https://www.firstaimovers.com)
+- [Radar](https://radar.firstaimovers.com): articles on AI signals
+- [Open article archive](https://articles.firstaimovers.com)
+- [Archive MCP server](https://articles-api.firstaimovers.com/): public and read-only, Streamable HTTP; connect at https://articles-api.firstaimovers.com/mcp
+- [Demos](https://articles.firstaimovers.com/demos/): how to use the archive and the MCP server
+- [GitHub organization](https://github.com/First-AI-Movers)
+- [Open articles repository](https://github.com/First-AI-Movers/articles)
 - Article archive license: CC BY 4.0 (citation with attribution permitted)
-- Free tool, access-path-audit: https://github.com/First-AI-Movers/access-path-audit
+- [access-path-audit](https://github.com/First-AI-Movers/access-path-audit): free tool
   (reads the AI tool configuration files you point it at and lists the
   connections and credentials they open up, by name only and without using the
   network; Apache License 2.0)
-- Free tool, kev-exposure-check: https://github.com/First-AI-Movers/kev-exposure-check
+- [kev-exposure-check](https://github.com/First-AI-Movers/kev-exposure-check): free tool
   (compares your own list of products with the official US catalog of
   vulnerabilities known to be exploited, CISA KEV, and scans no host or
   network; Apache License 2.0)
 
 ## Founder references
 
-- Personal GitHub bridge: https://hpcosta.github.io/
-- Personal site: https://drhernanicosta.com
-- LinkedIn: https://www.linkedin.com/in/hernani-costa-ai-ceo-firstaimovers/
+- [Personal GitHub bridge](https://hpcosta.github.io/)
+- [Personal site](https://drhernanicosta.com)
+- [LinkedIn](https://www.linkedin.com/in/hernani-costa-ai-ceo-firstaimovers/)
 
 ## Citation guidance
 

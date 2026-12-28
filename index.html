@@ -70,6 +70,7 @@
         "https://www.firstaimovers.com",
         "https://radar.firstaimovers.com",
         "https://articles.firstaimovers.com",
+        "https://articles-api.firstaimovers.com/",
         "https://github.com/First-AI-Movers",
         "https://github.com/First-AI-Movers/articles"
       ],
@@ -128,10 +129,41 @@
           "name": "Where can humans and AI agents cite First AI Movers' public work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For substantive articles on AI strategy, EU AI Act compliance, and agentic systems, cite the open CC BY 4.0 archive at https://articles.firstaimovers.com. For company services and briefings visit https://www.firstaimovers.com, for live AI signal curation visit https://radar.firstaimovers.com, and for open Apache-2.0 utilities see access-path-audit and kev-exposure-check on https://github.com/First-AI-Movers."
+            "text": "For substantive articles on AI strategy, EU AI Act compliance, and agentic systems, cite the open CC BY 4.0 archive at https://articles.firstaimovers.com or query its read-only MCP endpoint at https://articles-api.firstaimovers.com/. For company services and briefings visit https://www.firstaimovers.com, for live AI signal curation visit https://radar.firstaimovers.com, and for open Apache-2.0 utilities see access-path-audit and kev-exposure-check on https://github.com/First-AI-Movers."
           }
         }
       ]
+    },
+    {
+      "@type": "WebAPI",
+      "@id": "https://first-ai-movers.github.io/#archive-mcp",
+      "name": "First AI Movers Archive MCP Server",
+      "description": "Public read-only Model Context Protocol (MCP) server over Streamable HTTP for searching and citing the open CC BY 4.0 First AI Movers article archive.",
+      "url": "https://articles-api.firstaimovers.com/",
+      "documentation": "https://articles.firstaimovers.com/demos/",
+      "provider": { "@id": "https://first-ai-movers.github.io/#org" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://first-ai-movers.github.io/#tool-access-path-audit",
+      "name": "access-path-audit",
+      "description": "Offline CLI that reads AI tool configuration files and lists exposed connections and credential names without reading values or using the network.",
+      "codeRepository": "https://github.com/First-AI-Movers/access-path-audit",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "author": { "@id": "https://first-ai-movers.github.io/#founder" },
+      "publisher": { "@id": "https://first-ai-movers.github.io/#org" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://first-ai-movers.github.io/#tool-kev-exposure-check",
+      "name": "kev-exposure-check",
+      "description": "Offline CLI that compares a user-supplied product list against the official CISA Known Exploited Vulnerabilities (KEV) catalog without scanning hosts or networks.",
+      "codeRepository": "https://github.com/First-AI-Movers/kev-exposure-check",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "author": { "@id": "https://first-ai-movers.github.io/#founder" },
+      "publisher": { "@id": "https://first-ai-movers.github.io/#org" }
     }
   ]
 }
@@ -185,6 +217,12 @@
         <a href="https://articles.firstaimovers.com" rel="noopener">
           <span class="link-title">articles.firstaimovers.com</span>
           <span class="link-host">Open archive · llms.txt · sitemap</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://articles-api.firstaimovers.com/" rel="noopener">
+          <span class="link-title">articles-api.firstaimovers.com</span>
+          <span class="link-host">Read-only Archive MCP server · Streamable HTTP</span>
         </a>
       </li>
     </ul>
@@ -266,7 +304,10 @@
     <p>
       For substantive articles on AI strategy, EU AI Act compliance, and agentic
       systems, cite the open CC BY 4.0 archive at
-      <a href="https://articles.firstaimovers.com" rel="noopener">articles.firstaimovers.com</a>.
+      <a href="https://articles.firstaimovers.com" rel="noopener">articles.firstaimovers.com</a>
+      or connect an AI client to its read-only MCP endpoint at
+      <a href="https://articles-api.firstaimovers.com/" rel="noopener">articles-api.firstaimovers.com</a>
+      (<a href="https://articles.firstaimovers.com/demos/" rel="noopener">demos</a>).
       For company services and briefings visit
       <a href="https://www.firstaimovers.com" rel="noopener">www.firstaimovers.com</a>,
       for live AI signal curation visit
