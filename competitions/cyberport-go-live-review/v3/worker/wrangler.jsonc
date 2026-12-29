@@ -1,22 +1,11 @@
 {
   "name": "go-live-review-live",
-  "main": "index.js",
+  "main": "off.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  // No request logs: a visitor's sentence is never stored.
+  "preview_urls": false,
+  // No request logs.
   "observability": { "enabled": false },
-  "vars": {
-    "ALLOWED_ORIGIN": "https://first-ai-movers.github.io",
-    "MODEL_ROUTE": "",
-    "DAILY_CALLS": "400",
-    "VISITOR_DAILY": "20",
-    "VISITOR_MINUTE": "3"
-  },
-  // Each visitor: VISITOR_MINUTE readings a minute and VISITOR_DAILY a day, counted exactly by the Meter.
-  // The rate limit of Cloudflare below is only approximate. It is a first wall in front of the Meter.
-  // All visitors: DAILY_CALLS AI calls a day.
-  "ratelimits": [{ "name": "VISITOR", "namespace_id": "2447", "simple": { "limit": 3, "period": 60 } }],
-  "durable_objects": { "bindings": [{ "name": "METER", "class_name": "Meter" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Meter"] }]
-  // No secret: the live part has ended and the AI key was taken out on 29 December 2026.
+  // Switched off since 29 December 2026: no AI key, no model name, no counter and no AI code (see off.js).
 }
