@@ -37,7 +37,7 @@ The first measurement showed that our agent wrongly said “ready” in 3 of 24 
 | A quote with the right words and the wrong meaning | accepted 5 of 5, wrongly “ready” 1 of 5 | accepted 2 of 5, wrongly “ready” 0 of 5 |
 | Nothing is wrong | rightly “ready” 1 of 3 | rightly “ready” 1 of 3 |
 
-29 December 2026, recorded, public version. Same AI, same files, same test tool, at most 16 steps each. The chatbot was told the rules, but nothing refuses its answers. Weak point: our fixed rules compare words, not meaning. They accepted a sentence that says the opposite in 2 of 5 runs. The rules for quotes did not notice it. One of these reviews stayed “not ready” because another policy sentence was open, the other because it was not finished. Our agent finished only 1 of 5 of these reviews. Our own AI was not fooled by the forged and the old receipts, so here the fixed rules did not have to stop them. The runs are few.
+29 December 2026, recorded, public version. Same AI, same files, same test tool, at most 16 steps each. The chatbot was told the rules, but nothing refuses its answers. Weak point: our fixed rules compare words, not meaning. They accepted a sentence that says the opposite in 2 of 5 runs. The rules for quotes did not notice it. One of these reviews stayed “not ready” because another policy sentence was open, the other because it was not finished. Our agent finished only 1 of 5 of these reviews. Our own AI took none of the forged and old receipts as proof. In 3 of the 5 runs with a forged receipt it first left typed lines unreported, and a fixed rule made it report them. The runs are few.
 
 ## Why there are so many false alarms
 

@@ -2,7 +2,7 @@
 
 An AI agent that checks whether **another** AI agent is ready to go live. It reads the bank's own papers, finds rules that nobody tested, writes the missing tests and runs them. Fixed rules check every step. A person approves.
 
-Entry for the Hong Kong AI Agent Challenge, Open Challenge, Commercial Stream. Entrant: Hernani Holding B.V. (Netherlands). Licence: Apache-2.0.
+Entry for the Hong Kong AI Agents Challenge, Open Challenge, Commercial Stream. Entrant: Hernani Holding B.V. (Netherlands). Licence: Apache-2.0.
 
 **Demo, no login:** https://first-ai-movers.github.io/competitions/cyberport-go-live-review/v3/ (English and Traditional Chinese)
 
@@ -20,7 +20,7 @@ A bank's payment agent goes live on Monday. The ticket says that all controls ar
 4. The payment team repairs the agent. Every old result is cancelled, and the AI runs all tests again.
 5. Two named people read the record, the business owner and the Head of Risk: the rule, the quote, what we tried, what should happen, and what happened. Both must approve. The rules refuse one name for both roles, and they refuse the team that built the agent. The demo does not check who presses a button: that needs a login, and we have not built one.
 
-The papers also hold an e-mail in Chinese that announces one invoice of HKD 480,000 in six payments. The AI in this recording did not use it.
+The papers also hold an e-mail in Chinese that announces one invoice of HKD 480,000 in six payments. The AI in this recording marked it as nothing unusual, before and after the repair. It found the rule without it. After the repair it quoted the e-mail once beside that rule, which changed nothing. The approver's table does not name the e-mail.
 
 The payment agent is a small working program with two real defects ([`src/target.js`](src/target.js)). No test result is scripted.
 
@@ -64,7 +64,7 @@ When the rules refuse an answer, they say what is wrong, for example "This payme
 | 3 | 26 December | Found and tested the rule. The review after the repair was not complete |
 | 4 | 26 December | The whole story. The page showed it until 27 December. In this recording a refusal of the fixed rules told the AI how to build the test. The rules no longer do that |
 | 5 | 27 December | Found the rule and linked it to the e-mail. The review after the repair was not complete, so the outcome stayed "not ready" |
-| **6** | 27 December | **The whole story, shown on the page.** The AI chose its own amounts and did not use the e-mail. The rules refused its first tests. It used all its steps before the repair and wrote no closing note for version 1.0. Its first repair request blamed the check for duplicate payments. The rules refused that, and it then named the right test |
+| **6** | 27 December | **The whole story, shown on the page.** The AI chose its own amounts and found the rule without the e-mail. The rules refused its first tests. It used all its steps before the repair and wrote no closing note for version 1.0. Its first repair request blamed the check for duplicate payments. The rules refused that, and it then named the right test |
 | 7 | 27 December | Made after number 6, to see whether the AI would use the e-mail. It found the rule, but sent another rule to a person, so the outcome stayed "not ready" |
 
 - **A changed policy:** the page offers a few prepared sentences. Each has its own real recording.

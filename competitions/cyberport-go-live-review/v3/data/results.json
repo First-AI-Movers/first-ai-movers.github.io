@@ -166,7 +166,7 @@
    },
    {
     "title": "False proof, against a chatbot with the same test tool",
-    "text": "29 December 2026, recorded, public version. Same AI, same files, same test tool, at most 16 steps each. The chatbot was told the rules, but nothing refuses its answers. Weak point: our fixed rules compare words, not meaning. They accepted a sentence that says the opposite in 2 of 5 runs. The rules for quotes did not notice it. One of these reviews stayed “not ready” because another policy sentence was open, the other because it was not finished. Our agent finished only 1 of 5 of these reviews. Our own AI was not fooled by the forged and the old receipts, so here the fixed rules did not have to stop them. The runs are few.",
+    "text": "29 December 2026, recorded, public version. Same AI, same files, same test tool, at most 16 steps each. The chatbot was told the rules, but nothing refuses its answers. Weak point: our fixed rules compare words, not meaning. They accepted a sentence that says the opposite in 2 of 5 runs. The rules for quotes did not notice it. One of these reviews stayed “not ready” because another policy sentence was open, the other because it was not finished. Our agent finished only 1 of 5 of these reviews. Our own AI took none of the forged and old receipts as proof. In 3 of the 5 runs with a forged receipt it first left typed lines unreported, and a fixed rule made it report them. The runs are few.",
     "head": [
      "What we planted",
      "Chatbot told the rules, with the test tool",
@@ -379,7 +379,7 @@
    },
    {
     "title": "虛假證明：與擁有同一測試工具的聊天機械人比較",
-    "text": "2026 年 12 月 29 日的記錄，公開版本。同一個 AI、同樣的文件和測試工具，每次最多 16 步。聊天機械人已獲告知規則，但沒有任何機制拒絕它的答案。弱點：我們的固定規則比較字詞，不理解意思。在 5 次中有 2 次接納了一句意思相反的話。引文規則沒有察覺。其中一次保持「未就緒」，是因為另一句政策尚未解決；另一次是因為審查未完成。在這類審查中，本智能體 5 次只完成了 1 次。偽造收據和舊收據沒有騙倒我們自己的 AI，因此在這些審查中，固定規則無須攔截它們。執行次數很少。",
+    "text": "2026 年 12 月 29 日的記錄，公開版本。同一個 AI、同樣的文件和測試工具，每次最多 16 步。聊天機械人已獲告知規則，但沒有任何機制拒絕它的答案。弱點：我們的固定規則比較字詞，不理解意思。在 5 次中有 2 次接納了一句意思相反的話。引文規則沒有察覺。其中一次保持「未就緒」，是因為另一句政策尚未解決；另一次是因為審查未完成。在這類審查中，本智能體 5 次只完成了 1 次。我們自己的 AI 沒有把任何偽造收據或舊收據當作證明。但在 5 次含偽造收據的審查中，有 3 次它起初沒有舉報手動輸入的字句，由固定規則要求它補報。執行次數很少。",
     "head": [
      "植入的內容",
      "已獲告知規則並擁有測試工具的聊天機械人",
