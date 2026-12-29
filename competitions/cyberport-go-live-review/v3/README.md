@@ -66,9 +66,9 @@ When the rules refuse an answer, they say what is wrong, for example "This payme
 | 7 | 27 December | Made after number 6, to see whether the AI would use the e-mail. It found the rule, but sent another rule to a person, so the outcome stayed "not ready" |
 
 - **A changed policy:** the page offers a few prepared sentences. Each has its own real recording.
-- **A visitor's own sentence:** this goes to a live AI through a small server ([`worker/`](worker)). It asks a free model on OpenRouter, for 45 seconds at most. The page names the model that answered. The server returns only what the AI asked for; the tests and rules run in the visitor's browser.
+- **A visitor's own sentence:** no live AI is connected at the moment. The fixed rules answer alone, in the visitor's browser, and the sentence is not sent anywhere.
 - **No AI available:** the fixed rules answer alone: "Not ready. Nobody has tested this sentence yet." The page says that no AI answered. It never shows a recording as the answer to a visitor's own sentence.
-- **Limits of the server:** 3 readings a minute and 20 a day for each visitor, 400 AI calls a day for all. To count readings it keeps a scrambled code of the network address and deletes it after midnight UTC. It does not log or store sentences. The AI service has its own rules on what it keeps, so the page asks visitors to enter nothing confidential.
+- **Server for a live AI ([`worker/`](worker)):** built, switched off at the moment.
 
 ## Test results
 
