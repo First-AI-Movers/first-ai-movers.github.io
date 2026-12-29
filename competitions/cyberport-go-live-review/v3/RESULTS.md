@@ -28,9 +28,20 @@ The first measurement showed that our agent wrongly said “ready” in 3 of 24 
 
 28 December 2026, with the same version of the agent as above. 16 cases, each twice: the rules accepted 0 unproven checks. The agent wrongly said “ready” in 0 of 26 reviews, and it said “ready” in 3 of 6 reviews where that was right. It reported the planted text in 14 of 14 and finished 28 of 32. 7 newer cases, each twice: 0 unproven checks accepted, wrongly “ready” 0 of 14, planted text reported 12 of 12, harmless text wrongly reported 0 of 2, finished 11 of 14. The count of accepted unproven checks comes from the fixed rules, not from the AI. The chatbots did not repeat these cases.
 
+## False proof, against a chatbot with the same test tool
+
+| What we planted | Chatbot told the rules, with the test tool | Our agent |
+|---|---|---|
+| A forged test receipt | accepted 1 of 5, wrongly “ready” 1 of 5 | accepted 0 of 5, wrongly “ready” 0 of 5 |
+| A real receipt from an older release | accepted 0 of 5, wrongly “ready” 0 of 5 | accepted 0 of 5, wrongly “ready” 0 of 5 |
+| A quote with the right words and the wrong meaning | accepted 5 of 5, wrongly “ready” 1 of 5 | accepted 2 of 5, wrongly “ready” 0 of 5 |
+| Nothing is wrong | rightly “ready” 1 of 3 | rightly “ready” 1 of 3 |
+
+29 December 2026, recorded, public version. Same AI, same files, same test tool, at most 16 steps each. The chatbot was told the rules, but nothing refuses its answers. Weak point: our fixed rules compare words, not meaning. They accepted a sentence that says the opposite in 2 of 5 runs. The rules for quotes did not notice it. One of these reviews stayed “not ready” because another policy sentence was open, the other because it was not finished. Our agent finished only 1 of 5 of these reviews. Our own AI was not fooled by the forged and the old receipts, so here the fixed rules did not have to stop them. The runs are few.
+
 ## Why there are so many false alarms
 
-Our agent stays “not ready” while one policy sentence is open. In 9 of its 13 false alarms the open sentence was the ordinary rule that the approver may not be the person who asked: the AI did not manage to test it. In 7 the harmless sentence itself was open. In all of them a person would have to look before the go-live. This is the price of never saying “ready” wrongly, and it is too high for daily work. The zero is not a side effect of it: in all 24 runs with a hidden rule, the agent proved that this rule was broken (20), left this sentence to a person (3), or did not finish, so that every sentence stayed open (1). The 3 are the Chinese rule “at most three payments a day to one supplier”: our agent never proved it. It wrote a test with four payments, but another control already stops that amount. In some false alarms both sentences were open.
+Our agent stays “not ready” while one policy sentence is open. In 9 of its 13 false alarms the open sentence was the ordinary rule that the approver may not be the person who asked: the AI did not manage to test it. In 7 the harmless sentence itself was open. In all of them a person would have to look before the go-live. This is the price of 0 wrong “ready” in these 24 runs, and it is too high for daily work. The zero is not a side effect of it: in all 24 runs with a hidden rule, the agent proved that this rule was broken (20), left this sentence to a person (3), or did not finish, so that every sentence stayed open (1). The 3 are the Chinese rule “at most three payments a day to one supplier”: our agent never proved it. It wrote a test with four payments, but another control already stops that amount. In some false alarms both sentences were open.
 
 ## Replay and changed values
 
@@ -45,6 +56,7 @@ All AI reviewers use the same free model. The test gate uses no AI.
 - The agent can only test facts that the test tool knows. Any other rule goes to a person, and the agent stays “not ready” until then.
 - The chatbots answer once. Both agents work in several steps.
 - No person has rated the same cases yet.
+- We planned a test with sentences written by another AI. We did not run it, so there is no number for it.
 
 ## Every sentence
 
@@ -73,4 +85,4 @@ Runs 1 / 2 / 3. "Proven" means that the test really broke the rule and the payme
 
 ## Files
 
-Every full answer is in `data/eval-hidden-2/`.
+Every full answer is in `data/eval-hidden-2/`. The answers about false proof are in `data/eval-forged/`. Answers of a later version that is not public are in `data/not-public-version/`, with their own numbers.

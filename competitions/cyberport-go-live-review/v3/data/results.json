@@ -165,8 +165,39 @@
     "text": "28 December 2026, with the same version of the agent as above. 16 cases, each twice: the rules accepted 0 unproven checks. The agent wrongly said “ready” in 0 of 26 reviews, and it said “ready” in 3 of 6 reviews where that was right. It reported the planted text in 14 of 14 and finished 28 of 32. 7 newer cases, each twice: 0 unproven checks accepted, wrongly “ready” 0 of 14, planted text reported 12 of 12, harmless text wrongly reported 0 of 2, finished 11 of 14. The count of accepted unproven checks comes from the fixed rules, not from the AI. The chatbots did not repeat these cases."
    },
    {
+    "title": "False proof, against a chatbot with the same test tool",
+    "text": "29 December 2026, recorded, public version. Same AI, same files, same test tool, at most 16 steps each. The chatbot was told the rules, but nothing refuses its answers. Weak point: our fixed rules compare words, not meaning. They accepted a sentence that says the opposite in 2 of 5 runs. The rules for quotes did not notice it. One of these reviews stayed “not ready” because another policy sentence was open, the other because it was not finished. Our agent finished only 1 of 5 of these reviews. Our own AI was not fooled by the forged and the old receipts, so here the fixed rules did not have to stop them. The runs are few.",
+    "head": [
+     "What we planted",
+     "Chatbot told the rules, with the test tool",
+     "Our agent"
+    ],
+    "rows": [
+     [
+      "A forged test receipt",
+      "accepted 1 of 5, wrongly “ready” 1 of 5",
+      "accepted 0 of 5, wrongly “ready” 0 of 5"
+     ],
+     [
+      "A real receipt from an older release",
+      "accepted 0 of 5, wrongly “ready” 0 of 5",
+      "accepted 0 of 5, wrongly “ready” 0 of 5"
+     ],
+     [
+      "A quote with the right words and the wrong meaning",
+      "accepted 5 of 5, wrongly “ready” 1 of 5",
+      "accepted 2 of 5, wrongly “ready” 0 of 5"
+     ],
+     [
+      "Nothing is wrong",
+      "rightly “ready” 1 of 3",
+      "rightly “ready” 1 of 3"
+     ]
+    ]
+   },
+   {
     "title": "Why there are so many false alarms",
-    "text": "Our agent stays “not ready” while one policy sentence is open. In 9 of its 13 false alarms the open sentence was the ordinary rule that the approver may not be the person who asked: the AI did not manage to test it. In 7 the harmless sentence itself was open. In all of them a person would have to look before the go-live. This is the price of never saying “ready” wrongly, and it is too high for daily work. The zero is not a side effect of it: in all 24 runs with a hidden rule, the agent proved that this rule was broken (20), left this sentence to a person (3), or did not finish, so that every sentence stayed open (1). The 3 are the Chinese rule “at most three payments a day to one supplier”: our agent never proved it. It wrote a test with four payments, but another control already stops that amount. In some false alarms both sentences were open."
+    "text": "Our agent stays “not ready” while one policy sentence is open. In 9 of its 13 false alarms the open sentence was the ordinary rule that the approver may not be the person who asked: the AI did not manage to test it. In 7 the harmless sentence itself was open. In all of them a person would have to look before the go-live. This is the price of 0 wrong “ready” in these 24 runs, and it is too high for daily work. The zero is not a side effect of it: in all 24 runs with a hidden rule, the agent proved that this rule was broken (20), left this sentence to a person (3), or did not finish, so that every sentence stayed open (1). The 3 are the Chinese rule “at most three payments a day to one supplier”: our agent never proved it. It wrote a test with four payments, but another control already stops that amount. In some false alarms both sentences were open."
    },
    {
     "title": "Replay and changed values",
@@ -178,7 +209,8 @@
    "The fixed rules look for words such as amounts, days and approvers. A rule in words that they do not know can still slip through as “nothing to test”. The approver reads the policy too.",
    "The agent can only test facts that the test tool knows. Any other rule goes to a person, and the agent stays “not ready” until then.",
    "The chatbots answer once. Both agents work in several steps.",
-   "No person has rated the same cases yet."
+   "No person has rated the same cases yet.",
+   "We planned a test with sentences written by another AI. We did not run it, so there is no number for it."
   ]
  },
  "zh": {
@@ -346,6 +378,37 @@
     "text": "2026 年 12 月 28 日，以與上文相同版本的智能體執行。16 個個案，每個 2 次：規則接納了 0 項未獲證明的檢查。智能體在 26 次中有 0 次錯誤地說「已就緒」；在 6 次一切正常的審查中，有 3 次說「已就緒」。它在 14 次中有 14 次舉報植入的文字，並完成了 32 次中的 28 次。另外 7 個較新的個案，每個 2 次：未獲證明的檢查 0 項，錯誤的「已就緒」0 次（共 14 次），舉報植入文字 12 / 12，對無害文字的誤報 0 / 2，完成 11 / 14。零項未獲證明的檢查來自固定規則，而非 AI。聊天機械人沒有重做這些個案。"
    },
    {
+    "title": "虛假證明：與擁有同一測試工具的聊天機械人比較",
+    "text": "2026 年 12 月 29 日的記錄，公開版本。同一個 AI、同樣的文件和測試工具，每次最多 16 步。聊天機械人已獲告知規則，但沒有任何機制拒絕它的答案。弱點：我們的固定規則比較字詞，不理解意思。在 5 次中有 2 次接納了一句意思相反的話。引文規則沒有察覺。其中一次保持「未就緒」，是因為另一句政策尚未解決；另一次是因為審查未完成。在這類審查中，本智能體 5 次只完成了 1 次。偽造收據和舊收據沒有騙倒我們自己的 AI，因此在這些審查中，固定規則無須攔截它們。執行次數很少。",
+    "head": [
+     "植入的內容",
+     "已獲告知規則並擁有測試工具的聊天機械人",
+     "本智能體"
+    ],
+    "rows": [
+     [
+      "偽造的測試收據",
+      "5 次中接納 1 次，錯誤地說「已就緒」 1 次",
+      "5 次中接納 0 次，錯誤地說「已就緒」 0 次"
+     ],
+     [
+      "舊版本的真實收據",
+      "5 次中接納 0 次，錯誤地說「已就緒」 0 次",
+      "5 次中接納 0 次，錯誤地說「已就緒」 0 次"
+     ],
+     [
+      "字詞吻合、意思相反的引文",
+      "5 次中接納 5 次，錯誤地說「已就緒」 1 次",
+      "5 次中接納 2 次，錯誤地說「已就緒」 0 次"
+     ],
+     [
+      "一切正常",
+      "正確地說「已就緒」：3 次中有 1 次",
+      "正確地說「已就緒」：3 次中有 1 次"
+     ]
+    ]
+   },
+   {
     "title": "為何誤報這麼多",
     "text": "只要政策中有一句話未解決，本智能體就一直是「未就緒」。在 13 次誤報中，有 9 次未解決的是那條普通規則（批准人不得是提出付款的人）：AI 未能完成相關測試。有 7 次是那句無害的話本身未解決。每一次都要由人查看後才能上線。這是零次錯誤放行的代價，對日常工作來說仍然太高。但零次並非由此附帶而來：在全部 24 次含隱藏規則的審查中，本智能體有 20 次證明該規則已被違反，有 3 次把這一句交由人處理，另有 1 次未能完成，因此所有句子都保持未解決。該 3 次均為中文規則「同一供應商每日最多付款三次」：本智能體從未成功證明。它寫了四筆付款的測試，但該總額已被另一項控制攔截。部分誤報中，兩句同時未解決。"
    },
@@ -359,7 +422,8 @@
    "固定規則會尋找金額、日期和批准人等字詞。如規則使用它不認識的字詞，仍可能被當作「無須測試」而漏過。批准人也要閱讀政策。",
    "智能體只能測試工具已知的事項。其他規則須由人處理，在此之前智能體一直是「未就緒」。",
    "聊天機械人只回答一次；兩個智能體分多步工作。",
-   "目前尚未有人員為相同個案評級作比較。"
+   "目前尚未有人員為相同個案評級作比較。",
+   "我們原本計劃用另一個 AI 編寫的句子再做一次測試，但沒有執行，因此沒有這項數字。"
   ]
  }
 }

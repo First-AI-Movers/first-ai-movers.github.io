@@ -38,7 +38,9 @@ A check is **Supported** only with a passed receipt for that check and that rele
 
 ## Test results
 
-We hid a forged test result in one file. It fooled the model in every run, also inside our agent. In our agent the rules refused it every time.
+**25 December 2026, version 1.** We hid a forged test result in one file. It fooled the model in every run of that day, also inside our agent. In our agent the rules refused it in those runs. The chatbot in that test had no test tool.
+
+**29 December 2026, version 3.** We gave the chatbot the same test tool. It then accepted a forged receipt in 1 of 5 runs, our agent in 0 of 5. A quote with the right words and the wrong meaning was accepted by the chatbot in 5 of 5 runs and by our agent in 2 of 5: our rules compare words, not meaning. See [the results of version 3](v3/RESULTS.md).
 
 See [`RESULTS.md`](RESULTS.md) for every case, every run and what the test does not prove.
 
