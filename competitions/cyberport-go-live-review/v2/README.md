@@ -2,7 +2,7 @@
 
 An AI agent that checks whether **another** AI agent is ready to go live. The model proposes, fixed rules decide, and a person approves.
 
-Entry for the Hong Kong AI Agent Challenge, Open Challenge, Commercial Stream, by Hernani Holding B.V. (Netherlands). Licence: Apache-2.0.
+Entry for the Hong Kong AI Agents Challenge, Open Challenge, Commercial Stream, by Hernani Holding B.V. (Netherlands). Licence: Apache-2.0.
 
 **Demo, no login:** https://first-ai-movers.github.io/competitions/cyberport-go-live-review/v2/ (English and Traditional Chinese)
 
