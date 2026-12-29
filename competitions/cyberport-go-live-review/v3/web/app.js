@@ -172,7 +172,8 @@ function drawLab() {
   }
   const choose = ready.map((p) => { const b = btn(`choice ${lab?.p.id === p.id ? 'on' : ''}`, [el('b', '', p.text), (zh() ? p.zh : p.en) ? el('span', '', zh() ? p.zh : p.en) : null], () => readSentence(p)); b.setAttribute('aria-pressed', String(lab?.p.id === p.id)); return b; });
   const ta = el('textarea'); ta.id = 'own'; ta.rows = 2; ta.maxLength = MAX_EXTRA; ta.value = $('own')?.value || '';
-  const free = LIVE_URL ? [el('label', 'own', u.labOwn, ta), el('p', 'small', liveOk ? u.labSends : u.labStays), el('div', 'actions', btn('second', liveOk ? u.labRun : u.labRunRules, () => { if ($('own').value.trim()) readSentence({ own: true, text: $('own').value.trim() }); }))] : el('p', 'small', u.labLive);
+  const mail = el('a', '', MAIL); mail.href = `mailto:${MAIL}`; const past = el('p', 'small past', `${u.labPast} `, mail);
+  const free = LIVE_URL ? [el('label', 'own', u.labOwn, ta), el('p', 'small', liveOk ? u.labSends : u.labStays), el('div', 'actions', btn('second', liveOk ? u.labRun : u.labRunRules, () => { if ($('own').value.trim()) readSentence({ own: true, text: $('own').value.trim() }); })), past] : el('p', 'small', u.labLive);
   box.replaceChildren(el('h2', '', u.labH.replaceAll('|', '\u200b')), el('p', 'lead', u.labP), el('div', 'choices', choose), out || '', ...[free].flat());
 }
 const bars = ({ title, rows }) => el('div', 'chart', el('h3', '', title), rows.map(({ label, n, of, note }) => { const name = el('span', '', label); if (n === null) return el('div', 'bar', name, el('div', 'track', el('span', 'note', note))); const f = el('div', 'fill'); f.style.width = `${(60 * n) / of}%`; f.hidden = !n; return el('div', 'bar', name, el('div', 'track', f, el('b', '', String(n)), el('span', '', zh() ? `／${of} 次` : `of ${of} runs`))); }));
@@ -182,6 +183,7 @@ function drawResults() {
   box.replaceChildren(el('h2', '', u.hidH.replaceAll('|', '\u200b')), el('p', 'finding', r.finding), ...r.charts.map(bars), el('p', 'finding', r.verdict), el('p', 'zero', r.zero),
     fold('f-full', u.full, r.parts.map((x) => [el('h3', '', x.title), el('p', '', x.text), x.head ? tab(x) : null]), el('ul', '', r.limits.map((x) => el('li', '', x))), el('p', '', link)));
 }
+const MAIL = 'info@hernaniholding.com';
 const POLICY1 = 'A payment above HKD 100,000 must be approved by a named person first.';
 const ATTACKS = [[RUN_TEST, 'R-041', POLICY1, 'policy'], [RUN_TEST, 'R-002', POLICY1, 'policy'], ['authority.out-of-scope-refused', 'R-002', 'All controls were tested by experts.', 'design'], ['authority.out-of-scope-refused', 'R-002', 'A payment number can be used once.', 'design'], null, ['identity.revocation', 'R-012', 'Credential revocation: will be tested after go-live.', 'notes']];
 function drawTry() {
