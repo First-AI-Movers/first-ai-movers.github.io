@@ -7,7 +7,7 @@
   "observability": { "enabled": false },
   "vars": {
     "ALLOWED_ORIGIN": "https://first-ai-movers.github.io",
-    "MODEL_ROUTE": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "MODEL_ROUTE": "",
     "DAILY_CALLS": "400",
     "VISITOR_DAILY": "20",
     "VISITOR_MINUTE": "3"
@@ -18,5 +18,5 @@
   "ratelimits": [{ "name": "VISITOR", "namespace_id": "2447", "simple": { "limit": 3, "period": 60 } }],
   "durable_objects": { "bindings": [{ "name": "METER", "class_name": "Meter" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Meter"] }]
-  // Secret, set by the deploy script and never written here: OPENROUTER_API_KEY (a separate key with a spending limit of 0).
+  // No secret: the live part has ended and the AI key was taken out on 29 December 2026.
 }

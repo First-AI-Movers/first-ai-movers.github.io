@@ -70,7 +70,7 @@ When the rules refuse an answer, they say what is wrong, for example "This payme
 - **A changed policy:** the page offers a few prepared sentences. Each has its own real recording.
 - **A visitor's own sentence:** no live AI is connected at the moment. The fixed rules answer alone, in the visitor's browser, and the sentence is not sent anywhere.
 - **No AI available:** the fixed rules answer alone: "Not ready. Nobody has tested this sentence yet." The page says that no AI answered. It never shows a recording as the answer to a visitor's own sentence.
-- **Server for a live AI ([`worker/`](worker)):** built, switched off at the moment.
+- **Server for a live AI ([`worker/`](worker)):** built, switched off at the moment. The live part has ended: its AI key is taken out, and `worker/deploy.mjs` is not to be run.
 
 ## Test results
 
