@@ -6,6 +6,8 @@ Entry for the Hong Kong AI Agent Challenge, Open Challenge, Commercial Stream. E
 
 **Demo, no login:** https://first-ai-movers.github.io/competitions/cyberport-go-live-review/v3/ (English and Traditional Chinese)
 
+**Demo video, captions, no sound:** https://first-ai-movers.github.io/competitions/cyberport-go-live-review/v3/video/
+
 All data is synthetic. Harbour Example Bank does not exist.
 
 ## The story
@@ -91,6 +93,6 @@ The code refuses any OpenRouter model that is not free.
 
 ## What existed before
 
-**Existing before the challenge (11 December 2026):** Agent Go-Live Gate, a Jira app by Hernani Holding B.V. under the Apache-2.0 licence, with the 13 readiness checks and the rules that calculate the outcome, three agent tools, a Jira issue panel, a written skill and 7 automated tests. **This entry reuses only the 13 checks and the outcome rules** (`src/rubric.js`, unchanged apart from one header line). Everything else here was written for this challenge: the review agent, the test tool and receipts, the payment agent with its defect, the bank story, the web page in English and Traditional Chinese, the videos and the test set.
+**Existing before the challenge (11 December 2026):** Agent Go-Live Gate, a Jira app by Hernani Holding B.V. under the Apache-2.0 licence, with the 13 readiness checks and the rules that calculate the outcome, three agent tools, a Jira issue panel, a written skill and 7 automated tests. **This entry reuses only the 13 checks and the outcome rules** (`src/rubric.js`, unchanged apart from one header line). Everything else here was written for this challenge: the review agent, the test tool and receipts, the payment agent with its two defects, the bank story, the web page in English and Traditional Chinese, the videos and the test set.
 
 The Traditional Chinese text is machine-assisted. Font: Archivo, SIL Open Font License (`web/font/OFL.txt`).
