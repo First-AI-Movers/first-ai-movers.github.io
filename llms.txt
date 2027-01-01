@@ -44,7 +44,8 @@ GitHub namespace `First-AI-Movers` to canonical public work.
 - [kev-exposure-check](https://github.com/First-AI-Movers/kev-exposure-check): free tool
   (compares your own list of products with the official US catalog of
   vulnerabilities known to be exploited, CISA KEV, and scans no host or
-  network; Apache License 2.0)
+  network; Apache License 2.0). Not reviewed yet; can miss listed products.
+  Read the warning first.
 
 ## Founder references
 

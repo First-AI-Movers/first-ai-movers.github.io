@@ -38,7 +38,7 @@ Founded by **Dr. Hernani Costa**, PhD in Computational Linguistics, based in the
 ## Free tools
 
 - [access-path-audit](https://github.com/First-AI-Movers/access-path-audit) — reads the AI tool configuration files you point it at and lists the connections and credentials they open up, by name only and without using the network (Apache License 2.0).
-- [kev-exposure-check](https://github.com/First-AI-Movers/kev-exposure-check) — compares your own list of products with the official US catalog of vulnerabilities known to be exploited (CISA KEV) and scans no host or network (Apache License 2.0).
+- [kev-exposure-check](https://github.com/First-AI-Movers/kev-exposure-check) — compares your own list of products with the official US catalog of vulnerabilities known to be exploited (CISA KEV) and scans no host or network (Apache License 2.0). **Not reviewed yet; can miss listed products. Read the warning first.**
 
 ## Workstreams
 
